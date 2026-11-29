@@ -493,6 +493,9 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
   <div class="footrow">
     <p class="foot">Từ, phiên âm và nghĩa theo bảng Glossary sách Tiếng Anh 8 (trang 136–139). Giọng đọc mẫu là giọng có sẵn trong máy. Tiến độ tự lưu sau mỗi lần học.</p>
     <button class="btn alt" id="reset">Xoá tiến độ</button>
+    <button class="btn alt" id="bkup">Sao lưu tiến độ</button>
+    <button class="btn alt" id="rstr">Khôi phục từ file</button>
+    <input id="rfile" class="vh" type="file" accept=".json,application/json">
   </div>
 </main>
 
@@ -842,7 +845,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=rnd(k+1);[a[k],a[j]]=[a[j],a[k]]}return a};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
-const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[-–\/]/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 const mkey=s=>String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
 const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,k)=>k);for(let x=1;x<=a.length;x++){const q=[x];for(let y=1;y<=b.length;y++)q[y]=Math.min(p[y]+1,q[y-1]+1,p[y-1]+(a[x-1]===b[y-1]?0:1));p=q}return p[b.length]};
@@ -1647,11 +1650,11 @@ const touch=study=>{
   if(booting)return;
   if(study)days.add(today());
   lastT=Date.now();
-  store(KP,snap());
+  const saved=store(KP,snap());
   prog();scopeUI();
   clearTimeout(wT);
   if(ref){setSync("Đang lưu…");wT=setTimeout(pushRemote,1200)}
-  else setSync("Đã lưu trên máy này lúc "+hm());
+  else setSync(saved?"Đã lưu trên máy này lúc "+hm():"Không lưu được trên trình duyệt này (đang ở chế độ riêng tư?). Hãy bấm Sao lưu để giữ tiến độ.");
 };
 const normalize=P=>{
   if(!P||typeof P!=="object")return null;
@@ -1708,6 +1711,26 @@ $("#reset").addEventListener("click",()=>{
   renderTab(tab);touch(false);
 });
 
+
+/* Sao lưu / khôi phục: phòng khi trình duyệt tự xoá dữ liệu trang */
+$("#bkup").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(snap())],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="tien-do-tieng-anh-8-"+today()+".json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);setSync("Đã tạo file sao lưu. Hãy lưu file này vào Tệp hoặc iCloud.");
+});
+$("#rstr").addEventListener("click",()=>$("#rfile").click());
+$("#rfile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let d=null;try{d=JSON.parse(String(r.result))}catch(x){}
+    if(!d||typeof d!=="object"||d.v!==3){setSync("File không đúng định dạng, chưa khôi phục.");return}
+    d.t=Date.now();const Mg=merge(load(KP,null),d);apply(Mg,false);touch(false);setSync("Đã khôi phục tiến độ từ file lúc "+hm());
+  };
+  r.onerror=()=>setSync("Không đọc được file.");
+  r.readAsText(f);
+});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 /* ================= KHỞI ĐỘNG ================= */
 paintSeg();
 let P0=load(KP,null)||load("phat-am-tien-do-v2",null);
