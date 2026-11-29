@@ -98,6 +98,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);font-weight:700}
 .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
 .legend b{color:var(--ink)}
+.legend .lgr::before{background:none;box-shadow:inset 0 0 0 3px var(--half)}
 .ugroup h3{font:800 22px/1.15 "Baloo 2",Nunito,sans-serif;margin:20px 0 8px}
 .wl{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .wr+.wr{border-top:1px solid var(--line)}
@@ -109,6 +110,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
 @media(max-width:600px){.wmain{grid-template-columns:1fr}.wm{grid-column:auto;grid-row:auto}}
 .lv{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .lv1{background:var(--half)}
+.lvr{background:none;box-shadow:inset 0 0 0 3px var(--half)}
 .lv2{background:var(--gold);box-shadow:0 0 6px rgba(255,194,26,.8)}
 .wd{padding:0 14px 16px 70px}
 @media(max-width:600px){.wd{padding-left:14px}}
@@ -314,7 +316,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
   <section id="t-list" class="in">
     <div class="lhead">
       <input id="q" class="search" type="search" placeholder="Tìm từ hoặc nghĩa…" aria-label="Tìm từ hoặc nghĩa">
-      <div class="legend"><span style="--c:var(--gold)">Đã thuộc</span><span style="--c:var(--half)">Đang học</span><span style="--c:var(--line)">Chưa học</span></div>
+      <div class="legend"><span style="--c:var(--gold)">Đã thuộc</span><span style="--c:var(--half)">Đã nhớ</span><span class="lgr">Đang học</span><span style="--c:var(--line)">Chưa học</span></div>
     </div>
     <div id="wl"></div>
   </section>
@@ -919,7 +921,7 @@ const lvl=id=>M[id]??-1;
 const sel=()=>scope==="unit"?W.filter(x=>x.u===unitSel):W.filter(x=>examSel.has(x.u));
 const selKey=()=>scope==="unit"?"u"+unitSel:"e"+[...examSel].sort((a,b)=>a-b).join("-");
 const selName=()=>{if(scope==="unit")return `Unit ${unitSel}`;const a=[...examSel].sort((a,b)=>a-b);return a.length===ALLU.length?"cả 12 unit":a.length?"Unit "+a.join(", "):"chưa chọn unit"};
-const counts=list=>{let m=0,l=0;for(const x of list){const v=lvl(x.id);if(v>=2)m++;else if(v>=0)l++}return{m,l,n:list.length-m-l,t:list.length}};
+const counts=list=>{let m=0,l=0,k=0;for(const x of list){const v=lvl(x.id);if(v>=2)m++;else if(v>=0){l++;if(v===1)k++}}return{m,l,k,n:list.length-m-l,t:list.length}};
 const distract=(x,n)=>{
   const ok=y=>y.id!==x.id&&!sameEn(y,x)&&!sameM(y,x);
   let pool=sel().filter(ok);
@@ -980,13 +982,13 @@ const saveV=()=>store("phat-am-giong-v1",{mode,name:chosen});
 /* ================= ĐẦU TRANG + CHỌN UNIT ================= */
 const prog=()=>{
   const c=counts(W);
-  $("#prog").textContent=`Đã thuộc ${c.m}/${c.t} từ`;
+  $("#prog").textContent=`Đã thuộc ${c.m}/${c.t} từ`+(c.k?` · đã nhớ ${c.k}`:"");
   $("#lans").innerHTML=ALLU.map(u=>{const k=counts(W.filter(x=>x.u===u)),p=Math.round(k.m/k.t*100);return `<span class="lan${p>=100?" on":""}" style="--p:${p}%" title="Unit ${u}: ${p}%"></span>`}).join("");
   $("#days").textContent=days.size?`Đã học ${days.size} ngày`:"";
 };
 const scopeUI=()=>{
   document.querySelectorAll("#scopeSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===scope)));
-  $("#units").innerHTML=UNITS.map(([u,t])=>{const k=counts(W.filter(x=>x.u===u)),p=Math.round(k.m/k.t*100),on=scope==="unit"?u===unitSel:examSel.has(u);return `<button class="uchip" data-u="${u}" aria-pressed="${on}" title="${esc(t)}: đã thuộc ${k.m}/${k.t}"><b>Unit ${u}</b><span>${esc(t)}</span><i style="--p:${p}%"></i></button>`}).join("");
+  $("#units").innerHTML=UNITS.map(([u,t])=>{const k=counts(W.filter(x=>x.u===u)),p=Math.round(k.m/k.t*100),on=scope==="unit"?u===unitSel:examSel.has(u);return `<button class="uchip" data-u="${u}" aria-pressed="${on}" title="${esc(t)}: đã thuộc ${k.m}/${k.t}${k.k?`, đã nhớ ${k.k}`:""}"><b>Unit ${u}</b><span>${esc(t)}</span><i style="--p:${p}%"></i></button>`}).join("");
   const n=sel().length;
   $("#ssum").textContent=scope==="unit"?`Unit ${unitSel}: ${UT[unitSel]}, ${n} từ`:examSel.size?`Ôn ${selName()}, ${n} từ`:"Hãy chọn ít nhất một unit để ôn";
   $("#allU").hidden=scope!=="exam"||examSel.size===ALLU.length;
@@ -1013,8 +1015,8 @@ $("#noneU").addEventListener("click",()=>{examSel=new Set();selChanged()});
 /* ================= DANH SÁCH ================= */
 let openId=null;
 const EXF=x=>EXH[x.id]||null;
-const lvCls=id=>{const v=lvl(id);return v>=2?"lv2":v>=0?"lv1":"lv0"};
-const lvTxt=id=>{const v=lvl(id);return v>=2?"Đã thuộc":v>=0?"Đang học":"Chưa học"};
+const lvCls=id=>{const v=lvl(id);return v>=2?"lv2":v===1?"lv1":v===0?"lvr":"lv0"};
+const lvTxt=id=>{const v=lvl(id);return v>=2?"Đã thuộc":v===1?"Đã nhớ":v===0?"Đang học":"Chưa học"};
 const rowHTML=x=>`<li class="wr" data-id="${esc(x.id)}"><div class="wrow"><button class="wsp" data-say="${esc(x.id)}" aria-label="Nghe ${esc(x.w)}">${SPK}</button><button class="wmain" data-open="${esc(x.id)}" aria-expanded="false"><span class="ww">${esc(x.w)}${x.p?` <span class="pos">${esc(x.p)}</span>`:""}</span><span class="wi ipa">/${esc(x.ipa)}/</span><span class="wm">${esc(x.m)}</span></button><span class="lv ${lvCls(x.id)}" title="${lvTxt(x.id)}"></span></div><div class="wd" hidden></div></li>`;
 const exBoxHTML=x=>{
   const ex=EXF(x);
@@ -1083,7 +1085,8 @@ const fface=()=>{
 const fset=()=>{
   $("#fc").classList.toggle("flip",fs.flip);
   $("#fctl1").hidden=fs.seen;$("#fctl2").hidden=!fs.seen;
-  $("#fleft").textContent=`Còn ${fs.q.length+1} thẻ`;
+  const S=sel(),nk=S.filter(x=>lvl(x.id)>=1).length;
+  $("#fleft").textContent=`Còn ${fs.q.length+1} thẻ · đã nhớ ${nk}/${S.length}`;
   $("#fbar").style.width=(fs.size?fs.ok/fs.size*100:0)+"%";
 };
 const fview=v=>{$("#fplay").hidden=v!=="play";$("#fdone").hidden=v!=="done";$("#fempty").hidden=v!=="empty";$(".fhead").hidden=v==="empty";$(".fbar").hidden=v==="empty"};
@@ -1108,9 +1111,19 @@ const fstart=(ids,spk)=>{
   if(!ids.length){fview("empty");return}
   fnext(spk);touch(false);
 };
+/* thẻ bé chưa nhớ (chưa bấm “Đã nhớ”, hoặc vừa bấm “Chưa nhớ”) */
+const fpend=()=>sel().filter(x=>lvl(x.id)<1).map(x=>x.id);
+/* đã nhớ hết bộ: báo xong, cho chọn học lại cả bộ */
+const fallKnown=()=>{
+  fs.key=selKey();fs.q=[];fs.cur=null;fs.size=0;fs.ok=0;fs.hard=new Set();fs.done=true;fview("done");
+  $("#fbar").style.width="100%";$("#fleft").textContent=`Đã nhớ hết ${sel().length} thẻ`;
+  $("#fdtitle").textContent=`Bé đã nhớ hết ${sel().length} thẻ của ${scope==="unit"?"Unit "+unitSel:"phần ôn thi"}!`;
+  $("#fdtext").textContent="Muốn ôn lại thì bấm “Học lại cả bộ”. Để chắc chắn thuộc, hãy sang mục Học hoặc Kiểm tra.";
+  $("#fagain").innerHTML="";$("#fhard").hidden=true;
+};
 const fensure=()=>{
   if(!sel().length){fs.key="";fview("empty");return}
-  if(fs.key!==selKey()||(!fs.cur&&!fs.done)){fstart(sel().map(x=>x.id),false);return}
+  if(fs.key!==selKey()||(!fs.cur&&!fs.done)){const p=fpend();if(!p.length){fallKnown();return}fstart(p,false);return}
   if(fs.done){fdone();return}
   fview("play");noAnim(fface);fset();
 };
@@ -1129,7 +1142,7 @@ $("#fc").addEventListener("click",e=>{
 $("#fflip").addEventListener("click",fflip);
 $("#fyes").addEventListener("click",()=>fgrade(true));
 $("#fno").addEventListener("click",()=>fgrade(false));
-$("#fshuf").addEventListener("click",()=>fstart(sel().map(x=>x.id),true));
+$("#fshuf").addEventListener("click",()=>{const p=fpend();if(p.length)fstart(p,true);else fstart(sel().map(x=>x.id),true)});
 $("#fall").addEventListener("click",()=>fstart(sel().map(x=>x.id),true));
 $("#fhard").addEventListener("click",()=>fstart([...fs.hard].filter(id=>BYID[id]),true));
 document.querySelectorAll("#fdir button").forEach(b=>b.addEventListener("click",()=>{

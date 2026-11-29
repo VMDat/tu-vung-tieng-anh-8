@@ -1,0 +1,38 @@
+# Thẻ ghi nhớ: từ đã nhớ không quay lại khi đổi unit; tiến độ hiện số từ đã nhớ. (python3 -m http.server 8765 trong repo)
+import json,sys
+from playwright.sync_api import sync_playwright
+URL="http://localhost:8765/index.html"; KP="ta8-tien-do-v3"; res=[]
+def ok(n,c,i=""): res.append(bool(c)); print(("PASS " if c else "FAIL ")+n+(" | "+str(i) if (i and not c) else ""))
+with sync_playwright() as p:
+    b=p.chromium.launch(); pg=b.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.goto(URL); pg.wait_for_timeout(700)
+    M=lambda: json.loads(pg.evaluate(f"localStorage.getItem('{KP}')") or '{"M":{}}')["M"]
+    pg.click('.uchip[data-u="1"]'); pg.wait_for_timeout(200); pg.click('.tab[data-t="flash"]'); pg.wait_for_timeout(300)
+    total=int(pg.inner_text("#fleft").split("/")[-1])
+    for i in range(3): pg.click("#fflip"); pg.wait_for_timeout(80); pg.click("#fyes"); pg.wait_for_timeout(150)
+    known=set(M())
+    ok("F1 bấm Đã nhớ 3 thẻ: thanh trên hiện 'đã nhớ 3'","đã nhớ 3" in pg.inner_text("#prog"),pg.inner_text("#prog"))
+    ok("F1b thẻ ghi nhớ hiện đã nhớ 3/"+str(total),f"đã nhớ 3/{total}" in pg.inner_text("#fleft"),pg.inner_text("#fleft"))
+    pg.click('.uchip[data-u="2"]'); pg.wait_for_timeout(300); pg.click('.uchip[data-u="1"]'); pg.wait_for_timeout(300)
+    ok("F2 đổi unit rồi quay lại: chỉ còn các thẻ chưa nhớ",pg.inner_text("#fleft").startswith(f"Còn {total-3} thẻ"),pg.inner_text("#fleft"))
+    ok("F2b 3 từ vẫn được lưu là đã nhớ",set(M())==known and all(v==1 for v in M().values()))
+    pg.reload(); pg.wait_for_timeout(700); pg.click('.tab[data-t="flash"]'); pg.wait_for_timeout(300)
+    ok("F3 tải lại trang: vẫn đúng số thẻ còn lại",pg.inner_text("#fleft").startswith(f"Còn {total-3} thẻ"),pg.inner_text("#fleft"))
+    seen=set()
+    for i in range(total-3):
+        seen.add(pg.inner_text("#ffront")); pg.click("#fflip"); pg.wait_for_timeout(60); pg.click("#fyes"); pg.wait_for_timeout(120)
+    ok("F4 nhớ hết: hiện màn hình xong lượt",pg.locator("#fdone").is_visible(),pg.inner_text("#fleft"))
+    pg.click('.uchip[data-u="2"]'); pg.wait_for_timeout(300); pg.click('.uchip[data-u="1"]'); pg.wait_for_timeout(300)
+    ok("F5 quay lại unit đã nhớ hết: báo đã nhớ hết, không bắt học lại","nhớ hết" in pg.inner_text("#fdtitle") and pg.locator("#fdone").is_visible(),pg.inner_text("#fdtitle"))
+    pg.click("#fall"); pg.wait_for_timeout(300)
+    ok("F6 bấm Học lại cả bộ: đủ "+str(total)+" thẻ",pg.inner_text("#fleft").startswith(f"Còn {total} thẻ"),pg.inner_text("#fleft"))
+    pg.click("#fflip"); pg.wait_for_timeout(60); pg.click("#fno"); pg.wait_for_timeout(150)
+    ok("F7 bấm Chưa nhớ: từ đó về 'đang học', số đã nhớ giảm 1",f"đã nhớ {total-1}" in pg.inner_text("#prog"),pg.inner_text("#prog"))
+    pg.click('.tab[data-t="list"]'); pg.wait_for_timeout(300)
+    n1=pg.locator("#wl .lv.lv1").count(); nr=pg.locator("#wl .lv.lvr").count()
+    ok("F8 danh sách: chấm 'Đã nhớ' và 'Đang học' khác nhau",n1==total-1 and nr==1 and "Đã nhớ" in pg.inner_text("#t-list"),(n1,nr))
+    pg.set_viewport_size({"width":390,"height":844}); pg.screenshot(path="/tmp/list.png")
+    pg.click('.tab[data-t="flash"]'); pg.wait_for_timeout(300); pg.screenshot(path="/tmp/flash.png")
+    ok("F9 không có lỗi JS",not errs,errs)
+    b.close()
+print(f"{sum(res)}/{len(res)} đạt"); sys.exit(0 if all(res) else 1)

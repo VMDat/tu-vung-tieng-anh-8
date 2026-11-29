@@ -3,6 +3,7 @@
 ```
 python3 -m http.server 8765 &                        # phục vụ trang trong repo (prog.py chạy được cả khi WORKER_URL đã điền)
 python3 tests/prog.py && python3 tests/prog2.py      # lưu trên máy, sao lưu/khôi phục
+python3 tests/flash_test.py                          # thẻ ghi nhớ: từ đã nhớ không quay lại khi đổi unit
 node tests/merge_test.mjs                            # hàm gộp tiến độ
 python3 tests/check_merge_copies.py                  # bản gộp trong trang và Worker giống shared/merge.js
 node tests/fake_env.mjs &                            # Worker thật + Google giả (cổng 8790, 8791)
