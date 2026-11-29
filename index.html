@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ vựng Tiếng Anh 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for a grade-8 student: warm, bright, clear
+   IDEA a lantern string over a textbook glossary: each unit is a lantern that fills as its words are mastered
+   PICTURE the active study card (flashcard, question, match grid) large under the unit picker
+   COLOUR lantern red band, gold for mastery, white cards on a warm ground, green for correct
+   TYPE Baloo 2 for words and titles, Nunito for text, Andika for IPA
+   LAYOUT unit picker band, then the activity card centred; lists and boards stack on phones */
+:root{color-scheme:light;--bg:#fdf1e7;--ink:#2b0f0f;--mut:#7a5450;--card:#ffffff;--line:#efd9cc;--red:#c8161d;--redt:#c8161d;--half:#ffe39a;--ok:#1d7a3e;--bad:#c8161d;--gold:#ffc21a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a0b0c;--ink:#fbe9e2;--mut:#c9a9a3;--card:#2a1214;--line:#4a2427;--red:#8f141a;--redt:#ff8a8a;--half:#7a5a12;--ok:#3fb86a;--bad:#ff6b6b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a0b0c;--ink:#fbe9e2;--mut:#c9a9a3;--card:#2a1214;--line:#4a2427;--red:#8f141a;--redt:#ff8a8a;--half:#7a5a12;--ok:#3fb86a;--bad:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.top{background:var(--red);color:#fff;padding:22px max(5vw,16px) 0}
+.in{max-width:1100px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 28px}
+h1{font:800 clamp(32px,6vw,46px)/1.05 "Baloo 2",Nunito,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 0;opacity:.92;max-width:38em}
+.prog{display:grid;gap:3px;justify-items:end}
+.lans{display:flex;gap:6px;padding-top:12px;position:relative}
+.lans::before{content:"";position:absolute;left:-6px;right:-6px;top:2px;border-top:1.5px solid rgba(255,255,255,.55)}
+.lan{width:14px;height:20px;border-radius:7px/9px;background:linear-gradient(to top,var(--gold) var(--p,0%),rgba(255,255,255,.22) var(--p,0%));position:relative;transform-origin:50% -10px}
+.lan::before{content:"";position:absolute;left:6px;top:-10px;width:1.5px;height:10px;background:rgba(255,255,255,.55)}
+.lan.on{box-shadow:0 0 9px rgba(255,194,26,.85);animation:sw 2.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#prog{font-weight:800;white-space:nowrap}
+.sync{font-size:13px;opacity:.92;text-align:right}
+.sync:empty{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
+.tab{flex:none;border:0;background:transparent;color:#fff;font-weight:800;padding:10px 14px;min-height:44px;border-radius:14px 14px 0 0;opacity:.85;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--bg);color:var(--redt);opacity:1}
+main{padding:16px max(5vw,16px) 28px}
+.scope{display:grid;gap:8px;margin-bottom:12px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:8px 16px;min-height:44px;font-weight:800}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.units{display:flex;gap:8px;padding:2px 2px 8px}
+.uchip{flex:none;width:136px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;display:grid;gap:1px;min-height:44px}
+.uchip b{font:800 17px/1.1 "Baloo 2",Nunito,sans-serif}
+.uchip span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uchip i{display:block;height:6px;border-radius:3px;background:linear-gradient(to right,var(--gold) var(--p),var(--line) var(--p));margin-top:5px}
+.uchip[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.uchip[aria-pressed=true] b::before{content:"✓ ";color:var(--redt)}
+.ssum{margin:0;font-weight:800}
+.lnk{border:0;background:transparent;color:var(--redt);font-weight:800;text-decoration:underline;padding:8px 4px;min-height:44px}
+.vdet{margin-bottom:12px}
+.vdet summary{cursor:pointer;font-weight:800;color:var(--mut);min-height:40px;display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:6px 0 4px}
+.vs{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut);font-weight:700}
+select,.search,.winp input,.tin{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 12px;max-width:100%}
+.vnote{flex-basis:100%;font-size:14px;color:var(--mut)}
+.vnote:empty{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.box{max-width:780px;margin:0 auto}
+.two{display:grid;gap:20px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.num{color:var(--mut);font-weight:800;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:10px 18px;min-height:48px;font-weight:800;background:var(--red);color:#fff;text-decoration:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.big{font-size:19px;padding:12px 24px;min-height:56px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.no{background:transparent;border:2px solid var(--bad);color:var(--bad)}
+.btn.yes{background:var(--ok);color:#fff}
+.btn:active{transform:translateY(1px)}
+.pos{font:800 13px/1.4 Nunito,sans-serif;color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap;vertical-align:middle;letter-spacing:0}
+.ipa{font-family:Andika,"Noto Sans","Segoe UI",sans-serif}
+.empty{text-align:center;color:var(--mut);padding:24px 8px;margin:0}
+.empty .qh{color:var(--ink)}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.tip{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 18%,var(--card));text-align:left}
+.warn{margin:14px 0 0;padding:10px 14px;border-radius:12px;border:2px dashed var(--gold);font-size:14px;text-align:left}
+.qh{font:800 24px/1.15 "Baloo 2",Nunito,sans-serif;margin:0 0 12px}
+.ctr{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.wsp{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--redt);display:inline-grid;place-items:center;flex:none;vertical-align:middle;padding:0}
+.wsp svg{width:20px;height:20px}
+/* danh sách */
+.lhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.search{flex:1 1 260px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);font-weight:700}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+.legend b{color:var(--ink)}
+.ugroup h3{font:800 22px/1.15 "Baloo 2",Nunito,sans-serif;margin:20px 0 8px}
+.wl{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wr+.wr{border-top:1px solid var(--line)}
+.wrow{display:grid;grid-template-columns:44px minmax(0,1fr) 12px;gap:12px;align-items:center;padding:8px 14px}
+.wmain{border:0;background:transparent;text-align:left;padding:4px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:baseline;min-height:44px}
+.ww{font-weight:800;font-size:17px;line-height:1.3}
+.wi{color:var(--mut);font-size:15px;grid-column:1}
+.wm{grid-column:2;grid-row:1/span 2;align-self:center}
+@media(max-width:600px){.wmain{grid-template-columns:1fr}.wm{grid-column:auto;grid-row:auto}}
+.lv{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.lv1{background:var(--half)}
+.lv2{background:var(--gold);box-shadow:0 0 6px rgba(255,194,26,.8)}
+.wd{padding:0 14px 16px 70px}
+@media(max-width:600px){.wd{padding-left:14px}}
+.dline{margin:0;color:var(--mut);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.exbox h4{font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;margin:14px 0 2px}
+.exl{list-style:none;margin:0;padding:0}
+.exl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.exl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--redt)}
+.exl button svg{width:20px;height:20px}
+.en{margin:0;font-size:17px;font-weight:700;line-height:1.45}
+.vn{margin:2px 0 0;color:var(--mut);font-size:15px}
+/* flashcard */
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.fbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.fbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.fc{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fci{display:grid;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;min-height:340px;padding:72px clamp(18px,4vw,36px) clamp(20px,4vw,36px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;box-shadow:0 10px 0 -4px var(--line)}
+.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--gold) 12%,var(--card));pointer-events:none}
+.fc.flip .back{pointer-events:auto}
+.fc.flip .front{pointer-events:none}
+.fexw,.exl li{cursor:pointer}
+.face p{margin:0}
+.fword{font:800 clamp(38px,9vw,62px)/1.05 "Baloo 2",Nunito,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.fmean{font:800 clamp(26px,6vw,38px)/1.2 "Baloo 2",Nunito,sans-serif}
+.fsmall{font:800 22px/1.1 "Baloo 2",Nunito,sans-serif;color:var(--mut)}
+.fipa{font-size:20px}
+.fhint{color:var(--mut);font-size:14px;font-weight:700}
+.fsp{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--redt);display:grid;place-items:center}
+.fsp svg{width:24px;height:24px}
+.fexw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;max-width:36em;margin-top:8px;padding-top:12px;border-top:1px solid var(--line);width:100%}
+.fexw .en{font-size:16px}
+.fctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.fctl .btn{min-width:150px;font-size:18px;min-height:56px}
+.fnote{text-align:center;color:var(--mut);font-size:14px;margin:12px 0 0}
+.fagain{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
+.fagain span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700}
+/* học */
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.stack i{display:block;height:100%;transition:width .3s}
+.stack .m2{background:var(--ok)}
+.stack .m1{background:var(--gold)}
+.stackwrap .legend{margin-top:6px}
+.qlab{color:var(--mut);font-weight:800;font-size:14px;margin:22px 0 6px;text-align:center}
+.qbig{font:800 clamp(34px,8vw,52px)/1.1 "Baloo 2",Nunito,sans-serif;margin:0;text-align:center;overflow-wrap:anywhere}
+.qmean{font:800 clamp(24px,5.5vw,34px)/1.25 "Baloo 2",Nunito,sans-serif;margin:0;text-align:center}
+.qsub{text-align:center;margin:8px 0 0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.qplay{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}
+.bigplay{width:104px;height:104px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.bigplay svg{width:48px;height:48px}
+.bigplay:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:560px){.opts.long{grid-template-columns:1fr}}
+.opt,.topt{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:700 17px/1.3 Nunito,sans-serif;padding:8px 12px;text-align:left;display:flex;gap:10px;align-items:center}
+.opt .k,.topt .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:14px;font-weight:800}
+.opt.ok,.topt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ok .k,.topt.ok .k{background:rgba(255,255,255,.25)}
+.opt.bad,.topt.bad{border-color:var(--bad);color:var(--bad)}
+.topt.pick{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.topt.pick .k{background:var(--red);color:#fff}
+.winp{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.winp input{flex:1 1 220px;font-size:20px;font-weight:700;min-height:54px}
+.hintw{font-family:Andika,"Noto Sans",monospace;letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+.fbk{margin:16px 0 0;padding:12px 14px;border-radius:14px;font-weight:700}
+.fbk.good{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)}
+.fbk.nope{background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.fbk b{font-size:19px}
+.rlist{list-style:none;padding:0;margin:8px 0 0}
+.rlist li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.rlist .m{color:var(--mut);grid-column:2}
+.rlist .tag{grid-column:3;grid-row:1/span 2;font-size:14px;font-weight:800;color:var(--mut)}
+/* kiểm tra */
+.tcfg{display:grid;gap:16px}
+.tcfg fieldset{border:0;margin:0;padding:0}
+.tcfg legend{font-weight:800;margin-bottom:6px;padding:0}
+.fld{display:flex;align-items:center;gap:10px;font-weight:800;flex-wrap:wrap}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;background:var(--card);cursor:pointer;font-weight:700}
+.ck input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.hist{margin-top:18px}
+.hist h4{margin:0 0 6px;font-weight:800}
+.hist ol{margin:0;padding-left:20px;color:var(--mut)}
+.tsec h3{font:800 20px/1.2 "Baloo 2",Nunito,sans-serif;margin:8px 0 4px}
+.tsec+.tsec{margin-top:18px}
+.tq{border-top:1px solid var(--line);padding:14px 0}
+.tq .qt{margin:0 0 10px;font-weight:700;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tw{font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}
+.topts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.topts{grid-template-columns:1fr}}
+.topt{min-height:48px;font-size:16px}
+.topts.tf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tin{width:100%;font-size:18px;font-weight:700}
+.tq.right .qt::after{content:"✓ đúng";color:var(--ok);font-weight:800;margin-left:auto}
+.tq.wrong .qt::after{content:"✗ sai";color:var(--bad);font-weight:800;margin-left:auto}
+.corr{margin:8px 0 0;font-weight:700;color:var(--ok)}
+.tq.wrong .tin{border-color:var(--bad)}
+.tres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:16px}
+@media(max-width:560px){.tres{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{--p:0;--rc:var(--gold);width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:102px;height:102px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 38px/1 "Baloo 2",Nunito,sans-serif}
+.kv{font:800 26px/1.1 "Baloo 2",Nunito,sans-serif;margin:0 0 6px}
+/* ghép thẻ */
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(min-width:700px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{min-height:86px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px;font-weight:700;font-size:15px;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.tile.en{font:800 18px/1.15 "Baloo 2",Nunito,sans-serif;background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.tile.sel{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.tile.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.tile.done{visibility:hidden}
+.mtime{font:800 28px/1 "Baloo 2",Nunito,sans-serif;font-variant-numeric:tabular-nums}
+/* luyện nói */
+.speak{text-align:center}
+.word{font:800 clamp(38px,8vw,60px)/1.05 "Baloo 2",Nunito,sans-serif;letter-spacing:-.02em;margin:14px 0 6px;overflow-wrap:anywhere}
+.ipal{margin:4px 0 0;font-size:22px}
+.mic{width:120px;height:120px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;margin:6px auto 0;box-shadow:0 6px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.mic svg{width:54px;height:54px}
+.mic.on{background:var(--ok);box-shadow:0 0 0 10px color-mix(in srgb,var(--ok) 25%,transparent);animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--ok) 12%,transparent)}}
+.miclab{font-weight:800;margin:10px 0 0}
+.kstate{min-height:1.6em;font-weight:700;margin:8px 0 0;color:var(--mut)}
+.kres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;text-align:left;margin-top:18px;padding-top:18px;border-top:2px solid var(--line)}
+.kheard{margin:0}
+.aitext{margin:10px 0 0;white-space:pre-wrap}
+.aitext:empty{display:none}
+.kres .btn{margin-top:12px}
+.side h2{font:800 22px/1.1 "Baloo 2",Nunito,sans-serif;margin:0 0 10px}
+.board{display:grid}
+.brow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 6px;text-align:left;min-height:44px;font-weight:700;border-radius:10px}
+.brow.cur{box-shadow:inset 0 0 0 1.5px var(--redt)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.bs{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.ksum{margin:0 0 10px;color:var(--mut);font-weight:700}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.footrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;max-width:1100px;margin:24px auto 0}
+.foot{color:var(--mut);font-size:13px;margin:0;flex:1 1 320px}
+#reset[data-armed]{border-color:var(--bad);color:var(--bad)}
+@media(prefers-reduced-motion:reduce){.lan.on,.mic.on{animation:none}.fci,.fbar i,.stack i{transition:none}}
+@media(max-width:600px){.prog{justify-items:start}.sync{text-align:left}.btn.big{flex:1 1 auto}.seg button{padding:8px 12px}.kres{grid-template-columns:1fr;justify-items:center;text-align:center}.tab{padding:10px 11px}.fctl .btn{flex:1 1 140px;min-width:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="spk" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor"/><path d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18.3 5.8a8.5 8.5 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="micI" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <div class="hd">
+      <div>
+        <h1>Từ vựng Tiếng Anh 8</h1>
+        <p class="sub">280 từ của 12 unit. Học từng unit, hoặc ôn thi nhiều unit bằng thẻ ghi nhớ, học theo vòng, kiểm tra và ghép thẻ.</p>
+      </div>
+      <div class="prog">
+        <div class="lans" id="lans" aria-hidden="true"></div>
+        <span id="prog">Đã thuộc 0/280 từ</span>
+        <span class="sync" id="days"></span>
+        <span class="sync" id="sync" aria-live="polite">Đang lưu trên máy này</span>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="list" aria-selected="true">Danh sách</button>
+      <button class="tab" role="tab" data-t="flash" aria-selected="false">Thẻ ghi nhớ</button>
+      <button class="tab" role="tab" data-t="learn" aria-selected="false">Học</button>
+      <button class="tab" role="tab" data-t="test" aria-selected="false">Kiểm tra</button>
+      <button class="tab" role="tab" data-t="match" aria-selected="false">Ghép thẻ</button>
+      <button class="tab" role="tab" data-t="speak" aria-selected="false">Luyện nói</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="scope in">
+    <div class="srow">
+      <div class="seg" id="scopeSeg" role="group" aria-label="Phạm vi học">
+        <button data-s="unit" aria-pressed="true">Học theo unit</button>
+        <button data-s="exam" aria-pressed="false">Ôn thi</button>
+      </div>
+      <p class="ssum" id="ssum"></p>
+      <button class="lnk" id="allU" hidden>Chọn tất cả</button>
+      <button class="lnk" id="noneU" hidden>Bỏ chọn</button>
+    </div>
+    <div class="units scroll" id="units" role="group" aria-label="Chọn unit"></div>
+  </div>
+
+  <details class="vdet in">
+    <summary id="vsum">Giọng đọc mẫu: Bé gái</summary>
+    <div class="vbar">
+      <div class="seg" id="vseg" role="group" aria-label="Chọn giọng đọc">
+        <button data-v="girl" aria-pressed="true">Bé gái</button>
+        <button data-v="female" aria-pressed="false">Nữ</button>
+        <button data-v="male" aria-pressed="false">Nam</button>
+      </div>
+      <label class="vs" for="vsel"><span>Giọng khác</span><select id="vsel"><option value="">Tự chọn</option></select></label>
+      <span class="vnote" id="vnote"></span>
+    </div>
+  </details>
+  <p class="warn in" id="nosound" hidden>Máy này chưa phát được giọng đọc trong trang. Các phần còn lại vẫn dùng được; câu hỏi nghe sẽ được thay bằng câu trắc nghiệm.</p>
+
+  <section id="t-list" class="in">
+    <div class="lhead">
+      <input id="q" class="search" type="search" placeholder="Tìm từ hoặc nghĩa…" aria-label="Tìm từ hoặc nghĩa">
+      <div class="legend"><span style="--c:var(--gold)">Đã thuộc</span><span style="--c:var(--half)">Đang học</span><span style="--c:var(--line)">Chưa học</span></div>
+    </div>
+    <div id="wl"></div>
+  </section>
+
+  <section id="t-flash" class="in" hidden>
+    <div class="box">
+      <div class="fhead">
+        <span class="num" id="fleft">Còn 0 thẻ</span>
+        <div class="seg" id="fdir" role="group" aria-label="Chiều học">
+          <button data-d="ev" aria-pressed="true">Anh → Việt</button>
+          <button data-d="ve" aria-pressed="false">Việt → Anh</button>
+        </div>
+        <button class="btn alt" id="fshuf">Trộn lại</button>
+      </div>
+      <div class="fbar" aria-hidden="true"><i id="fbar"></i></div>
+      <div id="fplay">
+        <div class="fc" id="fc"><div class="fci" id="fci"><div class="face front" id="ffront"></div><div class="face back" id="fback"></div></div></div>
+        <div class="fctl" id="fctl1"><button class="btn big" id="fflip">Lật thẻ</button></div>
+        <div class="fctl" id="fctl2" hidden>
+          <button class="btn no" id="fno">Chưa nhớ</button>
+          <button class="btn yes" id="fyes">Đã nhớ ✓</button>
+        </div>
+        <p class="fnote">Thẻ “Chưa nhớ” quay lại sau vài thẻ nữa. Bấm loa cạnh câu ví dụ để nghe đọc cả câu.</p>
+      </div>
+      <div class="card" id="fdone" hidden>
+        <div class="empty">
+          <p class="qh" id="fdtitle"></p>
+          <p id="fdtext"></p>
+          <div class="fagain" id="fagain"></div>
+          <div class="ctr">
+            <button class="btn" id="fall">Học lại cả bộ</button>
+            <button class="btn alt" id="fhard">Chỉ ôn từ khó</button>
+          </div>
+        </div>
+      </div>
+      <p class="empty card" id="fempty" hidden>Hãy chọn ít nhất một unit.</p>
+    </div>
+  </section>
+
+  <section id="t-learn" class="in" hidden>
+    <div class="card box">
+      <div class="stackwrap"><div class="stack" id="lbar"></div><div class="legend" id="lleg"></div></div>
+      <div id="lq">
+        <p class="num" id="lpos" style="margin-top:14px"></p>
+        <div id="lbody"></div>
+      </div>
+      <div id="lsum" hidden>
+        <p class="qh" id="lsumt" style="margin-top:20px"></p>
+        <ul class="rlist" id="lsuml"></ul>
+        <div class="ctr"><button class="btn big" id="lnextr">Vòng tiếp theo</button></div>
+      </div>
+      <div id="lall" hidden class="empty">
+        <p class="qh" style="margin-top:16px">Đã thuộc hết các từ đang chọn!</p>
+        <p>Bé có thể làm bài Kiểm tra, chơi Ghép thẻ, hoặc học lại từ đầu.</p>
+        <div class="ctr"><button class="btn" id="ltest">Làm bài kiểm tra</button><button class="btn alt" id="lreset">Học lại từ đầu</button></div>
+      </div>
+      <p id="lempty" hidden class="empty">Hãy chọn ít nhất một unit.</p>
+      <p class="note">Mỗi vòng 7 từ. Từ mới được hỏi trắc nghiệm trước; trả lời đúng thì lần sau phải tự viết. Viết đúng thì từ được tính là đã thuộc.</p>
+    </div>
+  </section>
+
+  <section id="t-test" class="in" hidden>
+    <div class="card box" id="tcfg">
+      <p class="qh">Tạo đề kiểm tra</p>
+      <p id="tinfo" style="margin:0 0 14px"></p>
+      <div class="tcfg">
+        <label class="fld" for="tn">Số câu <select id="tn"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label>
+        <fieldset>
+          <legend>Dạng câu hỏi</legend>
+          <div class="checks" id="ttypes">
+            <label class="ck"><input type="checkbox" value="tf" checked>Đúng / Sai</label>
+            <label class="ck"><input type="checkbox" value="mcq" checked>Trắc nghiệm nghĩa</label>
+            <label class="ck" id="cklisten"><input type="checkbox" value="listen" checked>Nghe chọn từ</label>
+            <label class="ck"><input type="checkbox" value="stress" checked>Trọng âm</label>
+            <label class="ck"><input type="checkbox" value="write" checked>Viết từ</label>
+          </div>
+        </fieldset>
+        <div><button class="btn big" id="tgo">Tạo đề</button></div>
+      </div>
+      <div class="hist" id="thist"></div>
+    </div>
+    <div id="tpaper" class="box" hidden>
+      <div class="card tres" id="tres" hidden>
+        <div class="ring" id="tring"><span id="tscore">0</span></div>
+        <div>
+          <p class="kv" id="tverdict"></p>
+          <p id="tcount" style="margin:0"></p>
+          <div class="ctr" style="justify-content:flex-start">
+            <button class="btn" id="tagain">Làm đề mới</button>
+            <button class="btn alt" id="tlearn">Học lại từ sai</button>
+            <button class="btn alt" id="tcfgb">Đổi cách ra đề</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="num" id="tscope" style="margin:0 0 6px"></p>
+        <div id="tlist"></div>
+        <div class="ctr"><button class="btn big" id="tsubmit">Nộp bài</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-match" class="in" hidden>
+    <div class="card box">
+      <div id="mintro" class="empty">
+        <p class="qh">Ghép thẻ</p>
+        <p>Chạm một từ tiếng Anh rồi chạm vào nghĩa đúng của nó. Ghép hết 6 cặp nhanh nhất có thể; ghép sai bị cộng 1 giây.</p>
+        <p class="num" id="mbest"></p>
+        <div class="ctr"><button class="btn big" id="mgo">Bắt đầu</button></div>
+      </div>
+      <div id="mplay" hidden>
+        <div class="row"><span class="mtime" id="mtime">0,0 giây</span><button class="btn alt" id="mquit">Dừng</button></div>
+        <div class="mgrid" id="mgrid"></div>
+      </div>
+      <div id="mdone" hidden class="empty">
+        <p class="qh" id="mres"></p>
+        <p id="mrec"></p>
+        <div class="ctr"><button class="btn big" id="magain">Chơi lại</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="t-speak" class="in two" hidden>
+    <article class="card speak" id="kc">
+      <div class="row">
+        <span class="num" id="knum"></span>
+        <span class="num" id="kbest"></span>
+      </div>
+      <h2 class="word" id="kword"></h2>
+      <p class="ipal ipa" id="kipa"></p>
+      <p class="num" id="kmean" style="margin-top:4px"></p>
+      <div class="qplay" style="margin:14px 0 6px">
+        <button class="btn alt" id="kp1"><svg><use href="#spk"/></svg>Nghe mẫu</button>
+        <button class="btn alt" id="kp2"><svg><use href="#spk"/></svg>Nghe chậm</button>
+      </div>
+      <button class="mic" id="mic" aria-pressed="false" aria-label="Ghi âm" disabled><svg><use href="#micI"/></svg></button>
+      <p class="miclab" id="miclab">Bấm rồi đọc to</p>
+      <p class="kstate" id="kstate" aria-live="polite">Đang chuẩn bị micro…</p>
+      <p class="warn" id="knomic" hidden>App Claude trên điện thoại không cho trang dùng micro trực tiếp, nên máy chưa tự chấm được ở đây. Bé bấm “Ghi âm giọng của bé” để ghi bằng ứng dụng ghi âm của điện thoại, rồi nghe lại so với giọng mẫu và tự chấm. Muốn máy chấm tự động, mở trang bằng Chrome hoặc Edge trên máy tính.</p>
+      <div id="krec" hidden>
+        <div class="ctr"><label class="btn big" id="kfilelab" for="kfile"><svg><use href="#micI"/></svg><span id="kfiletxt">Ghi âm giọng của bé</span></label><button class="btn big" id="krecbtn" hidden><svg><use href="#micI"/></svg><span id="krectxt">Ghi âm giọng của bé</span></button></div>
+        <input id="kfile" class="vh" type="file" accept="audio/*" capture>
+        <div id="kplay" hidden>
+          <p class="num" style="margin-top:14px">Nghe mẫu, rồi nghe lại giọng của bé và so sánh:</p>
+          <div class="ctr" style="margin-top:8px"><button class="btn alt" id="kp3"><svg><use href="#spk"/></svg>Giọng mẫu</button></div>
+          <audio id="kaudio" controls style="width:100%;margin-top:10px"></audio>
+          <p class="num" style="margin-top:10px">Bé tự chấm:</p>
+          <div class="ctr" style="margin-top:6px"><button class="btn yes" data-self="95">Giống mẫu</button><button class="btn alt" data-self="70">Gần giống</button><button class="btn no" data-self="40">Chưa giống</button></div>
+          <p class="kstate" id="kselfmsg"></p>
+        </div>
+      </div>
+      <div class="kres" id="kres" hidden>
+        <div class="ring" id="ring"><span id="kscore">0</span></div>
+        <div>
+          <p class="kv" id="kverdict"></p>
+          <p class="kheard">Máy nghe được: <b id="kheard"></b></p>
+          <p class="tip" id="ktip"></p>
+          <button class="btn alt" id="kai" hidden>Nhận xét chi tiết</button>
+          <p class="aitext" id="kaitext" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="ctr">
+        <button class="btn alt" id="kprev">‹ Từ trước</button>
+        <button class="btn alt" id="krand">Từ ngẫu nhiên</button>
+        <button class="btn alt" id="knext">Từ sau ›</button>
+      </div>
+      <p class="note" style="text-align:left">Cách chấm: máy chuyển giọng nói thành chữ rồi so với từ cần đọc. Điểm cho biết máy có hiểu đúng từ bé nói hay không; đây là kiểm tra gần đúng, không chấm từng âm như ELSA.</p>
+    </article>
+    <aside class="side">
+      <h2>Từ cần luyện thêm</h2>
+      <p class="ksum" id="ksum"></p>
+      <div class="board" id="kboard"></div>
+    </aside>
+  </section>
+
+  <div class="footrow">
+    <p class="foot">Từ, phiên âm và nghĩa theo bảng Glossary sách Tiếng Anh 8 (trang 136–139). Giọng đọc mẫu là giọng có sẵn trong máy. Tiến độ tự lưu sau mỗi lần học.</p>
+    <button class="btn alt" id="reset">Xoá tiến độ</button>
+  </div>
+</main>
+
+<script>var VIDU={"1:balance":[["I lost my *balance* and fell off my bike.","Tôi mất thăng bằng và ngã khỏi xe đạp."],["Yoga can help you improve your *balance*.","Yoga có thể giúp bạn cải thiện khả năng giữ thăng bằng."],["It's important to keep a *balance* between study and play.","Điều quan trọng là giữ cân bằng giữa việc học và vui chơi."]],"1:bracelet":[["My best friend made me a colourful *bracelet*.","Bạn thân đã làm cho tôi một chiếc vòng tay nhiều màu sắc."],["She likes making *bracelets* from beads in her free time.","Cô ấy thích làm vòng tay bằng hạt cườm vào thời gian rảnh."],["He wears a leather *bracelet* on his left wrist.","Anh ấy đeo một chiếc vòng tay bằng da ở cổ tay trái."]],"1:crazy":[["My brother is *crazy* about football.","Anh trai tôi mê bóng đá."],["Many teenagers are *crazy* about K-pop.","Nhiều bạn tuổi teen rất mê nhạc K-pop."],["She is *crazy* about making origami animals.","Cô ấy mê gấp các con vật bằng giấy."]],"1:cruel":[["It is *cruel* to keep birds in tiny cages.","Nhốt chim trong những chiếc lồng nhỏ xíu là độc ác."],["The *cruel* king in the story was not kind to anyone.","Ông vua độc ác trong truyện không tử tế với ai cả."],["Don't be *cruel* to animals.","Đừng độc ác với động vật."]],"1:detest":[["I *detest* getting up early on Sundays.","Tôi rất ghét phải dậy sớm vào Chủ nhật."],["My sister *detests* cleaning her room.","Chị tôi rất ghét dọn phòng."],["Most students *detest* doing homework during the holidays.","Hầu hết học sinh đều ghét làm bài tập trong kỳ nghỉ."]],"1:DIY (do-it-yourself)":[["My dad loves *DIY* and fixes everything at home.","Bố tôi thích tự làm và tự sửa mọi thứ trong nhà."],["We did a *DIY* project and made a bookshelf from old boxes.","Chúng tôi làm một dự án tự làm và đóng một kệ sách từ những chiếc hộp cũ."],["*DIY* is a fun way to spend your leisure time.","Tự làm đồ là một cách thú vị để dùng thời gian rảnh."]],"1:fancy":[["Do you *fancy* going to the cinema tonight?","Tối nay bạn có thích đi xem phim không?"],["I don't *fancy* playing video games all day.","Tôi không thích chơi điện tử cả ngày."],["She *fancies* making cakes at the weekend.","Cô ấy thích làm bánh vào cuối tuần."]],"1:fold":[["Please *fold* your clothes and put them away.","Hãy gấp quần áo và cất đi."],["He *folded* the paper into a small boat.","Cậu ấy gấp tờ giấy thành một chiếc thuyền nhỏ."],["*Fold* the letter in half before you put it in the envelope.","Gập đôi lá thư trước khi cho vào phong bì."]],"1:fond":[["My grandma is very *fond* of gardening.","Bà tôi rất thích làm vườn."],["Are you *fond* of reading comics?","Bạn có thích đọc truyện tranh không?"],["We are all *fond* of our English teacher.","Chúng tôi đều rất quý cô giáo tiếng Anh."]],"1:keen":[["Mai is *keen* on painting.","Mai rất say mê vẽ tranh."],["My brother isn't *keen* on sports.","Anh trai tôi không ham thể thao."],["They are *keen* to learn how to make kites.","Họ rất háo hức học cách làm diều."]],"1:keep in touch":[["We use social media to *keep in touch* with our old classmates.","Chúng tôi dùng mạng xã hội để giữ liên lạc với các bạn học cũ."],["Let's *keep in touch* during the summer holiday.","Mình giữ liên lạc trong kỳ nghỉ hè nhé."],["My aunt lives abroad, but she *keeps in touch* with us every week.","Dì tôi sống ở nước ngoài nhưng tuần nào cũng giữ liên lạc với chúng tôi."]],"1:kit":[["I bought a DIY *kit* to make a wooden car.","Tôi mua một bộ đồ nghề tự làm để lắp một chiếc ô tô gỗ."],["My dad keeps his tools in a small *kit*.","Bố tôi để dụng cụ trong một bộ đồ nghề nhỏ."],["This sewing *kit* has needles, thread and scissors.","Bộ đồ may này có kim, chỉ và kéo."]],"1:leisure":[["What do you usually do in your *leisure* time?","Bạn thường làm gì vào thời gian rảnh?"],["Reading is my favourite *leisure* activity.","Đọc sách là hoạt động giải trí yêu thích của tôi."],["People have more *leisure* time at the weekend.","Mọi người có nhiều thời gian rảnh hơn vào cuối tuần."]],"1:message":[["I'll *message* you after school.","Tôi sẽ nhắn tin cho bạn sau giờ học."],["She sent me a long *message* on my birthday.","Cô ấy gửi cho tôi một tin nhắn dài vào ngày sinh nhật."],["My friends and I often *message* each other in the evening.","Tôi và các bạn thường nhắn tin cho nhau vào buổi tối."]],"1:muscle":[["Swimming makes your *muscles* stronger.","Bơi lội làm cơ bắp của bạn khỏe hơn."],["After the long run, my leg *muscles* hurt.","Sau buổi chạy dài, cơ chân tôi bị đau."],["He goes to the gym to build *muscle*.","Anh ấy đến phòng tập để tăng cơ bắp."]],"1:origami":[["*Origami* is the art of folding paper into shapes.","Origami là nghệ thuật gấp giấy thành các hình."],["My sister can make a paper crane using *origami*.","Em gái tôi có thể gấp con hạc giấy theo kiểu origami."],["We had an *origami* class at the library last Saturday.","Thứ Bảy tuần trước chúng tôi học một lớp gấp giấy ở thư viện."]],"1:the outdoors":[["My family loves *the outdoors*, so we often go camping.","Gia đình tôi thích ra vùng thôn quê nên chúng tôi hay đi cắm trại."],["Spending time in *the outdoors* is good for your health.","Dành thời gian ở vùng thôn quê, ngoài trời rất tốt cho sức khỏe."],["City children don't have many chances to enjoy *the outdoors*.","Trẻ em thành phố không có nhiều cơ hội tận hưởng vùng thôn quê."]],"1:prefer":[["I *prefer* reading books to watching TV.","Tôi thích đọc sách hơn xem ti vi."],["Which do you *prefer*, tea or milk?","Bạn thích cái nào hơn, trà hay sữa?"],["My brother *prefers* playing football outdoors.","Anh trai tôi thích chơi bóng đá ngoài trời hơn."]],"1:puzzle":[["We spent the evening doing a jigsaw *puzzle*.","Chúng tôi dành cả buổi tối chơi ghép hình."],["My grandpa does a crossword *puzzle* every morning.","Ông tôi giải ô chữ mỗi sáng."],["This *puzzle* is too difficult for me to solve.","Câu đố này quá khó để tôi giải."]],"1:resort":[["We stayed at a beach *resort* in Nha Trang last summer.","Hè năm ngoái chúng tôi ở một khu nghỉ dưỡng biển ở Nha Trang."],["The *resort* has three swimming pools.","Khu nghỉ dưỡng có ba bể bơi."],["Many tourists visit mountain *resorts* in Da Lat.","Nhiều du khách đến các khu nghỉ dưỡng trên núi ở Đà Lạt."]],"1:snowboarding":[["*Snowboarding* is a popular winter sport in Japan.","Trượt ván tuyết là môn thể thao mùa đông phổ biến ở Nhật Bản."],["He tried *snowboarding* for the first time in Korea.","Anh ấy thử trượt ván tuyết lần đầu ở Hàn Quốc."],["You need good balance to enjoy *snowboarding*.","Bạn cần giữ thăng bằng tốt để chơi trượt ván tuyết."]],"1:stay in shape":[["I go jogging every morning to *stay in shape*.","Tôi chạy bộ mỗi sáng để giữ dáng."],["Eating healthy food helps you *stay in shape*.","Ăn uống lành mạnh giúp bạn giữ dáng."],["My mum does yoga to *stay in shape*.","Mẹ tôi tập yoga để giữ dáng."]],"2:catch":[["My uncle *caught* a big fish in the river.","Chú tôi câu được một con cá to ở sông."],["Fishermen *catch* a lot of fish in this season.","Ngư dân đánh được nhiều cá vào mùa này."],["Let's go to the pond and try to *catch* some fish.","Mình ra ao thử câu vài con cá nhé."]],"2:cattle":[["The farmers take their *cattle* to the field every morning.","Nông dân dắt gia súc ra đồng mỗi sáng."],["The *cattle* are eating grass on the hill.","Đàn gia súc đang ăn cỏ trên đồi."],["My grandparents keep *cattle* and chickens on their farm.","Ông bà tôi nuôi gia súc và gà ở trang trại."]],"2:combine harvester":[["A *combine harvester* can cut and thresh rice at the same time.","Máy gặt đập liên hợp có thể vừa cắt vừa tuốt lúa."],["Farmers now use *combine harvesters* to save time.","Bây giờ nông dân dùng máy gặt đập liên hợp để tiết kiệm thời gian."],["The *combine harvester* moved slowly across the paddy field.","Chiếc máy gặt đập liên hợp chạy chầm chậm qua cánh đồng lúa."]],"2:crop":[["Rice is the main *crop* in the Mekong Delta.","Lúa là cây trồng chính ở đồng bằng sông Cửu Long."],["The farmers had a good *crop* this year.","Năm nay nông dân được một vụ mùa bội thu."],["Heavy rain destroyed most of the *crops*.","Mưa lớn đã phá hỏng phần lớn mùa màng."]],"2:cultivate":[["People in this village *cultivate* rice and vegetables.","Người dân làng này trồng lúa và rau."],["My grandfather *cultivates* tea on the hills.","Ông tôi trồng chè trên đồi."],["They *cultivate* the land with traditional tools.","Họ canh tác đất bằng những công cụ truyền thống."]],"2:dry":[["Farmers *dry* rice in the sun after the harvest.","Nông dân phơi lúa dưới nắng sau vụ gặt."],["My mum *dries* fish in the sun before Tet.","Mẹ tôi phơi cá dưới nắng trước Tết."],["They *dried* the corn in the yard.","Họ phơi ngô ngoài sân."]],"2:feed":[["I help my grandma *feed* the chickens every morning.","Mỗi sáng tôi giúp bà cho gà ăn."],["Don't forget to *feed* the cat.","Đừng quên cho mèo ăn nhé."],["The children *fed* the ducks by the pond.","Bọn trẻ cho vịt ăn bên bờ ao."]],"2:ferry":[["We took a *ferry* to cross the river.","Chúng tôi đi phà qua sông."],["The *ferry* leaves every thirty minutes.","Cứ ba mươi phút lại có một chuyến phà."],["There were many motorbikes on the *ferry*.","Trên phà có rất nhiều xe máy."]],"2:harvest":[["Farmers are very busy at *harvest* time.","Nông dân rất bận rộn vào mùa gặt."],["They *harvest* rice twice a year.","Họ thu hoạch lúa hai lần một năm."],["This year's coffee *harvest* was very good.","Vụ thu hoạch cà phê năm nay rất tốt."]],"2:herd":[["The boys *herd* the buffaloes to the river every afternoon.","Các cậu bé chăn trâu ra sông mỗi buổi chiều."],["He uses a dog to help him *herd* the sheep.","Anh ấy dùng chó để giúp chăn cừu."],["In the past, children often *herded* cattle after school.","Ngày xưa, trẻ em thường đi chăn gia súc sau giờ học."]],"2:hospitable":[["The villagers were very *hospitable* to us.","Dân làng rất hiếu khách với chúng tôi."],["People in the countryside are friendly and *hospitable*.","Người dân ở nông thôn thân thiện và hiếu khách."],["Our *hospitable* host invited us to stay for dinner.","Chủ nhà hiếu khách mời chúng tôi ở lại ăn tối."]],"2:lighthouse":[["The *lighthouse* helps ships find their way at night.","Ngọn hải đăng giúp tàu thuyền tìm đường vào ban đêm."],["We climbed to the top of the *lighthouse* to see the sea.","Chúng tôi leo lên đỉnh hải đăng để ngắm biển."],["There is an old *lighthouse* on the island.","Trên đảo có một ngọn hải đăng cũ."]],"2:load":[["The farmers *load* the rice onto the truck.","Nông dân chất lúa lên xe tải."],["We *loaded* the boxes into the car before the trip.","Chúng tôi chất các thùng lên xe trước chuyến đi."],["They are *loading* vegetables onto the boat.","Họ đang chất rau lên thuyền."]],"2:milk":[["My uncle *milks* the cows every morning.","Chú tôi vắt sữa bò mỗi sáng."],["Have you ever *milked* a goat?","Bạn đã bao giờ vắt sữa dê chưa?"],["The children watched the farmer *milk* a cow.","Bọn trẻ xem bác nông dân vắt sữa bò."]],"2:orchard":[["There are many mango trees in my grandpa's *orchard*.","Có rất nhiều cây xoài trong vườn cây ăn quả của ông tôi."],["We picked oranges in the *orchard* yesterday.","Hôm qua chúng tôi hái cam trong vườn cây ăn quả."],["The *orchards* in the Mekong Delta attract many tourists.","Các vườn cây ăn quả ở đồng bằng sông Cửu Long thu hút nhiều du khách."]],"2:paddy field":[["The *paddy fields* turn golden before the harvest.","Những cánh đồng lúa chuyển sang màu vàng trước mùa gặt."],["Farmers are working hard in the *paddy field*.","Nông dân đang làm việc chăm chỉ trên ruộng lúa."],["We walked along the *paddy fields* to the village.","Chúng tôi đi dọc những ruộng lúa vào làng."]],"2:picturesque":[["Sa Pa is famous for its *picturesque* rice terraces.","Sa Pa nổi tiếng với những thửa ruộng bậc thang đẹp như tranh."],["We stayed in a *picturesque* village by the river.","Chúng tôi ở một ngôi làng đẹp như tranh bên sông."],["The countryside is very *picturesque* in spring.","Nông thôn rất đẹp vào mùa xuân."]],"2:plough":[["In the past, farmers used buffaloes to *plough* the fields.","Ngày xưa, nông dân dùng trâu để cày ruộng."],["They *plough* the land before planting rice.","Họ cày đất trước khi cấy lúa."],["My grandfather *ploughed* the field all morning.","Ông tôi cày ruộng cả buổi sáng."]],"2:stretch":[["The rice fields *stretch* as far as the eye can see.","Những cánh đồng lúa trải dài tít tắp."],["The beach *stretches* for ten kilometres.","Bãi biển kéo dài mười ki-lô-mét."],["Green hills *stretch* along the road to the village.","Những ngọn đồi xanh kéo dài dọc con đường vào làng."]],"2:unload":[["The workers *unload* the goods from the truck.","Công nhân dỡ hàng từ xe tải xuống."],["Can you help me *unload* the car?","Bạn giúp tôi dỡ đồ khỏi xe được không?"],["They *unloaded* the fish as soon as the boat arrived.","Họ dỡ cá xuống ngay khi thuyền cập bến."]],"2:vast":[["The farm covers a *vast* area of land.","Trang trại rộng trên một vùng đất rộng lớn."],["We could see the *vast* sea from the hill.","Từ trên đồi chúng tôi có thể nhìn thấy biển cả mênh mông."],["Mongolia has *vast* grasslands.","Mông Cổ có những đồng cỏ bao la."]],"2:well-trained":[["The village has many *well-trained* craftsmen.","Làng có nhiều thợ thủ công lành nghề."],["Our football team has a *well-trained* coach.","Đội bóng của chúng tôi có một huấn luyện viên có tay nghề."],["The workers at the factory are all *well-trained*.","Công nhân ở nhà máy đều lành nghề."]],"3:account":[["I created an *account* on a learning website.","Tôi đã tạo một tài khoản trên một trang web học tập."],["Don't share your *account* password with anyone.","Đừng chia sẻ mật khẩu tài khoản với ai."],["My parents helped me set up an email *account*.","Bố mẹ giúp tôi lập một tài khoản email."]],"3:browse":[["I often *browse* the Internet for English songs.","Tôi thường lướt mạng tìm các bài hát tiếng Anh."],["She spent an hour *browsing* websites about cooking.","Cô ấy dành một tiếng lướt các trang web về nấu ăn."],["Teenagers *browse* social media on their phones every day.","Thanh thiếu niên lướt mạng xã hội trên điện thoại mỗi ngày."]],"3:bully":[["The *bully* took my friend's lunch money.","Kẻ bắt nạt lấy tiền ăn trưa của bạn tôi."],["If a *bully* hurts you, tell a teacher.","Nếu bị kẻ bắt nạt làm đau, hãy báo với thầy cô."],["Nobody wanted to sit next to the class *bully*.","Không ai muốn ngồi cạnh kẻ hay bắt nạt trong lớp."]],"3:bullying":[["Our school has rules against *bullying*.","Trường chúng tôi có nội quy chống bắt nạt."],["Online *bullying* can make teenagers feel sad and lonely.","Bắt nạt trên mạng có thể khiến thanh thiếu niên buồn bã và cô đơn."],["We should speak up when we see *bullying*.","Chúng ta nên lên tiếng khi thấy hành vi bắt nạt."]],"3:concentrate":[["I can't *concentrate* when the TV is on.","Tôi không thể tập trung khi ti vi đang bật."],["You should *concentrate* on your studies before the exam.","Bạn nên tập trung vào việc học trước kỳ thi."],["She turned off her phone to *concentrate* on her homework.","Cô ấy tắt điện thoại để tập trung làm bài tập."]],"3:connect":[["Social media helps us *connect* with friends.","Mạng xã hội giúp chúng ta kết nối với bạn bè."],["Can you *connect* the laptop to the Wi-Fi?","Bạn kết nối máy tính xách tay với Wi-Fi được không?"],["The bridge *connects* the two villages.","Cây cầu nối hai ngôi làng."]],"3:craft":[["My sister loves making paper *crafts*.","Chị tôi thích làm đồ thủ công bằng giấy."],["We have a *craft* lesson every Friday.","Thứ Sáu nào chúng tôi cũng có tiết thủ công."],["Pottery is a traditional *craft* in Bat Trang.","Làm gốm là nghề thủ công truyền thống ở Bát Tràng."]],"3:enjoyable":[["The school trip was really *enjoyable*.","Chuyến đi của trường thật sự rất thú vị."],["Learning English with songs is *enjoyable*.","Học tiếng Anh qua bài hát rất thú vị."],["We had an *enjoyable* evening with our classmates.","Chúng tôi có một buổi tối vui vẻ cùng các bạn cùng lớp."]],"3:expectation":[["My parents have high *expectations* of me.","Bố mẹ kỳ vọng rất nhiều vào tôi."],["The film was better than my *expectations*.","Bộ phim hay hơn tôi mong đợi."],["Teenagers sometimes feel stressed because of other people's *expectations*.","Thanh thiếu niên đôi khi căng thẳng vì kỳ vọng của người khác."]],"3:focused":[["Stay *focused* during the test.","Hãy tập trung trong giờ kiểm tra."],["She is very *focused* on winning the competition.","Cô ấy rất chuyên tâm vào mục tiêu giành chiến thắng trong cuộc thi."],["It's hard to stay *focused* when you are tired.","Thật khó giữ tập trung khi bạn mệt."]],"3:forum":[["I asked a question about maths on an online *forum*.","Tôi đặt câu hỏi về môn toán trên một diễn đàn trực tuyến."],["Students share study tips on the school *forum*.","Học sinh chia sẻ mẹo học tập trên diễn đàn của trường."],["Be polite when you post on a *forum*.","Hãy lịch sự khi đăng bài trên diễn đàn."]],"3:log (on to)":[["You need a password to *log on to* the website.","Bạn cần mật khẩu để đăng nhập vào trang web."],["I *logged on to* my account to check my messages.","Tôi đăng nhập vào tài khoản để kiểm tra tin nhắn."],["Students *log on to* the learning platform every evening.","Học sinh đăng nhập vào nền tảng học tập mỗi tối."]],"3:mature":[["Lan is very *mature* for her age.","Lan rất chín chắn so với tuổi."],["A *mature* person thinks carefully before acting.","Người trưởng thành suy nghĩ kỹ trước khi hành động."],["He became more *mature* after living away from home.","Cậu ấy trưởng thành hơn sau khi sống xa nhà."]],"3:media":[["Social *media* is very popular among teenagers.","Mạng xã hội rất phổ biến với thanh thiếu niên."],["The news spread quickly through the *media*.","Tin tức lan truyền nhanh chóng qua các phương tiện truyền thông."],["We should not believe everything we see in the *media*.","Chúng ta không nên tin mọi thứ thấy trên truyền thông."]],"3:midterm":[["We have our *midterm* exams next week.","Tuần sau chúng tôi thi giữa kì."],["I got a good mark in my *midterm* test.","Tôi được điểm tốt trong bài kiểm tra giữa kì."],["Many students feel stressed before the *midterm* tests.","Nhiều học sinh căng thẳng trước các bài kiểm tra giữa kì."]],"3:notification":[["I turn off my phone *notifications* when I study.","Tôi tắt thông báo điện thoại khi học bài."],["I got a *notification* about a new message.","Tôi nhận được thông báo có tin nhắn mới."],["Too many *notifications* can distract you.","Quá nhiều thông báo có thể làm bạn mất tập trung."]],"3:peer":[["Teenagers often care about what their *peers* think.","Thanh thiếu niên thường quan tâm đến suy nghĩ của bạn bè đồng lứa."],["Learning with your *peers* can be fun and useful.","Học cùng bạn đồng lứa có thể vừa vui vừa bổ ích."],["He felt *peer* pressure to buy an expensive phone.","Cậu ấy chịu áp lực từ bạn bè phải mua một chiếc điện thoại đắt tiền."]],"3:pressure":[["Students are under a lot of *pressure* before exams.","Học sinh chịu nhiều áp lực trước kỳ thi."],["Don't put too much *pressure* on yourself.","Đừng tạo quá nhiều áp lực cho bản thân."],["Peer *pressure* can make teenagers do things they don't want to do.","Áp lực từ bạn bè có thể khiến thanh thiếu niên làm những việc mình không muốn."]],"3:schoolwork":[["I finish my *schoolwork* before playing games.","Tôi làm xong bài vở rồi mới chơi game."],["She has a lot of *schoolwork* this week.","Tuần này cô ấy có nhiều bài vở."],["My parents help me with my *schoolwork*.","Bố mẹ giúp tôi làm bài."]],"3:session":[["We have a two-hour English *session* on Monday.","Thứ Hai chúng tôi có một buổi học tiếng Anh kéo dài hai tiếng."],["The online *session* starts at 8 p.m.","Buổi học trực tuyến bắt đầu lúc 8 giờ tối."],["Each swimming *session* lasts 45 minutes.","Mỗi buổi học bơi kéo dài 45 phút."]],"3:stress":[["Too much homework causes *stress* for students.","Quá nhiều bài tập gây căng thẳng cho học sinh."],["Listening to music helps me reduce *stress*.","Nghe nhạc giúp tôi giảm căng thẳng."],["She was under a lot of *stress* before the exam.","Cô ấy rất căng thẳng trước kỳ thi."]],"3:stressful":[["Exam week is always *stressful*.","Tuần thi lúc nào cũng căng thẳng."],["Moving to a new school can be *stressful*.","Chuyển đến trường mới có thể gây căng thẳng."],["It was a *stressful* day, so I went to bed early.","Hôm đó là một ngày căng thẳng nên tôi đi ngủ sớm."]],"3:upload":[["I *uploaded* the photos of our trip to Facebook.","Tôi đã tải ảnh chuyến đi của chúng tôi lên Facebook."],["Please *upload* your homework to the class website.","Hãy tải bài tập lên trang web của lớp."],["He *uploads* a new video every week.","Mỗi tuần cậu ấy tải lên một video mới."]],"3:user-friendly":[["This app is very *user-friendly*.","Ứng dụng này rất dễ dùng."],["The new website is *user-friendly*, even for my grandma.","Trang web mới rất dễ dùng, kể cả với bà tôi."],["We need a *user-friendly* phone for older people.","Chúng ta cần một chiếc điện thoại dễ dùng cho người lớn tuổi."]],"3:website":[["Our school has a new *website*.","Trường chúng tôi có trang web mới."],["I found this recipe on a cooking *website*.","Tôi tìm thấy công thức này trên một trang web nấu ăn."],["This *website* has many useful English lessons.","Trang web này có nhiều bài học tiếng Anh hữu ích."]],"4:communal house":[["The Bahnar people hold festivals at their *communal house*.","Người Ba Na tổ chức lễ hội ở nhà rông."],["The *communal house* is the tallest building in the village.","Nhà rông là ngôi nhà cao nhất trong làng."],["Villagers meet at the *communal house* to discuss important things.","Dân làng họp ở nhà sinh hoạt cộng đồng để bàn những việc quan trọng."]],"4:costume":[["The Hmong girls wore colourful traditional *costumes*.","Các cô gái H'Mông mặc trang phục truyền thống sặc sỡ."],["Each ethnic group has its own *costume*.","Mỗi dân tộc có trang phục riêng."],["She made her own *costume* for the school festival.","Cô ấy tự may trang phục cho lễ hội của trường."]],"4:ethnic (group)":[["Viet Nam has 54 *ethnic groups*.","Việt Nam có 54 dân tộc."],["The Tay are one of the largest *ethnic* minority groups.","Người Tày là một trong những dân tộc thiểu số đông nhất."],["We visited a museum about *ethnic* cultures in Ha Noi.","Chúng tôi đến thăm một bảo tàng về văn hóa các dân tộc ở Hà Nội."]],"4:feature":[["Stilt houses are a special *feature* of many ethnic villages.","Nhà sàn là một nét đặc trưng của nhiều bản làng dân tộc."],["One *feature* of this festival is the gong performance.","Một nét đặc biệt của lễ hội này là màn biểu diễn cồng chiêng."],["Big eyes are the main *feature* of her face.","Đôi mắt to là nét nổi bật trên khuôn mặt cô ấy."]],"4:flute":[["He plays the bamboo *flute* very well.","Anh ấy thổi sáo trúc rất hay."],["The sound of the *flute* came from the hills.","Tiếng sáo vọng lại từ những ngọn đồi."],["Young men in the village often play the *flute* at festivals.","Các chàng trai trong làng thường thổi sáo trong lễ hội."]],"4:folk":[["My grandma sings *folk* songs to me.","Bà hát dân ca cho tôi nghe."],["We watched a *folk* dance at the festival.","Chúng tôi xem một điệu múa dân gian ở lễ hội."],["Many *folk* tales teach us to be kind.","Nhiều truyện dân gian dạy chúng ta sống tử tế."]],"4:gong":[["You can hear *gongs* at festivals in the Central Highlands.","Bạn có thể nghe tiếng cồng chiêng trong các lễ hội ở Tây Nguyên."],["The men beat the *gongs* and the women danced.","Những người đàn ông đánh cồng còn phụ nữ thì múa."],["*Gong* culture of the Central Highlands is recognised by UNESCO.","Văn hóa cồng chiêng Tây Nguyên được UNESCO công nhận."]],"4:highland":[["Many ethnic groups live in the *highlands*.","Nhiều dân tộc sống ở vùng cao nguyên."],["Coffee grows well in the Central *Highlands*.","Cà phê phát triển tốt ở Tây Nguyên."],["The weather in the *highlands* is cool all year round.","Thời tiết ở vùng cao nguyên mát mẻ quanh năm."]],"4:livestock":[["Many families in the mountains raise *livestock* such as pigs and buffaloes.","Nhiều gia đình ở vùng núi nuôi gia súc như lợn và trâu."],["Farmers sell their *livestock* at the market.","Nông dân bán gia súc ở chợ."],["The flood killed a lot of *livestock*.","Trận lũ làm chết nhiều gia súc."]],"4:minority":[["The Ede are an ethnic *minority* in the Central Highlands.","Người Ê Đê là một dân tộc thiểu số ở Tây Nguyên."],["Many ethnic *minorities* have their own languages.","Nhiều dân tộc thiểu số có ngôn ngữ riêng."],["Ethnic *minority* children learn both their own language and Vietnamese.","Trẻ em dân tộc thiểu số học cả tiếng mẹ đẻ và tiếng Việt."]],"4:overlook":[["Our hotel room *overlooks* the rice terraces.","Phòng khách sạn của chúng tôi nhìn ra ruộng bậc thang."],["The stilt house *overlooks* a beautiful stream.","Ngôi nhà sàn nhìn ra một con suối đẹp."],["The village *overlooks* a large lake.","Ngôi làng nhìn ra một hồ nước lớn."]],"4:post":[["The stilt house stands on strong wooden *posts*.","Ngôi nhà sàn đứng trên những chiếc cột gỗ chắc chắn."],["They tied the buffalo to a *post*.","Họ buộc con trâu vào một chiếc cột."],["The *posts* of the communal house are beautifully carved.","Các cột của nhà rông được chạm khắc rất đẹp."]],"4:raise":[["People in this village *raise* cattle and goats.","Người dân làng này chăn nuôi gia súc và dê."],["My grandparents *raise* chickens in the backyard.","Ông bà tôi nuôi gà ở sân sau."],["They *raise* fish in ponds near their houses.","Họ nuôi cá trong ao gần nhà."]],"4:soil":[["The *soil* here is good for growing tea.","Đất ở đây tốt để trồng chè."],["Farmers add natural fertiliser to make the *soil* richer.","Nông dân bón phân tự nhiên để đất màu mỡ hơn."],["The rain washed away the *soil* on the hill.","Mưa cuốn trôi lớp đất trên đồi."]],"4:staircase":[["The stilt house has a wooden *staircase* at the front.","Nhà sàn có một cầu thang gỗ ở phía trước."],["Be careful when you walk down the *staircase*.","Hãy cẩn thận khi đi xuống cầu thang."],["The old *staircase* leads to the second floor.","Chiếc cầu thang cũ dẫn lên tầng hai."]],"4:statue":[["There is a big *statue* in front of the museum.","Có một bức tượng lớn trước bảo tàng."],["People in the Central Highlands carve wooden *statues* for their graves.","Người dân Tây Nguyên tạc tượng gỗ cho nhà mồ."],["Tourists took photos next to the *statue*.","Du khách chụp ảnh bên cạnh bức tượng."]],"4:stilt house":[["The Thai people live in *stilt houses*.","Người Thái sống trong nhà sàn."],["We stayed in a *stilt house* in Mai Chau.","Chúng tôi ở trong một ngôi nhà sàn ở Mai Châu."],["Animals are kept under the *stilt house*.","Vật nuôi được nhốt dưới gầm nhà sàn."]],"4:terraced":[["The *terraced* fields in Sa Pa are very beautiful.","Những cánh ruộng bậc thang ở Sa Pa rất đẹp."],["The Hmong grow rice on *terraced* fields.","Người H'Mông trồng lúa trên ruộng bậc thang."],["Many tourists come to take photos of the *terraced* rice fields.","Nhiều du khách đến chụp ảnh ruộng lúa bậc thang."]],"4:weave":[["The women in the village *weave* cloth on wooden looms.","Phụ nữ trong làng dệt vải bằng khung cửi gỗ."],["My grandma taught me how to *weave* a basket.","Bà dạy tôi cách đan giỏ."],["They *weave* beautiful patterns into their costumes.","Họ dệt những họa tiết đẹp lên trang phục."]],"4:wooden":[["The children played with *wooden* toys.","Bọn trẻ chơi đồ chơi bằng gỗ."],["The communal house has a *wooden* floor.","Nhà rông có sàn bằng gỗ."],["My grandpa made a *wooden* table for our kitchen.","Ông tôi đóng một cái bàn gỗ cho bếp nhà tôi."]],"5:acrobatics":[["The children loved the *acrobatics* show at the festival.","Bọn trẻ rất thích màn nhào lộn ở lễ hội."],["*Acrobatics* needs a lot of practice and strength.","Nhào lộn cần tập luyện nhiều và có sức khỏe."],["We watched amazing *acrobatics* at the circus.","Chúng tôi xem những màn nhào lộn tuyệt vời ở rạp xiếc."]],"5:admire":[["I *admire* my grandfather for his kindness.","Tôi ngưỡng mộ ông tôi vì sự tốt bụng của ông."],["Tourists *admire* the beautiful lanterns in Hoi An.","Du khách chiêm ngưỡng những chiếc đèn lồng đẹp ở Hội An."],["We *admired* the skill of the young acrobats.","Chúng tôi khâm phục tài năng của các diễn viên nhào lộn trẻ."]],"5:bad spirit":[["People believe the bamboo pole keeps *bad spirits* away during Tet.","Người ta tin cây nêu giúp xua đuổi tà ma trong dịp Tết."],["The lion dance is said to chase away *bad spirits*.","Người ta nói múa lân giúp xua đuổi tà ma."],["In the past, firecrackers were used to frighten *bad spirits*.","Ngày xưa, pháo được dùng để làm tà ma sợ hãi."]],"5:bamboo pole":[["Some families put up a *bamboo pole* in front of their house at Tet.","Một số gia đình dựng cây nêu trước nhà vào dịp Tết."],["The *bamboo pole* is decorated with red paper and small bells.","Cây nêu được trang trí bằng giấy đỏ và những chiếc chuông nhỏ."],["People take down the *bamboo pole* on the seventh day of Tet.","Người ta hạ cây nêu vào ngày mùng bảy Tết."]],"5:carp":[["Vietnamese people release *carp* on Kitchen Gods' Day.","Người Việt thả cá chép vào ngày ông Công ông Táo."],["There are many red *carp* in the pond.","Trong ao có nhiều cá chép đỏ."],["In the story, the *carp* turned into a dragon.","Trong câu chuyện, cá chép hóa rồng."]],"5:worship":[["Vietnamese people *worship* their ancestors.","Người Việt thờ cúng tổ tiên."],["Many families *worship* the Kitchen Gods.","Nhiều gia đình thờ ông Công ông Táo."],["People go to the pagoda to *worship* on the first day of the lunar month.","Mọi người đi chùa lễ bái vào ngày mùng một âm lịch."]],"5:young rice":[["*Young rice* is a special food of Ha Noi in autumn.","Cốm là món ăn đặc biệt của Hà Nội vào mùa thu."],["*Young rice* is usually wrapped in lotus leaves.","Cốm thường được gói trong lá sen."],["My grandma bought some *young rice* from Vong village.","Bà tôi mua cốm làng Vòng."]],"6:dogsled":[["In Alaska, people travel by *dogsled* in winter.","Ở Alaska, người ta đi lại bằng xe trượt tuyết chó kéo vào mùa đông."],["Ten dogs pulled the *dogsled* across the snow.","Mười chú chó kéo chiếc xe trượt tuyết băng qua tuyết."],["Riding a *dogsled* is an exciting experience.","Đi xe trượt tuyết chó kéo là một trải nghiệm thú vị."]],"6:experience":[["Tourists can *experience* the local lifestyle in this village.","Du khách có thể trải nghiệm lối sống địa phương ở ngôi làng này."],["I *experienced* snow for the first time in Japan.","Tôi được trải nghiệm tuyết lần đầu ở Nhật Bản."],["Students should *experience* life in the countryside.","Học sinh nên trải nghiệm cuộc sống ở nông thôn."]],"6:greet":[["Japanese people *greet* each other by bowing.","Người Nhật chào nhau bằng cách cúi đầu."],["The host *greeted* us at the door.","Chủ nhà chào đón chúng tôi ở cửa."],["Students stand up to *greet* the teacher.","Học sinh đứng dậy chào thầy cô."]],"6:greeting":[["\"Xin chào\" is a common Vietnamese *greeting*.","\"Xin chào\" là lời chào phổ biến của người Việt."],["A handshake is a popular *greeting* in many countries.","Bắt tay là cách chào phổ biến ở nhiều nước."],["We sent New Year *greetings* to our teachers.","Chúng tôi gửi lời chào năm mới tới thầy cô."]],"6:habit":[["Reading before bed is a good *habit*.","Đọc sách trước khi ngủ là một thói quen tốt."],["Eating too much fast food is a bad *habit*.","Ăn quá nhiều đồ ăn nhanh là một thói quen xấu."],["It's hard to change an old *habit*.","Thật khó thay đổi một thói quen cũ."]],"6:in the habit of":[["My dad is *in the habit of* reading the news every morning.","Bố tôi có thói quen đọc tin tức mỗi sáng."],["She is *in the habit of* drinking a glass of milk before bed.","Cô ấy có thói quen uống một cốc sữa trước khi ngủ."],["Many teenagers are *in the habit of* checking their phones at night.","Nhiều thanh thiếu niên có thói quen kiểm tra điện thoại vào ban đêm."]],"6:hurry":[["*Hurry* up, or we'll miss the bus!","Nhanh lên, không thì chúng ta lỡ xe buýt mất!"],["There's no *hurry*; we have plenty of time.","Không cần vội; chúng ta còn nhiều thời gian."],["She *hurried* to school because she got up late.","Cô ấy vội vã đến trường vì dậy muộn."]],"6:in a hurry":[["Sorry, I can't talk now. I'm *in a hurry*.","Xin lỗi, giờ tôi không nói chuyện được. Tôi đang vội."],["People in big cities always seem to be *in a hurry*.","Người ở các thành phố lớn dường như lúc nào cũng vội vã."],["He left the house *in a hurry* and forgot his keys.","Anh ấy vội vàng ra khỏi nhà và quên chìa khóa."]],"6:igloo":[["An *igloo* is a house made of snow and ice.","Lều tuyết là ngôi nhà làm bằng tuyết và băng."],["The Inuit used to build *igloos* in winter.","Người Inuit từng dựng lều tuyết vào mùa đông."],["It is surprisingly warm inside an *igloo*.","Bên trong lều tuyết ấm áp đến bất ngờ."]],"6:impact":[["Technology has a big *impact* on our lifestyle.","Công nghệ có ảnh hưởng lớn đến lối sống của chúng ta."],["Social media has both good and bad *impacts* on teenagers.","Mạng xã hội có cả ảnh hưởng tốt và xấu đến thanh thiếu niên."],["Tourism has a strong *impact* on local life.","Du lịch có ảnh hưởng mạnh đến đời sống địa phương."]],"6:independent":[["Teenagers want to be more *independent*.","Thanh thiếu niên muốn được độc lập hơn."],["Living alone taught her to be *independent*.","Sống một mình dạy cô ấy cách tự lập."],["He is *independent* and can cook for himself.","Cậu ấy tự lập và có thể tự nấu ăn."]],"6:interact":[["Students *interact* with each other in group work.","Học sinh tương tác với nhau khi làm việc nhóm."],["Online games let you *interact* with players around the world.","Trò chơi trực tuyến cho phép bạn tương tác với người chơi khắp thế giới."],["Children learn by *interacting* with others.","Trẻ em học hỏi qua việc tương tác với người khác."]],"6:interaction":[["Face-to-face *interaction* is important for children.","Giao tiếp trực tiếp rất quan trọng với trẻ em."],["There is a lot of *interaction* between teachers and students in this class.","Trong lớp này có nhiều sự tương tác giữa thầy cô và học sinh."],["Online learning has less *interaction* than classroom learning.","Học trực tuyến có ít sự tương tác hơn học trên lớp."]],"6:lifestyle":[["A healthy *lifestyle* includes good food and exercise.","Lối sống lành mạnh gồm ăn uống tốt và tập thể dục."],["The *lifestyle* in the city is very different from the countryside.","Lối sống ở thành phố rất khác ở nông thôn."],["Nomadic people have a simple *lifestyle*.","Người du mục có lối sống giản dị."]],"6:make craft":[["People in this village *make crafts* from bamboo.","Người dân làng này làm hàng thủ công từ tre."],["We learned to *make crafts* in our art class.","Chúng tôi học làm đồ thủ công trong giờ mỹ thuật."],["My grandma likes to *make crafts* to sell at the Tet market.","Bà tôi thích làm đồ thủ công để bán ở chợ Tết."]],"6:maintain":[["We should *maintain* our traditional customs.","Chúng ta nên gìn giữ các phong tục truyền thống."],["It's important to *maintain* a healthy lifestyle.","Duy trì lối sống lành mạnh là điều quan trọng."],["The villagers work together to *maintain* the communal house.","Dân làng cùng nhau giữ gìn nhà rông."]],"6:musher":[["The *musher* shouted commands to his dogs.","Người điều khiển xe hét ra lệnh cho đàn chó."],["A good *musher* takes very good care of the dogs.","Người điều khiển xe trượt tuyết giỏi chăm sóc đàn chó rất chu đáo."],["The *musher* and his dogs won the dogsled race.","Người điều khiển xe và đàn chó đã thắng cuộc đua xe trượt tuyết chó kéo."]],"6:nomadic":[["*Nomadic* people move from place to place with their animals.","Người du mục di chuyển từ nơi này sang nơi khác cùng đàn gia súc."],["Some families in Mongolia still live a *nomadic* life.","Một số gia đình ở Mông Cổ vẫn sống cuộc sống du mục."],["*Nomadic* children often learn to ride horses at a young age.","Trẻ em du mục thường học cưỡi ngựa từ nhỏ."]],"6:offline":[["Our club has an *offline* meeting every month.","Câu lạc bộ của chúng tôi có buổi gặp mặt trực tiếp hằng tháng."],["I prefer *offline* classes to online ones.","Tôi thích học trực tiếp hơn học trực tuyến."],["Let's meet *offline* and talk about the project.","Mình gặp trực tiếp rồi bàn về dự án nhé."]],"6:online":[["I take an *online* English course.","Tôi học một khóa tiếng Anh trực tuyến."],["My mum often buys clothes *online*.","Mẹ tôi hay mua quần áo trên mạng."],["Students can hand in their homework *online*.","Học sinh có thể nộp bài tập trực tuyến."]],"6:online learning":[["*Online learning* became popular during the epidemic.","Học trực tuyến trở nên phổ biến trong thời gian dịch bệnh."],["*Online learning* allows students to study at home.","Học trực tuyến giúp học sinh học tại nhà."],["Some students find *online learning* boring.","Một số học sinh thấy học trực tuyến nhàm chán."]],"6:revive":[["The village is trying to *revive* its traditional crafts.","Ngôi làng đang cố gắng khôi phục các nghề thủ công truyền thống."],["They *revived* an old festival after fifty years.","Họ đã làm sống lại một lễ hội cũ sau năm mươi năm."],["Young people help *revive* folk songs on social media.","Giới trẻ giúp hồi sinh dân ca trên mạng xã hội."]],"6:serve":[["The restaurant *serves* traditional food.","Nhà hàng phục vụ món ăn truyền thống."],["Pho is often *served* with fresh herbs.","Phở thường được dọn kèm rau thơm."],["The waiter *served* us very quickly.","Người bồi bàn phục vụ chúng tôi rất nhanh."]],"6:staple":[["Rice is the *staple* food of Vietnamese people.","Gạo là lương thực chính của người Việt."],["Bread is a *staple* food in many Western countries.","Bánh mì là thực phẩm chủ yếu ở nhiều nước phương Tây."],["Corn is a *staple* crop in some mountainous areas.","Ngô là cây lương thực chính ở một số vùng núi."]],"6:street food":[["Ha Noi is famous for its *street food*.","Hà Nội nổi tiếng với ẩm thực đường phố."],["Banh mi is a popular *street food* in Viet Nam.","Bánh mì là món ăn đường phố phổ biến ở Việt Nam."],["Tourists love trying *street food* at night markets.","Du khách thích thử đồ ăn đường phố ở chợ đêm."]],"6:tribal":[["The *tribal* people live deep in the forest.","Những người thuộc bộ tộc sống sâu trong rừng."],["They performed a *tribal* dance around the fire.","Họ biểu diễn một điệu múa của bộ tộc quanh đống lửa."],["*Tribal* customs are passed down from generation to generation.","Phong tục của bộ lạc được truyền từ đời này sang đời khác."]],"7:carbon dioxide":[["Trees take in *carbon dioxide* and give out oxygen.","Cây xanh hấp thụ khí CO2 (đi ô xít các bon) và nhả ra khí ô-xi."],["Cars produce a lot of *carbon dioxide*.","Ô tô thải ra nhiều khí CO2."],["Too much *carbon dioxide* makes the Earth warmer.","Quá nhiều khí CO2 làm Trái Đất nóng lên."]],"7:carbon footprint":[["Cycling to school can reduce your *carbon footprint*.","Đạp xe đến trường có thể giảm dấu chân các bon của bạn."],["Flying increases our *carbon footprint* a lot.","Đi máy bay làm tăng đáng kể dấu chân các bon của chúng ta."],["We can lower our *carbon footprint* by saving electricity.","Chúng ta có thể giảm dấu chân các bon bằng cách tiết kiệm điện."]],"7:coral":[["*Coral* reefs are home to many sea animals.","Rạn san hô là nhà của nhiều loài sinh vật biển."],["We saw colourful *coral* when we went snorkelling in Nha Trang.","Chúng tôi nhìn thấy san hô nhiều màu khi đi lặn ở Nha Trang."],["Warmer water and pollution are killing the *coral*.","Nước ấm lên và ô nhiễm đang giết chết san hô."]],"7:dugong":[["The *dugong* is an endangered sea animal.","Bò biển là loài động vật biển có nguy cơ tuyệt chủng."],["*Dugongs* eat sea grass.","Bò biển ăn cỏ biển."],["People in Con Dao are working to protect *dugongs*.","Người dân Côn Đảo đang nỗ lực bảo vệ bò biển."]],"7:ecosystem":[["Plastic waste can damage the ocean *ecosystem*.","Rác thải nhựa có thể gây hại cho hệ sinh thái đại dương."],["Every animal plays a role in the *ecosystem*.","Mỗi loài động vật đều có vai trò trong hệ sinh thái."],["Forests are important *ecosystems*.","Rừng là những hệ sinh thái quan trọng."]],"7:endangered species":[["Tigers are an *endangered species*.","Hổ là loài có nguy cơ tuyệt chủng."],["We must protect *endangered species* from hunters.","Chúng ta phải bảo vệ các loài có nguy cơ tuyệt chủng khỏi thợ săn."],["The national park is home to many *endangered species*.","Vườn quốc gia là nơi sinh sống của nhiều loài có nguy cơ tuyệt chủng."]],"7:extinction":[["Many animals are in danger of *extinction*.","Nhiều loài động vật đang có nguy cơ tuyệt chủng."],["Hunting led to the *extinction* of some birds.","Nạn săn bắt dẫn đến sự tuyệt chủng của một số loài chim."],["We can still save rhinos from *extinction*.","Chúng ta vẫn có thể cứu tê giác khỏi tuyệt chủng."]],"7:habitat":[["Cutting down forests destroys animals' *habitats*.","Chặt phá rừng phá hủy môi trường sống của động vật."],["The natural *habitat* of pandas is bamboo forests.","Môi trường sống tự nhiên của gấu trúc là rừng tre."],["Pollution is damaging the *habitat* of many fish.","Ô nhiễm đang làm hại môi trường sống của nhiều loài cá."]],"7:oxygen":[["We need *oxygen* to breathe.","Chúng ta cần khí ô-xi để thở."],["Plants produce *oxygen*.","Cây xanh tạo ra khí ô-xi."],["There is less *oxygen* high up in the mountains.","Trên núi cao có ít khí ô-xi hơn."]],"7:participate":[["Our class *participated* in a tree-planting event.","Lớp chúng tôi tham gia một sự kiện trồng cây."],["Everyone can *participate* in protecting the environment.","Ai cũng có thể tham gia bảo vệ môi trường."],["Students who *participate* in the clean-up will get a certificate.","Học sinh tham gia buổi dọn dẹp sẽ được nhận giấy chứng nhận."]],"7:product":[["Try to buy *products* with less plastic packaging.","Hãy cố mua những sản phẩm ít bao bì nhựa."],["This shop sells eco-friendly *products*.","Cửa hàng này bán các sản phẩm thân thiện với môi trường."],["Coffee is an important *product* of the Central Highlands.","Cà phê là sản phẩm quan trọng của Tây Nguyên."]],"7:protect":[["We should *protect* the environment.","Chúng ta nên bảo vệ môi trường."],["Wear a hat to *protect* yourself from the sun.","Hãy đội mũ để bảo vệ bản thân khỏi nắng."],["Laws *protect* rare animals from hunters.","Luật pháp bảo vệ động vật quý hiếm khỏi thợ săn."]],"7:release":[["Factories *release* harmful gases into the air.","Các nhà máy thải khí độc hại vào không khí."],["Burning rubbish *releases* toxic smoke.","Đốt rác thải ra khói độc."],["Cars *release* a lot of carbon dioxide.","Ô tô thải ra nhiều khí CO2."]],"7:resident":[["*Residents* of the town are planting more trees.","Cư dân thị trấn đang trồng thêm cây xanh."],["Local *residents* complained about the noise from the factory.","Người dân địa phương phàn nàn về tiếng ồn từ nhà máy."],["All *residents* should sort their rubbish.","Tất cả cư dân nên phân loại rác."]],"7:single-use":[["We should stop using *single-use* plastic bags.","Chúng ta nên ngừng dùng túi ni-lông dùng một lần."],["*Single-use* straws are bad for the ocean.","Ống hút dùng một lần có hại cho đại dương."],["Our school has banned *single-use* plastic bottles.","Trường chúng tôi đã cấm chai nhựa dùng một lần."]],"7:species":[["There are many *species* of birds in this forest.","Khu rừng này có nhiều loài chim."],["The giant panda is a *species* that lives only in China.","Gấu trúc lớn là loài chỉ sống ở Trung Quốc."],["Scientists discovered a new *species* of frog.","Các nhà khoa học phát hiện một loài ếch mới."]],"7:substance":[["Some plastics contain harmful *substances*.","Một số loại nhựa chứa những chất độc hại."],["Don't touch that *substance*; it may be toxic.","Đừng chạm vào chất đó; nó có thể độc."],["Factories must not pour dangerous *substances* into rivers.","Nhà máy không được đổ các chất nguy hiểm xuống sông."]],"7:toxic":[["Some plants are *toxic* to pets.","Một số loài cây độc hại với thú cưng."],["The factory released *toxic* waste into the river.","Nhà máy thải chất thải độc hại ra sông."],["Smoke from burning plastic is very *toxic*.","Khói từ việc đốt nhựa rất độc."]],"8:access":[["Students have *access* to the school library every day.","Học sinh được sử dụng thư viện trường mỗi ngày."],["Many villages now have *access* to the Internet.","Nhiều ngôi làng giờ đã có thể truy cập Internet."],["Online shopping gives us easy *access* to many products.","Mua sắm trực tuyến giúp chúng ta dễ tiếp cận nhiều sản phẩm."]],"8:addicted (to)":[["Some teenagers are *addicted to* online games.","Một số thanh thiếu niên nghiện trò chơi trực tuyến."],["My aunt is *addicted to* shopping.","Dì tôi nghiện mua sắm."],["Don't get *addicted to* your phone.","Đừng để bị nghiện điện thoại."]],"8:advertisement":[["I saw an *advertisement* for a new phone on TV.","Tôi thấy một quảng cáo điện thoại mới trên ti vi."],["There are too many *advertisements* on this website.","Trang web này có quá nhiều quảng cáo."],["The shop put an *advertisement* in the newspaper.","Cửa hàng đăng một quảng cáo trên báo."]],"8:bargain":[["You can *bargain* at the open-air market.","Bạn có thể mặc cả ở chợ ngoài trời."],["My mum is good at *bargaining*.","Mẹ tôi mặc cả rất giỏi."],["We *bargained* with the seller and got a lower price.","Chúng tôi mặc cả với người bán và được giá thấp hơn."]],"8:complaint":[["The shop received many *complaints* about the broken toys.","Cửa hàng nhận nhiều lời phàn nàn về những món đồ chơi bị hỏng."],["If the food is bad, you can make a *complaint*.","Nếu đồ ăn không ngon, bạn có thể khiếu nại."],["The manager listened to the customer's *complaint*.","Người quản lý lắng nghe lời phàn nàn của khách hàng."]],"8:convenience store":[["There is a *convenience store* near my house.","Gần nhà tôi có một cửa hàng tiện ích."],["The *convenience store* is open 24 hours a day.","Cửa hàng tiện ích mở cửa 24 giờ một ngày."],["I bought some snacks at the *convenience store*.","Tôi mua vài món ăn vặt ở cửa hàng tiện ích."]],"8:customer":[["The shop assistant smiled at the *customer*.","Nhân viên bán hàng mỉm cười với khách hàng."],["The new café has a lot of *customers*.","Quán cà phê mới có rất nhiều khách."],["*Customers* can return the items within seven days.","Khách hàng có thể trả lại hàng trong vòng bảy ngày."]],"8:discount shop":[["My mum buys household things at a *discount shop*.","Mẹ tôi mua đồ gia dụng ở cửa hàng hạ giá."],["Prices at the *discount shop* are lower than at the mall.","Giá ở cửa hàng hạ giá thấp hơn ở trung tâm thương mại."],["A new *discount shop* opened on our street.","Một cửa hàng hạ giá mới mở trên phố nhà tôi."]],"8:display":[["The shop *displays* new clothes in the window.","Cửa hàng trưng bày quần áo mới ở tủ kính."],["There is a beautiful *display* of flowers at the market.","Ở chợ có một gian trưng bày hoa rất đẹp."],["The museum *displays* traditional costumes of ethnic groups.","Bảo tàng trưng bày trang phục truyền thống của các dân tộc."]],"8:dollar store":[["Everything in a *dollar store* costs one dollar.","Mọi thứ trong cửa hàng đồng giá đều có giá một đô la."],["I bought some cheap pens at a *dollar store*.","Tôi mua mấy cây bút rẻ ở cửa hàng đồng giá."],["*Dollar stores* are popular in the USA.","Cửa hàng đồng giá rất phổ biến ở Mỹ."]],"8:fair":[["We went to the book *fair* last weekend.","Cuối tuần trước chúng tôi đi hội chợ sách."],["There are many games at the school *fair*.","Hội chợ của trường có nhiều trò chơi."],["Farmers sell their products at the spring *fair*.","Nông dân bán sản phẩm ở hội chợ mùa xuân."]],"8:farmers' market":[["We buy fresh vegetables at the *farmers' market* every Sunday.","Chủ nhật nào chúng tôi cũng mua rau tươi ở chợ nông sản."],["Most food at the *farmers' market* is home-grown.","Phần lớn thực phẩm ở chợ nông sản là đồ nhà trồng."],["The *farmers' market* opens early in the morning.","Chợ nông sản mở cửa từ sáng sớm."]],"8:goods":[["This shop sells *goods* at low prices.","Cửa hàng này bán hàng hóa giá rẻ."],["The truck carries *goods* to the market.","Xe tải chở hàng hóa đến chợ."],["Many of these *goods* are made in Viet Nam.","Nhiều hàng hóa trong số này được sản xuất tại Việt Nam."]],"8:home-grown":[["My grandma gave us some *home-grown* vegetables.","Bà cho chúng tôi ít rau nhà trồng."],["*Home-grown* fruit is fresh and safe.","Trái cây nhà trồng tươi và an toàn."],["They sell *home-grown* herbs at the market.","Họ bán rau thơm nhà trồng ở chợ."]],"8:home-made":[["We ate *home-made* cakes at the party.","Chúng tôi ăn bánh nhà làm ở bữa tiệc."],["This shop sells *home-made* jam.","Cửa hàng này bán mứt nhà làm."],["I gave my friend a *home-made* birthday card.","Tôi tặng bạn một tấm thiệp sinh nhật tự làm."]],"8:item":[["Each *item* in this shop costs 20,000 dong.","Mỗi món hàng trong cửa hàng này giá 20.000 đồng."],["I bought five *items* at the market.","Tôi mua năm món hàng ở chợ."],["This *item* is not on sale.","Món hàng này không giảm giá."]],"8:on sale":[["These shoes are *on sale* this week.","Đôi giày này đang hạ giá trong tuần này."],["Many items are *on sale* before Tet.","Nhiều mặt hàng được hạ giá trước Tết."],["I bought this T-shirt when it was *on sale*.","Tôi mua chiếc áo phông này khi nó đang hạ giá."]],"8:open-air market":[["The *open-air market* is busy on Sunday mornings.","Chợ ngoài trời rất đông vào sáng Chủ nhật."],["You can buy fresh fish at the *open-air market*.","Bạn có thể mua cá tươi ở chợ họp ngoài trời."],["Sellers at the *open-air market* are very friendly.","Người bán ở chợ ngoài trời rất thân thiện."]],"8:price tag":[["Check the *price tag* before you buy.","Hãy xem nhãn giá trước khi mua."],["The *price tag* says 150,000 dong.","Nhãn giá ghi 150.000 đồng."],["She took the *price tag* off the gift.","Cô ấy gỡ nhãn giá khỏi món quà."]],"8:schedule":[["My *schedule* is very busy this week.","Lịch trình tuần này của tôi rất bận."],["Check the bus *schedule* before you leave.","Hãy xem lịch xe buýt trước khi đi."],["The shop's opening *schedule* changes at Tet.","Lịch mở cửa của cửa hàng thay đổi vào dịp Tết."]],"8:shopaholic":[["My cousin is a *shopaholic*; she goes shopping every weekend.","Chị họ tôi là người nghiện mua sắm; cuối tuần nào chị ấy cũng đi mua sắm."],["A *shopaholic* often buys things he or she doesn't need.","Người nghiện mua sắm thường mua những thứ không cần đến."],["Online shopping can turn people into *shopaholics*.","Mua sắm trực tuyến có thể biến người ta thành người nghiện mua sắm."]],"8:shopping":[["My mum does the *shopping* on Saturdays.","Mẹ tôi đi mua sắm vào các ngày thứ Bảy."],["Online *shopping* is very convenient.","Mua sắm trực tuyến rất tiện lợi."],["Let's go *shopping* for new school bags.","Mình đi mua cặp sách mới nhé."]],"8:shopping centre":[["The new *shopping centre* has a cinema and a food court.","Trung tâm mua sắm mới có rạp chiếu phim và khu ẩm thực."],["We met at the *shopping centre* after school.","Chúng tôi gặp nhau ở trung tâm mua sắm sau giờ học."],["The *shopping centre* is crowded at the weekend.","Trung tâm mua sắm đông đúc vào cuối tuần."]],"8:shopping list":[["Don't forget to bring the *shopping list*.","Đừng quên mang theo danh sách đồ cần mua."],["Milk and eggs are on my *shopping list*.","Sữa và trứng có trong danh sách đồ cần mua của tôi."],["Making a *shopping list* helps you save money.","Viết danh sách đồ cần mua giúp bạn tiết kiệm tiền."]],"8:speciality shop":[["My dad bought his fishing rod at a *speciality shop*.","Bố tôi mua cần câu ở một cửa hàng đồ chuyên dụng."],["This *speciality shop* only sells sports shoes.","Cửa hàng chuyên dụng này chỉ bán giày thể thao."],["Things in a *speciality shop* are often more expensive.","Đồ ở cửa hàng chuyên dụng thường đắt hơn."]],"9:authority":[["The local *authorities* warned people about the storm.","Chính quyền địa phương cảnh báo người dân về cơn bão."],["The *authorities* moved people to a safe place.","Chính quyền đã đưa người dân đến nơi an toàn."],["You should report the landslide to the *authorities*.","Bạn nên báo vụ sạt lở cho chính quyền."]],"9:damage":[["The storm *damaged* many houses.","Cơn bão làm hư hại nhiều ngôi nhà."],["The flood caused serious *damage* to the crops.","Trận lũ gây thiệt hại nặng nề cho mùa màng."],["Strong winds can *damage* trees and power lines.","Gió mạnh có thể làm hỏng cây cối và đường dây điện."]],"9:destroy":[["The earthquake *destroyed* the old bridge.","Trận động đất đã phá hủy cây cầu cũ."],["Fire *destroyed* the whole forest.","Lửa đã thiêu rụi cả khu rừng."],["Tsunamis can *destroy* whole villages.","Sóng thần có thể phá hủy cả những ngôi làng."]],"9:disaster":[["Floods are a common natural *disaster* in central Viet Nam.","Lũ lụt là thảm họa thiên nhiên thường gặp ở miền Trung Việt Nam."],["We should prepare for *disasters* before they happen.","Chúng ta nên chuẩn bị cho thảm họa trước khi nó xảy ra."],["Many people lost their homes in the *disaster*.","Nhiều người mất nhà cửa trong thảm họa."]],"9:earthquake":[["The *earthquake* shook the whole city.","Trận động đất làm rung chuyển cả thành phố."],["Japan has many *earthquakes* every year.","Nhật Bản có nhiều trận động đất mỗi năm."],["During an *earthquake*, get under a strong table.","Khi có động đất, hãy chui xuống gầm một chiếc bàn chắc chắn."]],"9:emergency kit":[["Every family should have an *emergency kit*.","Mỗi gia đình nên có một bộ dụng cụ khẩn cấp."],["Our *emergency kit* has water, food and a torch.","Bộ dụng cụ khẩn cấp của chúng tôi có nước, đồ ăn và đèn pin."],["Keep the *emergency kit* in a place that is easy to reach.","Hãy để bộ dụng cụ khẩn cấp ở nơi dễ lấy."]],"9:erupt":[["The volcano *erupted* last night.","Ngọn núi lửa đã phun trào đêm qua."],["When a volcano *erupts*, hot lava flows down.","Khi núi lửa phun trào, dung nham nóng chảy xuống."],["Scientists can't always predict when a volcano will *erupt*.","Các nhà khoa học không phải lúc nào cũng dự đoán được khi nào núi lửa phun trào."]],"9:Fahrenheit scale":[["In the USA, people use the *Fahrenheit scale* for temperature.","Ở Mỹ, người ta dùng thang nhiệt độ Fahrenheit."],["Water boils at 212 degrees on the *Fahrenheit scale*.","Nước sôi ở 212 độ theo thang nhiệt độ Fahrenheit."],["Viet Nam uses Celsius, not the *Fahrenheit scale*.","Việt Nam dùng độ C chứ không dùng thang nhiệt độ Fahrenheit."]],"9:funnel":[["Use a *funnel* to pour water into the bottle.","Hãy dùng phễu để rót nước vào chai."],["A tornado looks like a huge *funnel* of wind.","Lốc xoáy trông như một cái phễu gió khổng lồ."],["My mum used a *funnel* to pour cooking oil into the bottle.","Mẹ tôi dùng phễu để rót dầu ăn vào chai."]],"9:landslide":[["Heavy rain caused a *landslide* in the mountains.","Mưa lớn gây ra sạt lở đất ở vùng núi."],["The road was closed because of a *landslide*.","Con đường bị đóng vì sạt lở."],["Cutting down trees can make *landslides* more likely.","Chặt cây có thể khiến sạt lở dễ xảy ra hơn."]],"9:liquid":[["*Liquid* lava flowed down the side of the volcano.","Dung nham lỏng chảy xuống sườn núi lửa."],["Ice turns into *liquid* water when it melts.","Băng biến thành nước ở thể lỏng khi tan."],["Please put *liquid* soap in this bottle.","Hãy cho xà phòng nước vào chai này."]],"9:predict":[["Scientists can *predict* storms several days before.","Các nhà khoa học có thể dự đoán bão trước vài ngày."],["It is hard to *predict* earthquakes.","Rất khó dự đoán động đất."],["The weather forecast *predicts* heavy rain tomorrow.","Dự báo thời tiết dự đoán ngày mai mưa to."]],"9:pretty":[["The storm was *pretty* strong last night.","Cơn bão đêm qua khá mạnh."],["I'm *pretty* sure the test is on Monday.","Tôi khá chắc bài kiểm tra vào thứ Hai."],["This exercise is *pretty* easy.","Bài tập này khá dễ."]],"9:property":[["The flood damaged a lot of *property*.","Trận lũ làm hư hại nhiều nhà cửa, tài sản."],["People lost their *property* in the fire.","Mọi người mất của cải trong vụ hỏa hoạn."],["Insurance helps protect your *property*.","Bảo hiểm giúp bảo vệ tài sản của bạn."]],"9:pull up":[["The strong wind *pulled up* many trees.","Gió mạnh đã nhổ bật nhiều cây."],["Rescue workers *pulled* the man *up* from the water.","Nhân viên cứu hộ kéo người đàn ông lên khỏi mặt nước."],["We *pulled up* the weeds in the garden.","Chúng tôi nhổ cỏ dại trong vườn."]],"9:rescue worker":[["*Rescue workers* saved many people after the flood.","Nhân viên cứu hộ đã cứu nhiều người sau trận lũ."],["The *rescue workers* searched for victims all night.","Các nhân viên cứu hộ tìm kiếm nạn nhân suốt đêm."],["My uncle is a *rescue worker* in Quang Binh.","Chú tôi là nhân viên cứu hộ ở Quảng Bình."]],"9:Richter scale":[["The earthquake measured 7.0 on the *Richter scale*.","Trận động đất mạnh 7,0 độ rích te."],["The *Richter scale* measures the strength of earthquakes.","Thang rích te đo độ mạnh của động đất."],["An earthquake of 3 on the *Richter scale* is quite weak.","Trận động đất 3 độ rích te khá yếu."]],"9:shake":[["The ground began to *shake* during the earthquake.","Mặt đất bắt đầu rung lắc trong trận động đất."],["*Shake* the bottle before you drink.","Lắc chai trước khi uống."],["The windows *shook* in the strong wind.","Cửa sổ rung lên trong gió mạnh."]],"9:storm":[["A big *storm* hit the coast last night.","Một cơn bão lớn đổ bộ vào bờ biển đêm qua."],["Stay indoors during the *storm*.","Hãy ở trong nhà khi có bão."],["The *storm* knocked down many trees.","Cơn bão làm đổ nhiều cây."]],"9:suddenly":[["*Suddenly*, the ground started to shake.","Bỗng nhiên, mặt đất bắt đầu rung chuyển."],["It *suddenly* began to rain heavily.","Trời đột nhiên mưa to."],["The lights went out *suddenly*.","Đèn bỗng nhiên tắt."]],"9:tornado":[["The *tornado* destroyed many houses in the town.","Cơn lốc xoáy phá hủy nhiều ngôi nhà trong thị trấn."],["A *tornado* is a very strong, spinning wind.","Lốc xoáy là một luồng gió xoáy rất mạnh."],["Many *tornadoes* happen in the USA every year.","Hằng năm ở Mỹ xảy ra nhiều trận lốc xoáy."]],"9:tremble":[["The house *trembled* during the earthquake.","Ngôi nhà rung lắc trong trận động đất."],["The windows *trembled* as the truck passed by.","Cửa sổ rung lên khi xe tải chạy qua."],["Her hands *trembled* because she was scared.","Tay cô ấy run lên vì sợ."]],"9:tsunami":[["The earthquake caused a huge *tsunami*.","Trận động đất gây ra một trận sóng thần khổng lồ."],["A *tsunami* hit Japan in 2011.","Một trận sóng thần ập vào Nhật Bản năm 2011."],["People living near the sea should know what to do when a *tsunami* comes.","Người sống gần biển nên biết phải làm gì khi sóng thần đến."]],"9:victim":[["The *victims* of the flood need food and clean water.","Các nạn nhân lũ lụt cần đồ ăn và nước sạch."],["Our school collected money for storm *victims*.","Trường chúng tôi quyên góp tiền cho các nạn nhân bão."],["Rescue workers helped the *victims* of the earthquake.","Nhân viên cứu hộ giúp đỡ các nạn nhân động đất."]],"9:volcanic":[["*Volcanic* ash covered the whole town.","Tro núi lửa phủ kín cả thị trấn."],["*Volcanic* soil is very good for growing coffee.","Đất núi lửa rất tốt để trồng cà phê."],["Hawaii is made up of *volcanic* islands.","Hawaii gồm những hòn đảo được hình thành từ núi lửa."]],"9:warn":[["The radio *warned* people about the coming storm.","Đài phát thanh cảnh báo người dân về cơn bão sắp tới."],["My teacher *warned* us not to swim in the river.","Cô giáo cảnh báo chúng tôi không được bơi ở sông."],["Scientists *warn* that floods may happen more often.","Các nhà khoa học cảnh báo lũ lụt có thể xảy ra thường xuyên hơn."]],"10:account":[["You need an *account* to use this social network.","Bạn cần có tài khoản để dùng mạng xã hội này."],["My dad opened a bank *account* for me.","Bố mở cho tôi một tài khoản ngân hàng."],["Someone tried to log on to my *account*.","Có người tìm cách đăng nhập vào tài khoản của tôi."]],"10:advanced":[["Japan has very *advanced* technology.","Nhật Bản có công nghệ rất tiên tiến."],["In the future, we'll use more *advanced* ways to communicate.","Trong tương lai, chúng ta sẽ dùng những cách giao tiếp tiên tiến hơn."],["This *advanced* robot can talk with people.","Con rô-bốt tiên tiến này có thể nói chuyện với con người."]],"10:carrier pigeon":[["In the past, people sent letters by *carrier pigeon*.","Ngày xưa, người ta gửi thư bằng bồ câu đưa thư."],["A *carrier pigeon* can fly a long way to get home.","Bồ câu đưa thư có thể bay một quãng đường dài để về nhà."],["*Carrier pigeons* were used to send messages during wars.","Bồ câu đưa thư từng được dùng để gửi tin trong thời chiến."]],"10:charge":[["I need to *charge* my phone.","Tôi cần sạc điện thoại."],["My tablet takes two hours to *charge*.","Máy tính bảng của tôi mất hai tiếng để sạc."],["Don't forget to *charge* your laptop before the online lesson.","Đừng quên sạc máy tính trước buổi học trực tuyến."]],"10:emoji":[["She ended her message with a smiley *emoji*.","Cô ấy kết thúc tin nhắn bằng một biểu tượng mặt cười."],["Teenagers use *emojis* to show their feelings.","Thanh thiếu niên dùng biểu tượng cảm xúc để thể hiện cảm xúc."],["My grandma has learned how to send *emojis*.","Bà tôi đã học được cách gửi biểu tượng cảm xúc."]],"10:holography":[["In the future, *holography* may let us see our friends in 3D.","Trong tương lai, công nghệ ảnh ba chiều có thể giúp chúng ta nhìn thấy bạn bè dưới dạng 3D."],["Scientists are developing *holography* for video calls.","Các nhà khoa học đang phát triển công nghệ ảnh ba chiều cho cuộc gọi video."],["With *holography*, a teacher could appear in our classroom from far away.","Nhờ công nghệ ảnh ba chiều, thầy cô ở xa vẫn có thể xuất hiện trong lớp học của chúng ta."]],"10:instantly":[["Messages are sent *instantly* through the Internet.","Tin nhắn được gửi ngay lập tức qua Internet."],["She recognised her old friend *instantly*.","Cô ấy nhận ra người bạn cũ ngay lập tức."],["The app translates words *instantly*.","Ứng dụng dịch từ ngay lập tức."]],"10:Internet connection":[["You need a good *Internet connection* for video calls.","Bạn cần kết nối mạng tốt để gọi video."],["The *Internet connection* in my village is slow.","Kết nối mạng ở làng tôi chậm."],["I couldn't join the online class because I lost my *Internet connection*.","Tôi không vào được lớp học trực tuyến vì mất kết nối mạng."]],"10:language barrier":[["Translation apps can help us overcome the *language barrier*.","Ứng dụng dịch có thể giúp chúng ta vượt qua rào cản ngôn ngữ."],["The *language barrier* made it hard for the tourists to ask for directions.","Rào cản ngôn ngữ khiến du khách khó hỏi đường."],["Learning English helps break the *language barrier*.","Học tiếng Anh giúp phá vỡ rào cản ngôn ngữ."]],"10:live":[["We watched the *live* football match on TV.","Chúng tôi xem trận bóng đá trực tiếp trên ti vi."],["The singer gave a *live* performance last night.","Ca sĩ đã biểu diễn trực tiếp tối qua."],["There is a *live* video of the festival on the school website.","Trang web của trường có video trực tiếp lễ hội."]],"10:smartphone":[["Almost every teenager has a *smartphone*.","Hầu như bạn tuổi teen nào cũng có điện thoại thông minh."],["I use my *smartphone* to look up new words.","Tôi dùng điện thoại thông minh để tra từ mới."],["*Smartphones* make it easy to keep in touch.","Điện thoại thông minh giúp giữ liên lạc dễ dàng."]],"10:social network":[["Facebook is a popular *social network*.","Facebook là một mạng xã hội phổ biến."],["Don't share personal information on *social networks*.","Đừng chia sẻ thông tin cá nhân trên mạng xã hội."],["My sister spends too much time on *social networks*.","Chị tôi dành quá nhiều thời gian cho mạng xã hội."]],"10:tablet":[["My brother reads e-books on his *tablet*.","Anh tôi đọc sách điện tử trên máy tính bảng."],["Students use *tablets* in some modern classrooms.","Học sinh dùng máy tính bảng ở một số lớp học hiện đại."],["The screen of this *tablet* is big and clear.","Màn hình chiếc máy tính bảng này to và rõ."]],"10:telepathy":[["With *telepathy*, people could communicate without speaking.","Với thần giao cách cảm, con người có thể giao tiếp mà không cần nói."],["Do you think *telepathy* will be possible in the future?","Bạn có nghĩ thần giao cách cảm sẽ trở thành hiện thực trong tương lai không?"],["The twins joked that they talked by *telepathy*.","Cặp song sinh đùa rằng họ nói chuyện bằng thần giao cách cảm."]],"10:text":[["I'll *text* you when I get home.","Tôi sẽ nhắn tin cho bạn khi về đến nhà."],["Read the *text* and answer the questions.","Đọc văn bản và trả lời câu hỏi."],["My parents *text* me to check that I'm safe.","Bố mẹ nhắn tin cho tôi để biết tôi có an toàn không."]],"10:thought":[["With telepathy, we could share our *thoughts* without words.","Với thần giao cách cảm, chúng ta có thể chia sẻ ý nghĩ mà không cần lời nói."],["That's a good *thought*!","Đó là một ý nghĩ hay đấy!"],["Please write down your *thoughts* about the story.","Hãy viết ra suy nghĩ của bạn về câu chuyện."]],"10:translation machine":[["A *translation machine* can help tourists talk to local people.","Máy dịch thuật có thể giúp du khách nói chuyện với người dân địa phương."],["My uncle bought a pocket *translation machine* for his trip to Japan.","Chú tôi mua một chiếc máy dịch bỏ túi cho chuyến đi Nhật."],["*Translation machines* are getting better every year.","Máy dịch thuật ngày càng tốt hơn qua từng năm."]],"10:transmit":[["Phones *transmit* our voices over long distances.","Điện thoại truyền giọng nói của chúng ta đi rất xa."],["The TV station *transmits* the news every evening.","Đài truyền hình phát bản tin mỗi tối."],["In the future, we may *transmit* our thoughts directly.","Trong tương lai, chúng ta có thể truyền trực tiếp ý nghĩ của mình."]],"10:video conference":[["My mum has a *video conference* with her colleagues every morning.","Mẹ tôi họp trực tuyến với đồng nghiệp mỗi sáng."],["The teachers held a *video conference* to plan the school trip.","Các thầy cô họp trực tuyến để lên kế hoạch cho chuyến đi của trường."],["You need a webcam to join a *video conference*.","Bạn cần webcam để tham gia cuộc họp trực tuyến."]],"10:voice message":[["I sent my grandma a *voice message* on her birthday.","Tôi gửi bà một tin nhắn thoại vào ngày sinh nhật bà."],["If I don't answer, please leave a *voice message*.","Nếu tôi không nghe máy, hãy để lại tin nhắn thoại."],["*Voice messages* are faster than typing.","Tin nhắn thoại nhanh hơn gõ chữ."]],"10:webcam":[["Turn on your *webcam* for the online lesson.","Hãy bật webcam cho buổi học trực tuyến."],["My laptop has a built-in *webcam*.","Máy tính xách tay của tôi có sẵn webcam."],["The *webcam* lets my grandparents see me when we talk.","Webcam giúp ông bà nhìn thấy tôi khi chúng tôi nói chuyện."]],"10:zoom (in / out)":[["*Zoom in* to see the map more clearly.","Hãy phóng to để xem bản đồ rõ hơn."],["You can *zoom out* to see the whole picture.","Bạn có thể thu nhỏ để xem toàn bộ bức ảnh."],["I *zoomed in* on the photo to read the small words.","Tôi phóng to bức ảnh để đọc những chữ nhỏ."]],"11:application":[["I use an *application* to learn English words.","Tôi dùng một ứng dụng để học từ tiếng Anh."],["This *application* helps you check the weather.","Ứng dụng này giúp bạn xem thời tiết."],["You can download the *application* for free.","Bạn có thể tải ứng dụng miễn phí."]],"11:attendance":[["The teacher checks *attendance* at the beginning of each lesson.","Giáo viên điểm danh sĩ số vào đầu mỗi tiết học."],["Good *attendance* is important for your studies.","Đi học đầy đủ rất quan trọng cho việc học của bạn."],["Our school uses a fingerprint scanner to record *attendance*.","Trường chúng tôi dùng máy quét vân tay để ghi lại sự có mặt."]],"11:biometric":[["Some schools use *biometric* technology to check attendance.","Một số trường dùng công nghệ sinh trắc học để điểm danh."],["My phone has a *biometric* lock that reads my fingerprint.","Điện thoại của tôi có khóa sinh trắc học đọc vân tay."],["Face recognition is a kind of *biometric* system.","Nhận diện khuôn mặt là một loại hệ thống sinh trắc học."]],"11:breakout room":[["The teacher put us into *breakout rooms* to discuss the topic.","Cô giáo chia chúng tôi vào các phòng nhóm nhỏ để thảo luận chủ đề."],["In the *breakout room*, we worked in groups of four.","Trong phòng nhóm, chúng tôi làm việc theo nhóm bốn người."],["After ten minutes, everyone left the *breakout rooms*.","Sau mười phút, mọi người rời khỏi các phòng nhóm."]],"11:cheating":[["*Cheating* in exams is not allowed.","Gian lận trong thi cử là không được phép."],["The new camera system can stop *cheating*.","Hệ thống camera mới có thể ngăn chặn gian lận."],["He was punished for *cheating* in the test.","Cậu ấy bị phạt vì gian lận trong bài kiểm tra."]],"11:complain":[["Students *complained* about the slow Internet.","Học sinh phàn nàn về mạng Internet chậm."],["Don't *complain*; just try your best.","Đừng phàn nàn; hãy cố gắng hết sức."],["My brother always *complains* about homework.","Em trai tôi lúc nào cũng than phiền về bài tập."]],"11:contact lens":[["My sister wears *contact lenses* instead of glasses.","Chị tôi đeo kính áp tròng thay cho kính mắt."],["Smart *contact lenses* may show information in the future.","Kính áp tròng thông minh có thể hiển thị thông tin trong tương lai."],["Wash your hands before you put in your *contact lenses*.","Hãy rửa tay trước khi đeo kính áp tròng."]],"11:convenient":[["Online shopping is very *convenient*.","Mua sắm trực tuyến rất tiện lợi."],["Is it *convenient* for you to meet at 3 p.m.?","3 giờ chiều gặp nhau có tiện cho bạn không?"],["This app makes studying more *convenient*.","Ứng dụng này giúp việc học thuận tiện hơn."]],"11:develop":[["Scientists are *developing* new robots for schools.","Các nhà khoa học đang phát triển rô-bốt mới cho trường học."],["Reading helps children *develop* their language skills.","Đọc sách giúp trẻ phát triển kỹ năng ngôn ngữ."],["The company *developed* a learning app for teenagers.","Công ty đã phát triển một ứng dụng học tập cho thanh thiếu niên."]],"11:digital":[["We use *digital* textbooks in some lessons.","Chúng tôi dùng sách giáo khoa điện tử trong một số tiết học."],["My dad bought a new *digital* camera.","Bố tôi mua một chiếc máy ảnh kỹ thuật số mới."],["*Digital* devices are part of our daily life.","Thiết bị số là một phần của đời sống hằng ngày."]],"11:discover":[["Scientists have *discovered* a new planet.","Các nhà khoa học đã phát hiện một hành tinh mới."],["We *discovered* a small cave behind the waterfall.","Chúng tôi phát hiện một hang nhỏ phía sau thác nước."],["Students can *discover* many things through experiments.","Học sinh có thể khám phá nhiều điều qua thí nghiệm."]],"11:epidemic":[["Schools were closed during the *epidemic*.","Trường học đóng cửa trong thời gian dịch bệnh."],["Doctors worked hard to stop the *epidemic*.","Các bác sĩ đã làm việc vất vả để ngăn chặn dịch bệnh."],["Washing your hands can help prevent an *epidemic*.","Rửa tay có thể giúp ngăn ngừa dịch bệnh."]],"11:experiment":[["We did an interesting *experiment* in our science class.","Chúng tôi làm một thí nghiệm thú vị trong giờ khoa học."],["The *experiment* showed that plants need light.","Thí nghiệm cho thấy cây cần ánh sáng."],["Always be careful when you do *experiments*.","Luôn cẩn thận khi làm thí nghiệm."]],"11:eye-tracking":[["*Eye-tracking* technology can tell if students are paying attention.","Công nghệ theo dõi mắt có thể biết học sinh có đang chú ý không."],["Some computers use *eye-tracking*, so you can control them with your eyes.","Một số máy tính dùng công nghệ theo dõi mắt để bạn điều khiển bằng mắt."],["The game uses *eye-tracking* to follow where you look.","Trò chơi dùng công nghệ theo dõi mắt để biết bạn đang nhìn đâu."]],"11:face-to-face":[["I prefer *face-to-face* lessons to online lessons.","Tôi thích học trực tiếp hơn học trực tuyến."],["We had a *face-to-face* meeting with our teacher.","Chúng tôi có buổi gặp mặt trực tiếp với cô giáo."],["*Face-to-face* communication helps us understand each other better.","Giao tiếp trực tiếp giúp chúng ta hiểu nhau hơn."]],"11:face to face":[["It's better to talk about problems *face to face*.","Tốt hơn hết là nói chuyện trực tiếp về các vấn đề."],["I finally met my online friend *face to face*.","Cuối cùng tôi cũng gặp mặt trực tiếp người bạn trên mạng."],["The two teams met *face to face* in the final.","Hai đội đối mặt nhau trong trận chung kết."]],"11:feedback":[["My teacher gave me useful *feedback* on my essay.","Cô giáo cho tôi những nhận xét hữu ích về bài luận."],["The app gives you instant *feedback* on your pronunciation.","Ứng dụng phản hồi ngay về cách phát âm của bạn."],["We asked customers for *feedback* about our product.","Chúng tôi hỏi ý kiến phản hồi của khách hàng về sản phẩm."]],"11:fingerprint":[["I unlock my phone with my *fingerprint*.","Tôi mở khóa điện thoại bằng vân tay."],["The police found *fingerprints* on the window.","Cảnh sát tìm thấy dấu vân tay trên cửa sổ."],["Everyone has different *fingerprints*.","Mỗi người có dấu vân tay khác nhau."]],"11:invent":[["Alexander Graham Bell *invented* the telephone.","Alexander Graham Bell đã phát minh ra điện thoại."],["Who *invented* the light bulb?","Ai đã phát minh ra bóng đèn?"],["Some students *invented* a robot that can water plants.","Một nhóm học sinh đã sáng chế một con rô-bốt biết tưới cây."]],"11:invention":[["The Internet is one of the greatest *inventions*.","Internet là một trong những phát minh vĩ đại nhất."],["His new *invention* helps blind people read.","Phát minh mới của ông ấy giúp người khiếm thị đọc."],["Our class made a list of useful *inventions*.","Lớp chúng tôi lập danh sách những phát minh hữu ích."]],"11:mark":[["The teacher *marks* our tests every weekend.","Thầy giáo chấm bài kiểm tra của chúng tôi mỗi cuối tuần."],["In the future, computers may *mark* students' homework.","Trong tương lai, máy tính có thể chấm bài tập về nhà của học sinh."],["Has the teacher *marked* our essays yet?","Cô giáo đã chấm bài luận của chúng ta chưa?"]],"11:platform":[["We study English on an online learning *platform*.","Chúng tôi học tiếng Anh trên một nền tảng học trực tuyến."],["YouTube is a popular video *platform*.","YouTube là một nền tảng video phổ biến."],["Our school uses a *platform* to share homework.","Trường chúng tôi dùng một nền tảng để giao bài tập."]],"11:recognition":[["Face *recognition* is used to unlock phones.","Nhận diện khuôn mặt được dùng để mở khóa điện thoại."],["Voice *recognition* lets you control the computer by speaking.","Nhận dạng giọng nói giúp bạn điều khiển máy tính bằng lời nói."],["She received *recognition* for her hard work.","Cô ấy được công nhận vì sự chăm chỉ."]],"11:scanner":[["The *scanner* reads our fingerprints.","Máy quét đọc dấu vân tay của chúng tôi."],["Put the paper in the *scanner* to copy it to the computer.","Đặt tờ giấy vào máy quét để đưa nó vào máy tính."],["Airports use body *scanners* for security.","Các sân bay dùng máy quét cơ thể để đảm bảo an ninh."]],"11:science":[["*Science* is my favourite subject.","Khoa học là môn học yêu thích của tôi."],["Modern *science* has changed our lives.","Khoa học hiện đại đã thay đổi cuộc sống của chúng ta."],["We visited a *science* museum last week.","Tuần trước chúng tôi đến thăm một bảo tàng khoa học."]],"11:screen":[["Don't sit too close to the *screen*.","Đừng ngồi quá gần màn hình."],["The teacher showed a video on the big *screen*.","Cô giáo chiếu video trên màn chiếu lớn."],["My phone *screen* is broken.","Màn hình điện thoại của tôi bị vỡ."]],"11:solution":[["We need a *solution* to the problem of plastic waste.","Chúng ta cần giải pháp cho vấn đề rác thải nhựa."],["Technology can offer *solutions* to many problems.","Công nghệ có thể đưa ra giải pháp cho nhiều vấn đề."],["The *solutions* to the exercises are at the back of the book.","Đáp án các bài tập ở cuối sách."]],"11:technology":[["*Technology* makes learning more fun.","Công nghệ giúp việc học thú vị hơn."],["Modern *technology* helps doctors save lives.","Công nghệ hiện đại giúp bác sĩ cứu sống người bệnh."],["Young people learn new *technology* very quickly.","Giới trẻ học công nghệ mới rất nhanh."]],"11:truancy":[["The school uses fingerprint scanners to stop *truancy*.","Trường dùng máy quét vân tay để chấm dứt tình trạng trốn học."],["*Truancy* can lead to poor results at school.","Trốn học có thể dẫn đến kết quả học tập kém."],["*Truancy* is a serious problem in some schools.","Trốn học là một vấn đề nghiêm trọng ở một số trường."]],"12:alien":[["Do you believe *aliens* exist?","Bạn có tin người ngoài hành tinh tồn tại không?"],["The film is about an *alien* who lands on Earth.","Bộ phim kể về một người ngoài hành tinh hạ cánh xuống Trái Đất."],["In the story, the *aliens* were very friendly.","Trong câu chuyện, những người ngoài hành tinh rất thân thiện."]],"12:commander":[["The *commander* of the spaceship gave orders to the crew.","Người chỉ huy con tàu vũ trụ ra lệnh cho phi hành đoàn."],["The *commander* told his soldiers to wait.","Người chỉ huy bảo binh lính chờ đợi."],["The *commander* is responsible for the whole team.","Người chỉ huy chịu trách nhiệm cho cả đội."]],"12:crater":[["We looked down into the *crater* of the volcano.","Chúng tôi nhìn xuống miệng núi lửa."],["There are many *craters* on the surface of the Moon.","Bề mặt Mặt Trăng có rất nhiều miệng hố."],["The old *crater* is now a beautiful lake.","Miệng núi lửa cũ giờ là một hồ nước đẹp."]],"12:creature":[["The ocean is home to many strange *creatures*.","Đại dương là nơi sinh sống của nhiều sinh vật kỳ lạ."],["Scientists hope to find living *creatures* on other planets.","Các nhà khoa học hy vọng tìm thấy sinh vật sống trên các hành tinh khác."],["In the film, a green *creature* came out of the spaceship.","Trong phim, một sinh vật màu xanh bước ra từ con tàu vũ trụ."]],"12:galaxy":[["Our solar system is in the Milky Way *galaxy*.","Hệ Mặt Trời của chúng ta nằm trong thiên hà Ngân Hà."],["There are billions of stars in a *galaxy*.","Một thiên hà có hàng tỉ ngôi sao."],["Scientists use telescopes to study distant *galaxies*.","Các nhà khoa học dùng kính thiên văn để nghiên cứu những thiên hà xa xôi."]],"12:gravity":[["*Gravity* keeps us on the ground.","Trọng lực giữ chúng ta trên mặt đất."],["There is less *gravity* on the Moon than on Earth.","Trọng lực trên Mặt Trăng yếu hơn trên Trái Đất."],["Apples fall to the ground because of *gravity*.","Quả táo rơi xuống đất là do trọng lực."]],"12:habitable":[["Scientists are looking for *habitable* planets.","Các nhà khoa học đang tìm kiếm những hành tinh có thể sống được."],["Earth is the only *habitable* planet we know.","Trái Đất là hành tinh có thể sống được duy nhất mà chúng ta biết."],["Without water, a planet is not *habitable*.","Không có nước, một hành tinh không thể ở được."]],"12:Jupiter":[["*Jupiter* is the largest planet in the solar system.","Sao Mộc là hành tinh lớn nhất trong Hệ Mặt Trời."],["*Jupiter* has a big red spot.","Sao Mộc có một vết đỏ lớn."],["We saw *Jupiter* through a telescope.","Chúng tôi nhìn thấy sao Mộc qua kính thiên văn."]],"12:Mars":[["*Mars* is called the Red Planet.","Sao Hỏa được gọi là Hành tinh Đỏ."],["Scientists want to send people to *Mars*.","Các nhà khoa học muốn đưa con người lên sao Hỏa."],["Robots are exploring the surface of *Mars*.","Rô-bốt đang khám phá bề mặt sao Hỏa."]],"12:Mercury":[["*Mercury* is the closest planet to the Sun.","Sao Thủy là hành tinh gần Mặt Trời nhất."],["*Mercury* is the smallest planet in our solar system.","Sao Thủy là hành tinh nhỏ nhất trong Hệ Mặt Trời."],["It is too hot on *Mercury* during the day for people to live there.","Ban ngày trên sao Thủy quá nóng để con người sinh sống."]],"12:Neptune":[["*Neptune* is the farthest planet from the Sun.","Sao Hải Vương là hành tinh xa Mặt Trời nhất."],["*Neptune* looks blue.","Sao Hải Vương có màu xanh lam."],["It is very cold on *Neptune*.","Trên sao Hải Vương rất lạnh."]],"12:oppose":[["The villagers bravely *opposed* the invaders.","Dân làng dũng cảm đánh lại quân xâm lược."],["In the film, humans *oppose* the aliens who attack Earth.","Trong phim, loài người chiến đấu chống lại những người ngoài hành tinh tấn công Trái Đất."],["Many people *opposed* the plan to cut down the forest.","Nhiều người phản đối kế hoạch chặt phá rừng."]],"12:possibility":[["Is there any *possibility* of life on Mars?","Có khả năng tồn tại sự sống trên sao Hỏa không?"],["Scientists are studying the *possibility* of living on the Moon.","Các nhà khoa học đang nghiên cứu khả năng sống trên Mặt Trăng."],["There is a *possibility* that it will rain tomorrow.","Có khả năng ngày mai trời sẽ mưa."]],"12:promising":[["Mars is a *promising* place for humans to live in the future.","Sao Hỏa là nơi đầy hứa hẹn cho con người sinh sống trong tương lai."],["She is a *promising* young scientist.","Cô ấy là một nhà khoa học trẻ đầy triển vọng."],["The results of the experiment are *promising*.","Kết quả thí nghiệm rất hứa hẹn."]],"12:rocket":[["The *rocket* took off into space.","Con tàu vũ trụ phóng lên không gian."],["Astronauts travel into space by *rocket*.","Phi hành gia du hành vào vũ trụ bằng tàu vũ trụ."],["We made a small water *rocket* in our science club.","Chúng tôi làm một tên lửa nước nhỏ ở câu lạc bộ khoa học."]],"12:Saturn":[["*Saturn* has beautiful rings.","Sao Thổ có những vành đai rất đẹp."],["*Saturn* is the second largest planet in the solar system.","Sao Thổ là hành tinh lớn thứ hai trong Hệ Mặt Trời."],["You can see the rings of *Saturn* through a telescope.","Bạn có thể nhìn thấy vành đai sao Thổ bằng kính thiên văn."]],"12:telescope":[["We looked at the stars through a *telescope*.","Chúng tôi ngắm sao qua kính thiên văn."],["Galileo used a *telescope* to study the sky.","Galileo dùng kính thiên văn để nghiên cứu bầu trời."],["A *telescope* helps us see faraway planets.","Kính thiên văn giúp chúng ta nhìn thấy những hành tinh xa xôi."]],"12:trace":[["Scientists found *traces* of water on Mars.","Các nhà khoa học tìm thấy dấu vết của nước trên sao Hỏa."],["The aliens left no *trace* of their visit.","Người ngoài hành tinh không để lại dấu vết nào về chuyến thăm."],["There were *traces* of mud on the floor.","Trên sàn nhà có vết bùn."]],"12:UFO":[["Some people say they have seen a *UFO*.","Một số người nói họ đã từng nhìn thấy UFO."],["The bright light in the sky looked like a *UFO*.","Ánh sáng chói trên bầu trời trông giống một vật thể bay không xác định."],["Do you think *UFOs* are real?","Bạn có nghĩ UFO là có thật không?"]],"12:Uranus":[["*Uranus* is the seventh planet from the Sun.","Sao Thiên Vương là hành tinh thứ bảy tính từ Mặt Trời."],["*Uranus* is a very cold planet.","Sao Thiên Vương là một hành tinh rất lạnh."],["Scientists know little about *Uranus* because it is so far away.","Các nhà khoa học biết rất ít về sao Thiên Vương vì nó ở quá xa."]],"12:Venus":[["*Venus* is the hottest planet in the solar system.","Sao Kim là hành tinh nóng nhất trong Hệ Mặt Trời."],["*Venus* is the brightest planet in the night sky.","Sao Kim là hành tinh sáng nhất trên bầu trời đêm."],["*Venus* is about the same size as Earth.","Sao Kim có kích thước gần bằng Trái Đất."]]};
+</script>
+<script>
+{
+/* ================= DỮ LIỆU (Glossary Tiếng Anh 8) ================= */
+const UNITS=[
+[1,"Leisure time",[
+["balance","n","ˈbæləns","sự thăng bằng, sự cân bằng"],
+["bracelet","n","ˈbreɪslət","vòng đeo tay"],
+["crazy","adj","ˈkreɪzi","rất thích, quá say mê"],
+["cruel","adj","ˈkruːəl","độc ác"],
+["detest","v","dɪˈtest","căm ghét"],
+["DIY (do-it-yourself)","n","ˌdiː aɪ ˈwaɪ (ˌduː ɪt jəˈself)","hoạt động tự làm ra, sửa chữa hoặc trang trí đồ vật tại nhà",["DIY","do-it-yourself"]],
+["fancy","v","ˈfænsi","mến, thích"],
+["fold","v","fəʊld","gấp, gập"],
+["fond","adj","fɒnd","mến, thích"],
+["keen","adj","kiːn","say mê, ham thích"],
+["keep in touch","","kiːp ɪn tʌtʃ","giữ liên lạc (với ai)"],
+["kit","n","kɪt","bộ đồ nghề"],
+["leisure","n","ˈleʒə","thời gian rảnh rỗi"],
+["message","v, n","ˈmesɪdʒ","gửi tin nhắn; tin nhắn"],
+["muscle","n","ˈmʌsl","cơ bắp"],
+["origami","n","ˌɒrɪˈɡɑːmi","nghệ thuật gấp giấy Nhật Bản"],
+["the outdoors","n","ðə ˌaʊtˈdɔːz","vùng thôn quê",["the outdoors","outdoors"]],
+["prefer","v","prɪˈfɜː","thích hơn"],
+["puzzle","n","ˈpʌzl","trò chơi câu đố / giải đố"],
+["resort","n","rɪˈzɔːt","khu nghỉ dưỡng"],
+["snowboarding","n","ˈsnəʊbɔːdɪŋ","trượt tuyết bằng ván"],
+["stay in shape","","steɪ ɪn ʃeɪp","giữ dáng"]]],
+[2,"Life in the countryside",[
+["catch","v","kætʃ","đánh được, câu được (cá)"],
+["cattle","n","ˈkætl","gia súc"],
+["combine harvester","","ˈkɒmbaɪn ˈhɑːvɪstə","máy gặt đập liên hợp"],
+["crop","n","krɒp","vụ, mùa"],
+["cultivate","v","ˈkʌltɪveɪt","trồng trọt"],
+["dry","v","draɪ","phơi khô, sấy khô"],
+["feed","v","fiːd","cho ăn"],
+["ferry","n","ˈferi","phà"],
+["harvest","n, v","ˈhɑːvɪst","vụ thu hoạch, vụ gặt; gặt hái, thu hoạch"],
+["herd","v","hɜːd","chăn giữ vật nuôi"],
+["hospitable","adj","ˈhɒspɪtəbl, hɒˈspɪtəbl","mến khách, hiếu khách"],
+["lighthouse","n","ˈlaɪthaʊs","đèn biển, hải đăng"],
+["load","v","ləʊd","chất, chở"],
+["milk","v","mɪlk","vắt sữa"],
+["orchard","n","ˈɔːtʃəd","vườn cây ăn quả"],
+["paddy field","n","ˈpædi ˌfiːld","ruộng lúa"],
+["picturesque","adj","ˌpɪktʃəˈresk","đẹp, hấp dẫn (phong cảnh)"],
+["plough","v","plaʊ","cày (thửa ruộng)"],
+["stretch","v","stretʃ","kéo dài ra"],
+["unload","v","ˌʌnˈləʊd","dỡ hàng"],
+["vast","adj","vɑːst","rộng lớn, mênh mông, bao la"],
+["well-trained","adj","ˌwel ˈtreɪnd","lành nghề, có tay nghề"]]],
+[3,"Teenagers",[
+["account","n","əˈkaʊnt","tài khoản"],
+["browse","v","braʊz","đọc lướt, tìm (trên mạng)"],
+["bully","n","ˈbʊli","người bắt nạt"],
+["bullying","n","ˈbʊliɪŋ","sự bắt nạt"],
+["concentrate","v","ˈkɒnsntreɪt","tập trung (vào)"],
+["connect","v","kəˈnekt","kết nối"],
+["craft","n","krɑːft","(nghề, đồ, kĩ nghệ) thủ công"],
+["enjoyable","adj","ɪnˈdʒɔɪəbl","thú vị, gây hứng thú"],
+["expectation","n","ˌekspekˈteɪʃn","sự mong chờ, kì vọng"],
+["focused","adj","ˈfəʊkəst","chuyên tâm, tập trung"],
+["forum","n","ˈfɔːrəm","diễn đàn"],
+["log (on to)","v","lɒɡ (ɒn tə)","đăng nhập",["log on to","log on","log"]],
+["mature","adj","məˈtʃʊə","chín chắn, trưởng thành"],
+["media","n","ˈmiːdiə","(phương tiện) truyền thông"],
+["midterm","adj","ˌmɪdˈtɜːm","giữa kì"],
+["notification","n","ˌnəʊtɪfɪˈkeɪʃn","sự thông báo"],
+["peer","n","pɪə","người ngang hàng, bạn đồng lứa"],
+["pressure","n","ˈpreʃə","áp lực"],
+["schoolwork","n","ˈskuːlwɜːk","bài làm trên lớp"],
+["session","n","ˈseʃn","tiết học"],
+["stress","n","stres","căng thẳng"],
+["stressful","adj","ˈstresfl","căng thẳng, tạo áp lực"],
+["upload","v","ˌʌpˈləʊd","tải lên"],
+["user-friendly","adj","ˌjuːzə ˈfrendli","thân thiện với người dùng, dễ dùng"],
+["website","n","ˈwebsaɪt","trang mạng"]]],
+[4,"Ethnic groups of Viet Nam",[
+["communal house","","kəˈmjuːnl haʊs","nhà rông, nhà sinh hoạt cộng đồng"],
+["costume","n","ˈkɒstjuːm","trang phục"],
+["ethnic (group)","adj","ˈeθnɪk (ɡruːp)","(nhóm) dân tộc",["ethnic","ethnic group"]],
+["feature","n","ˈfiːtʃə","nét, đặc điểm"],
+["flute","n","fluːt","cái sáo (nhạc cụ)"],
+["folk","adj","fəʊk","thuộc về dân gian, truyền thống"],
+["gong","n","ɡɒŋ","cái cồng, cái chiêng"],
+["highland","n","ˈhaɪlənd","vùng cao nguyên"],
+["livestock","n","ˈlaɪvstɒk","gia súc"],
+["minority","n","maɪˈnɒrəti","dân tộc thiểu số"],
+["overlook","v","ˌəʊvəˈlʊk","nhìn ra, đối diện"],
+["post","n","pəʊst","cột"],
+["raise","v","reɪz","chăn nuôi"],
+["soil","n","sɔɪl","đất trồng"],
+["staircase","n","ˈsteəkeɪs","cầu thang bộ"],
+["statue","n","ˈstætʃuː","tượng"],
+["stilt house","","stɪlt haʊs","nhà sàn"],
+["terraced","adj","ˈterəst","có hình bậc thang"],
+["weave","v","wiːv","dệt, đan, kết lại"],
+["wooden","adj","ˈwʊdn","bằng gỗ"]]],
+[5,"Our customs and traditions",[
+["acrobatics","n","ˌækrəˈbætɪks","xiếc, các động tác nhào lộn"],
+["admire","v","ədˈmaɪə","khâm phục, ngưỡng mộ"],
+["bad spirit","","bæd ˈspɪrɪt","điều xấu xa, tà ma"],
+["bamboo pole","","bæmˈbuː pəʊl","cây nêu"],
+["carp","n","kɑːp","con cá chép"],
+["coastal","adj","ˈkəʊstl","thuộc miền ven biển, duyên hải"],
+["ceremony","n","ˈserəməni","nghi thức, nghi lễ"],
+["chase away","","tʃeɪs əˈweɪ","xua đuổi"],
+["contestant","n","kənˈtestənt","thí sinh, người thi đấu"],
+["decorative","adj","ˈdekərətɪv","có tính trang trí, để trang trí"],
+["family bonding","","ˌfæməli ˈbɒndɪŋ","sự gắn kết tình cảm gia đình"],
+["family reunion","","ˌfæməli ˌriːˈjuːniən","cuộc sum họp gia đình"],
+["festival goer","","ˈfestɪvl ˌɡəʊə","người đi xem lễ hội"],
+["lantern","n","ˈlæntən","đèn lồng"],
+["longevity","n","lɒnˈdʒevəti","sự sống lâu, tuổi thọ"],
+["martial arts","n","ˌmɑːʃl ˈɑːts","võ thuật"],
+["monk","n","mʌŋk","nhà sư"],
+["offering","n","ˈɒfərɪŋ","đồ thờ cúng"],
+["ornamental tree","","ˌɔːnəˈmentl triː","cây cảnh"],
+["pray","v","preɪ","cầu nguyện, lễ bái"],
+["release","v","rɪˈliːs","thả"],
+["table manners","n","ˈteɪbl ˌmænəz","phép tắc ăn uống"],
+["worship","v","ˈwɜːʃɪp","thờ phụng, tôn kính, tôn sùng"],
+["young rice","","jʌŋ raɪs","cốm"]]],
+[6,"Lifestyles",[
+["dogsled","n","ˈdɒɡsled","xe trượt tuyết chó kéo"],
+["experience","v","ɪkˈspɪəriəns","trải nghiệm"],
+["greet","v","ɡriːt","chào, chào hỏi"],
+["greeting","n","ˈɡriːtɪŋ","lời chào"],
+["habit","n","ˈhæbɪt","thói quen"],
+["in the habit of","","ɪn ðə ˈhæbɪt əv","có thói quen làm gì"],
+["hurry","n, v","ˈhʌri","vội vàng"],
+["in a hurry","","ɪn ə ˈhʌri","đang vội"],
+["igloo","n","ˈɪɡluː","lều tuyết"],
+["impact","n","ˈɪmpækt","sự ảnh hưởng"],
+["independent","adj","ˌɪndɪˈpendənt","độc lập"],
+["interact","v","ˌɪntərˈækt","tương tác"],
+["interaction","n","ˌɪntərˈækʃn","sự tương tác"],
+["lifestyle","n","ˈlaɪfstaɪl","lối sống"],
+["make craft","","meɪk krɑːft","làm hàng thủ công"],
+["maintain","v","meɪnˈteɪn","duy trì, gìn giữ"],
+["musher","n","ˈmʌʃə","người điều khiển xe trượt tuyết chó kéo"],
+["nomadic","adj","nəʊˈmædɪk","du mục"],
+["offline","adj, adv","ˌɒfˈlaɪn","trực tiếp"],
+["online","adj, adv","ˌɒnˈlaɪn","trực tuyến"],
+["online learning","","ˌɒnlaɪn ˈlɜːnɪŋ","việc học trực tuyến"],
+["revive","v","rɪˈvaɪv","làm sống lại, hồi sinh"],
+["serve","v","sɜːv","phục vụ"],
+["staple","adj","ˈsteɪpl","cơ bản, chủ yếu"],
+["street food","n","ˈstriːt fuːd","thức ăn đường phố"],
+["tribal","adj","ˈtraɪbl","thuộc bộ tộc, thành bộ lạc"]]],
+[7,"Environmental protection",[
+["carbon dioxide","n","ˌkɑːbən daɪˈɒksaɪd","đi ô xít các bon"],
+["carbon footprint","n","ˌkɑːbən ˈfʊtprɪnt","dấu chân các bon"],
+["coral","n","ˈkɒrəl","san hô"],
+["dugong","n","ˈduːɡɒŋ","con cá cúi, bò biển"],
+["ecosystem","n","ˈiːkəʊsɪstəm","hệ sinh thái"],
+["endangered species","","ɪnˈdeɪndʒəd ˈspiːʃiːz","các loài động thực vật có nguy cơ bị tuyệt chủng"],
+["extinction","n","ɪkˈstɪŋkʃn","sự tuyệt chủng, tuyệt diệt"],
+["habitat","n","ˈhæbɪtæt","môi trường sống"],
+["oxygen","n","ˈɒksɪdʒən","khí ô-xi"],
+["participate","v","pɑːˈtɪsɪpeɪt","tham gia"],
+["product","n","ˈprɒdʌkt","sản phẩm"],
+["protect","v","prəˈtekt","bảo vệ"],
+["release","v","rɪˈliːs","thải ra, làm thoát ra"],
+["resident","n","ˈrezɪdənt","người dân, dân cư"],
+["single-use","adj","ˌsɪŋɡl ˈjuːs","để sử dụng một lần"],
+["species","n","ˈspiːʃiːz","giống, loài động thực vật"],
+["substance","n","ˈsʌbstəns","chất"],
+["toxic","adj","ˈtɒksɪk","độc hại"]]],
+[8,"Shopping",[
+["access","n","ˈækses","nguồn để tiếp cận, truy cập vào"],
+["addicted (to)","adj","əˈdɪktɪd","say mê, nghiện",["addicted","addicted to"]],
+["advertisement","n","ədˈvɜːtɪsmənt","quảng cáo"],
+["bargain","v","ˈbɑːɡən","mặc cả"],
+["complaint","n","kəmˈpleɪnt","lời phàn nàn / khiếu nại"],
+["convenience store","","kənˈviːniəns stɔː","cửa hàng tiện ích"],
+["customer","n","ˈkʌstəmə","khách hàng"],
+["discount shop","","ˈdɪskaʊnt ʃɒp","cửa hàng hạ giá"],
+["display","n, v","dɪˈspleɪ","sự trưng bày, bày biện; trưng bày"],
+["dollar store","","ˈdɒlə stɔː","cửa hàng đồng giá (một đô la)"],
+["fair","n","feə","hội chợ"],
+["farmers' market","n","ˈfɑːməz mɑːkɪt","chợ nông sản"],
+["goods","n","ɡʊdz","hàng hoá"],
+["home-grown","adj","ˌhəʊm ˈɡrəʊn","tự trồng"],
+["home-made","adj","ˌhəʊm ˈmeɪd","tự làm"],
+["item","n","ˈaɪtəm","một món hàng"],
+["on sale","","ɒn seɪl","đang (được bán) hạ giá"],
+["open-air market","","ˌəʊpən ˈeə ˈmɑːkɪt","chợ họp ngoài trời"],
+["price tag","n","ˈpraɪs tæɡ","nhãn ghi giá một mặt hàng"],
+["schedule","n","ˈʃedjuːl","lịch trình, thời gian biểu"],
+["shopaholic","n","ˌʃɒpəˈhɒlɪk","người nghiện mua sắm"],
+["shopping","n","ˈʃɒpɪŋ","việc mua sắm"],
+["shopping centre","n","ˈʃɒpɪŋ sentə","trung tâm mua sắm"],
+["shopping list","n","ˈʃɒpɪŋ lɪst","danh sách những thứ cần mua"],
+["speciality shop","","ˌspeʃiˈæləti ʃɒp","cửa hàng bán đồ chuyên dụng"]]],
+[9,"Natural disasters",[
+["authority","n","ɔːˈθɒrəti","chính quyền"],
+["damage","n, v","ˈdæmɪdʒ","thiệt hại; gây tổn hại"],
+["destroy","v","dɪˈstrɔɪ","phá huỷ"],
+["disaster","n","dɪˈzɑːstə","thảm hoạ"],
+["earthquake","n","ˈɜːθkweɪk","trận động đất"],
+["emergency kit","","ɪˈmɜːdʒənsi kɪt","bộ dụng cụ dùng trong trường hợp khẩn cấp"],
+["erupt","v","ɪˈrʌpt","phun trào"],
+["Fahrenheit scale","","ˈfærənhaɪt skeɪl","thang nhiệt độ Fahrenheit"],
+["funnel","n","ˈfʌnl","cái phễu"],
+["landslide","n","ˈlændslaɪd","vụ sạt lở"],
+["liquid","adj","ˈlɪkwɪd","lỏng"],
+["predict","v","prɪˈdɪkt","dự đoán"],
+["pretty","adv","ˈprɪti","khá là"],
+["property","n","ˈprɒpəti","của cải, nhà cửa"],
+["pull up","","pʊl ʌp","kéo lên, nhổ lên, lôi lên"],
+["rescue worker","n","ˈreskjuː wɜːkə","nhân viên cứu hộ"],
+["Richter scale","n","ˈrɪktə skeɪl","độ rích te (đo độ mạnh của động đất)"],
+["shake","v","ʃeɪk","rung, lắc"],
+["storm","n","stɔːm","bão"],
+["suddenly","adv","ˈsʌdənli","đột nhiên, bỗng nhiên"],
+["tornado","n","tɔːˈneɪdəʊ","lốc xoáy"],
+["tremble","v","ˈtrembl","rung lắc"],
+["tsunami","n","tsuːˈnɑːmi","trận sóng thần"],
+["victim","n","ˈvɪktɪm","nạn nhân"],
+["volcanic","adj","vɒlˈkænɪk","thuộc / gây ra bởi núi lửa"],
+["warn","v","wɔːn","cảnh báo"]]],
+[10,"Communication in the future",[
+["account","n","əˈkaʊnt","tài khoản (ngân hàng, mạng xã hội…)"],
+["advanced","adj","ədˈvɑːnst","tiên tiến"],
+["carrier pigeon","n","ˈkæriə pɪdʒɪn","bồ câu đưa thư"],
+["charge","v","tʃɑːdʒ","nạp, sạc (pin)"],
+["emoji","n","ɪˈməʊdʒi","biểu tượng cảm xúc"],
+["holography","n","hɒˈlɒɡrəfi","hình thức giao tiếp bằng ảnh không gian ba chiều"],
+["instantly","adv","ˈɪnstəntli","ngay lập tức"],
+["Internet connection","","ˈɪntənet kəˈnekʃn","kết nối mạng"],
+["language barrier","","ˈlæŋɡwɪdʒ ˈbæriə","rào cản ngôn ngữ"],
+["live","adj","laɪv","(phát sóng, truyền hình) trực tiếp"],
+["smartphone","n","ˈsmɑːtfəʊn","điện thoại thông minh"],
+["social network","n","ˌsəʊʃl ˈnetwɜːk","mạng xã hội"],
+["tablet","n","ˈtæblət","máy tính bảng"],
+["telepathy","n","təˈlepəθi","hình thức giao tiếp bằng ý nghĩ, thần giao cách cảm"],
+["text","v, n","tekst","nhắn tin; văn bản"],
+["thought","n","θɔːt","ý nghĩ"],
+["translation machine","","trænzˈleɪʃn məˈʃiːn","máy dịch thuật"],
+["transmit","v","trænzˈmɪt","truyền, chuyển giao"],
+["video conference","","ˈvɪdiəʊ ˌkɒnfərəns","cuộc họp trực tuyến"],
+["voice message","","ˈvɔɪs mesɪdʒ","tin nhắn thoại"],
+["webcam","n","ˈwebkæm","thiết bị ghi / truyền hình ảnh"],
+["zoom (in / out)","v","zuːm (ɪn / aʊt)","phóng (to), thu (nhỏ)",["zoom","zoom in","zoom out"]]]],
+[11,"Science and technology",[
+["application","n","ˌæplɪˈkeɪʃn","ứng dụng"],
+["attendance","n","əˈtendəns","sự có mặt, sĩ số"],
+["biometric","adj","ˌbaɪəʊˈmetrɪk","thuộc về sinh trắc"],
+["breakout room","n","ˈbreɪkaʊt ruːm","phòng học chia nhỏ, chia nhóm"],
+["cheating","n","ˈtʃiːtɪŋ","sự lừa dối, gian dối, gian lận"],
+["complain","v","kəmˈpleɪn","phàn nàn, khiếu nại"],
+["contact lens","n","ˈkɒntækt lenz","kính áp tròng"],
+["convenient","adj","kənˈviːniənt","thuận tiện, tiện lợi"],
+["develop","v","dɪˈveləp","phát triển, khai triển"],
+["digital","adj","ˈdɪdʒɪtl","số, kĩ thuật số"],
+["discover","v","dɪˈskʌvə","phát hiện, khám phá"],
+["epidemic","n","ˌepɪˈdemɪk","dịch bệnh"],
+["experiment","n","ɪkˈsperɪmənt","thí nghiệm"],
+["eye-tracking","","ˈaɪ ˌtrækɪŋ","theo dõi (cử động) mắt"],
+["face-to-face","adj","ˌfeɪs tə ˈfeɪs","trực tiếp, mặt đối mặt"],
+["face to face","adv","ˌfeɪs tə ˈfeɪs","trực tiếp, mặt đối mặt"],
+["feedback","n","ˈfiːdbæk","(ý kiến) phản hồi, hồi đáp"],
+["fingerprint","n","ˈfɪŋɡəprɪnt","(dấu) vân tay"],
+["invent","v","ɪnˈvent","phát minh"],
+["invention","n","ɪnˈvenʃn","sự phát minh, sáng chế"],
+["mark","v","mɑːk","chấm điểm"],
+["platform","n","ˈplætfɔːm","nền tảng"],
+["recognition","n","ˌrekəɡˈnɪʃn","sự nhận biết, sự công nhận"],
+["scanner","n","ˈskænə","máy quét"],
+["science","n","ˈsaɪəns","khoa học"],
+["screen","n","skriːn","màn hình, màn chiếu"],
+["solution","n","səˈluːʃn","giải pháp, đáp án"],
+["technology","n","tekˈnɒlədʒi","công nghệ"],
+["truancy","n","ˈtruːənsi","trốn học, nghỉ học không phép"]]],
+[12,"Life on other planets",[
+["alien","n","ˈeɪliən","người ngoài hành tinh"],
+["commander","n","kəˈmɑːndə","người chỉ huy, người cầm đầu"],
+["crater","n","ˈkreɪtə","miệng núi lửa"],
+["creature","n","ˈkriːtʃə","sinh vật, loài vật"],
+["galaxy","n","ˈɡæləksi","thiên hà"],
+["gravity","n","ˈɡrævəti","trọng lực, lực hút trái đất"],
+["habitable","adj","ˈhæbɪtəbl","có thể ở được, phù hợp để ở"],
+["Jupiter","n","ˈdʒuːpɪtə","Mộc tinh"],
+["Mars","n","mɑːz","Hoả tinh"],
+["Mercury","n","ˈmɜːkjəri","Thuỷ tinh"],
+["Neptune","n","ˈneptjuːn","Hải Vương tinh"],
+["oppose","v","əˈpəʊz","chiến đấu, đánh lại ai"],
+["possibility","n","ˌpɒsəˈbɪləti","khả năng, sự có thể"],
+["promising","adj","ˈprɒmɪsɪŋ","đầy hứa hẹn, nhiều triển vọng"],
+["rocket","n","ˈrɒkɪt","tàu vũ trụ con thoi"],
+["Saturn","n","ˈsætən, ˈsætɜːn","Thổ tinh"],
+["telescope","n","ˈtelɪskəʊp","kính thiên văn"],
+["trace","n","treɪs","dấu vết, vết tích, dấu hiệu"],
+["UFO","n","ˈjuːfəʊ, ˌjuː ef ˈəʊ","vật thể bay không xác định"],
+["Uranus","n","ˈjʊərənəs","Thiên Vương tinh"],
+["Venus","n","ˈviːnəs","Kim tinh"]]]
+];
+/* Ví dụ viết sẵn cho Unit 5 (các từ khác: Claude soạn khi bấm “Tạo 3 câu ví dụ”) */
+const EX5={
+"coastal":[["Hoi An is a beautiful *coastal* city in central Vietnam.","Hội An là một thành phố ven biển xinh đẹp ở miền Trung Việt Nam."],["People in *coastal* areas often hold festivals to pray for a good fishing season.","Người dân vùng ven biển thường tổ chức lễ hội để cầu một mùa đánh bắt bội thu."],["We stayed in a small *coastal* village during the summer holiday.","Chúng tôi ở một ngôi làng ven biển nhỏ trong kỳ nghỉ hè."]],
+"ceremony":[["The opening *ceremony* of the festival starts at 8 a.m.","Lễ khai mạc của lễ hội bắt đầu lúc 8 giờ sáng."],["My sister wore a white ao dai at her graduation *ceremony*.","Chị tôi mặc áo dài trắng trong lễ tốt nghiệp."],["Every spring, the villagers hold a *ceremony* at the communal house.","Mỗi mùa xuân, dân làng tổ chức một nghi lễ ở đình làng."]],
+"chase away":[["People believe the lion dance can *chase away* bad luck.","Người ta tin rằng múa lân có thể xua đuổi điều xui xẻo."],["In the past, firecrackers were used to *chase away* evil spirits at Tet.","Ngày xưa, pháo được dùng để xua đuổi tà ma vào dịp Tết."],["The farmer put up a scarecrow to *chase* the birds *away*.","Người nông dân dựng bù nhìn để xua đuổi lũ chim."]],
+"contestant":[["There are ten *contestants* in the singing competition.","Có mười thí sinh trong cuộc thi hát."],["The youngest *contestant* won the kite-flying contest.","Thí sinh nhỏ tuổi nhất đã thắng cuộc thi thả diều."],["Each *contestant* must cook a traditional dish in two hours.","Mỗi thí sinh phải nấu một món ăn truyền thống trong hai giờ."]],
+"decorative":[["We hung *decorative* lights around the house before Tet.","Chúng tôi treo đèn trang trí quanh nhà trước Tết."],["Peach blossoms are popular *decorative* flowers at Tet in the North.","Hoa đào là loài hoa trang trí được ưa chuộng vào dịp Tết ở miền Bắc."],["This vase is only *decorative*; we never put flowers in it.","Cái bình này chỉ để trang trí; chúng tôi chưa bao giờ cắm hoa vào."]],
+"family bonding":[["Wrapping sticky rice cakes together is a great time for *family bonding*.","Cùng nhau gói bánh chưng là dịp tuyệt vời để gắn kết tình cảm gia đình."],["Family meals are important for *family bonding*.","Những bữa cơm gia đình rất quan trọng cho việc gắn kết tình cảm."],["Our weekend picnics are good for *family bonding*.","Những buổi dã ngoại cuối tuần giúp gia đình tôi gắn kết hơn."]],
+"family reunion":[["Tet is a time for *family reunions*.","Tết là dịp để gia đình đoàn tụ."],["My uncle flew home from Japan for the *family reunion*.","Chú tôi bay từ Nhật Bản về để đoàn tụ cùng gia đình."],["At the *family reunion*, everyone shared stories about the past year.","Trong buổi đoàn tụ gia đình, mọi người kể cho nhau nghe chuyện của năm qua."]],
+"festival goer":[["Thousands of *festival-goers* came to watch the boat race.","Hàng nghìn người đi xem hội đã đến xem đua thuyền."],["*Festival-goers* enjoyed local food at the stalls.","Người đi xem hội thưởng thức món ăn địa phương ở các gian hàng."],["The streets were full of *festival-goers* on the night of the Mid-Autumn Festival.","Các con phố chật kín người đi xem hội vào đêm Trung thu."]],
+"lantern":[["Children carry colourful *lanterns* at the Mid-Autumn Festival.","Trẻ em rước đèn lồng nhiều màu sắc vào dịp Tết Trung thu."],["Hoi An is famous for its silk *lanterns*.","Hội An nổi tiếng với những chiếc đèn lồng lụa."],["On full-moon nights, people release *lanterns* on the Hoai River.","Vào những đêm rằm, người ta thả đèn hoa đăng trên sông Hoài."]],
+"longevity":[["At Tet, children wish their grandparents good health and *longevity*.","Vào dịp Tết, con cháu chúc ông bà mạnh khỏe, sống lâu."],["In many Asian cultures, the crane is a symbol of *longevity*.","Ở nhiều nền văn hóa châu Á, con hạc là biểu tượng của sự trường thọ."],["Regular exercise and healthy food can increase *longevity*.","Tập thể dục đều đặn và ăn uống lành mạnh có thể giúp tăng tuổi thọ."]],
+"martial arts":[["The festival opened with a *martial arts* performance.","Lễ hội mở màn bằng một màn biểu diễn võ thuật."],["My brother practises *martial arts* three times a week.","Anh trai tôi tập võ ba buổi một tuần."],["Vovinam is a Vietnamese *martial art*.","Vovinam là một môn võ thuật của Việt Nam."]],
+"monk":[["The *monks* pray at the pagoda every morning.","Các nhà sư cầu nguyện ở chùa mỗi sáng."],["A *monk* led the ceremony at the pagoda.","Một nhà sư chủ trì buổi lễ ở chùa."],["*Monks* shave their heads and wear simple robes.","Các nhà sư cạo đầu và mặc áo cà sa giản dị."]],
+"offering":[["My mother puts *offerings* of fruit and flowers on the altar.","Mẹ tôi đặt đồ cúng gồm hoa quả và hoa tươi lên bàn thờ."],["On Lunar New Year's Eve, people make *offerings* to their ancestors.","Vào đêm Giao thừa, người ta dâng lễ vật lên tổ tiên."],["A five-fruit tray is a common *offering* at Tet.","Mâm ngũ quả là đồ cúng phổ biến vào dịp Tết."]],
+"ornamental tree":[["My grandfather spends hours looking after his *ornamental trees*.","Ông tôi dành hàng giờ chăm sóc cây cảnh."],["Kumquat trees are popular *ornamental trees* at Tet.","Cây quất là loại cây cảnh được ưa chuộng vào dịp Tết."],["The flower market sells many kinds of *ornamental trees* before Tet.","Chợ hoa bán nhiều loại cây cảnh trước Tết."]],
+"pray":[["People go to the pagoda to *pray* for good luck in the new year.","Mọi người đi chùa để cầu may mắn cho năm mới."],["She *prayed* that her grandmother would get better soon.","Cô ấy cầu nguyện cho bà sớm khỏe lại."],["In the past, farmers *prayed* for rain in the dry season.","Ngày xưa, nông dân cầu mưa vào mùa khô."]],
+"release":[["On Kitchen Gods' Day, people *release* carp into rivers and lakes.","Vào ngày ông Công ông Táo, người ta thả cá chép xuống sông, hồ."],["The children *released* balloons into the sky.","Các em nhỏ thả bóng bay lên trời."],["Floating lanterns are *released* on the river to remember the dead.","Đèn hoa đăng được thả trên sông để tưởng nhớ người đã khuất."]],
+"table manners":[["Children should learn good *table manners* from an early age.","Trẻ em nên học phép tắc ăn uống từ nhỏ."],["In Vietnam, inviting older people to eat first is an important part of *table manners*.","Ở Việt Nam, mời người lớn ăn trước là một phép tắc ăn uống quan trọng."],["Talking with your mouth full is bad *table manners*.","Vừa nhai vừa nói chuyện là thiếu phép tắc ăn uống."]]
+};
+/* Lưu ý phát âm (theo từ, dùng cho mọi unit có từ đó) */
+const TIP={
+"coastal":"“oa” đọc /əʊ/ như trong boat, road, coast. Thêm đuôi -al không đổi trọng âm: vẫn nhấn âm tiết đầu. Âm cuối /l/ cần đọc ra.",
+"ceremony":"Chữ “c” đứng trước e, i, y đọc /s/, như city, centre. Trọng âm ở âm tiết đầu /ˈser/.",
+"chase away":"“ch” đọc /tʃ/, “a” đọc /eɪ/, “s” cuối đọc /s/ chứ không phải /z/. Nối /s/ sang “away” khi nói. Cụm động từ thường nhấn vào tiểu từ: /əˈweɪ/. Tân ngữ có thể đứng giữa: chase the birds away.",
+"contestant":"Từ gốc là động từ contest /kənˈtest/; thêm -ant vẫn giữ trọng âm ở âm tiết 2. Đọc rõ cụm âm cuối /nt/.",
+"decorative":"Từ gốc decorate /ˈdekəreɪt/; thêm -ive vẫn nhấn âm tiết đầu. Âm cuối /v/: răng trên chạm môi dưới, dây thanh rung.",
+"family bonding":"“a” trong family là /æ/: mở miệng rộng, khác /e/. Đuôi -ing là /ɪŋ/: cuống lưỡi chạm ngạc mềm, không đọc thành /n/.",
+"family reunion":"reunion = re + union; “u” đọc /juː/ như trong union, music. Trọng âm chính ở /ˈjuː/.",
+"festival goer":"Danh từ ghép thường nhấn vào phần đầu: /ˈfes/. goer = go /ɡəʊ/ + er /ə/. Từ này thường viết có gạch nối: festival-goer.",
+"lantern":"Danh từ 2 âm tiết thường nhấn âm tiết đầu. “a” đọc /æ/, còn “-ern” là âm yếu /ən/.",
+"longevity":"Từ tận cùng -ity nhấn vào âm tiết ngay trước -ity, như ability, activity. Chữ “g” ở đây đọc /dʒ/, không đọc /ɡ/.",
+"martial arts":"“ti” đọc /ʃ/, như partial, initial. Cụm cuối /ts/ trong arts phải đọc rõ; trọng âm chính rơi vào arts.",
+"monk":"“o” đọc /ʌ/ như trong monkey, mother, son. “nk” đọc /ŋk/: giữ /ŋ/ rồi bật /k/.",
+"offering":"Từ gốc offer /ˈɒfə/; thêm -ing không đổi trọng âm, vẫn nhấn âm tiết đầu /ˈɒf/.",
+"ornamental tree":"ornament nhấn âm tiết đầu, nhưng ornamental chuyển trọng âm sang /ˈmen/, giống environment → environmental. Cụm /tr/ trong tree đọc liền một hơi.",
+"pray":"“ay” đọc /eɪ/ như play, day. /pr/ là cụm phụ âm: đọc liền, không chèn nguyên âm giữa /p/ và /r/.",
+"release":"Động từ 2 âm tiết thường nhấn âm tiết 2, như relax, repeat. “s” cuối đọc /s/, không phải /z/.",
+"table manners":"Danh từ ghép nhấn vào phần đầu: /ˈteɪ/. “-ble” đọc /bl/; manners kết thúc bằng /z/."
+};
+
+/* ================= TIỆN ÍCH ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=rnd(k+1);[a[k],a[j]]=[a[j],a[k]]}return a};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[-–\/]/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const mkey=s=>String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,k)=>k);for(let x=1;x<=a.length;x++){const q=[x];for(let y=1;y<=b.length;y++)q[y]=Math.min(p[y]+1,q[y-1]+1,p[y-1]+(a[x-1]===b[y-1]?0:1));p=q}return p[b.length]};
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const hm=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const POSN={n:"danh từ",v:"động từ",adj:"tính từ",adv:"trạng từ"};
+const posFull=p=>p?p.split(/,\s*/).map(x=>POSN[x]||x).join(", ")+` (${p})`:"";
+const exHTML=s=>esc(s).replace(/\*([^*]+)\*/g,"<mark>$1</mark>");
+const SPK='<svg><use href="#spk"/></svg>';
+const vnum=x=>String(x).replace(".",",");
+
+/* Trọng âm tính từ phiên âm (chỉ từ đơn) */
+const VOW=["eɪ","aɪ","ɔɪ","əʊ","aʊ","ɪə","eə","ʊə","iː","ɑː","ɔː","uː","ɜː","i","ɪ","e","æ","ʌ","ɒ","ʊ","u","ə","ɑ","ɔ","ɜ","o","a"];
+const sylInfo=(w,ipa)=>{
+  if(/[\s()\-]/.test(w))return null;
+  const s=ipa.split(",")[0].replace(/\(.*?\)/g,"").trim();
+  if(!s||/\s/.test(s))return null;
+  const T=[];let k=0;
+  while(k<s.length){
+    const c=s[k];
+    if(c==="ˈ"||c==="ˌ"){T.push({t:c});k++;continue}
+    if((s.startsWith("aɪə",k)||s.startsWith("aʊə",k))&&k+3===s.length){T.push({t:"V"});k+=3;continue}
+    const v=VOW.find(x=>s.startsWith(x,k));
+    if(v){T.push({t:"V"});k+=v.length;continue}
+    T.push({t:"C",c});k++;
+  }
+  const near=(j,d)=>{for(let q=j+d;q>=0&&q<T.length;q+=d)if(T[q].t==="V"||T[q].t==="C")return T[q];return null};
+  let n=0,st=0;
+  T.forEach((x,j)=>{
+    if(x.t==="ˈ"){st=n+1;return}
+    if(x.t==="V"){n++;return}
+    if(x.t==="C"&&"lnm".includes(x.c)){const a=near(j,-1),b=near(j,1);if(a&&a.t==="C"&&(!b||b.t==="C"))n++}
+  });
+  if(!st&&n===1)st=1;
+  return st?{n,st}:null;
+};
+
+/* Danh sách từ */
+const W=[];
+for(const [u,,rows] of UNITS)for(const [w,p,ipa,m,a] of rows){
+  const ans=a||[w];
+  W.push({id:u+":"+w,u,w,p,ipa,m,ans,keys:ans.map(norm),sy:sylInfo(w,ipa)});
+}
+const BYID=Object.fromEntries(W.map(x=>[x.id,x]));
+const UT=Object.fromEntries(UNITS.map(([u,t])=>[u,t]));
+const ALLU=UNITS.map(x=>x[0]);
+const EXH={};for(const [w,ex] of Object.entries(EX5))if(BYID["5:"+w])EXH["5:"+w]=ex;
+if(typeof window.VIDU==="object"&&window.VIDU)for(const [id,ex] of Object.entries(window.VIDU))if(BYID[id]&&Array.isArray(ex)&&!EXH[id])EXH[id]=ex.filter(p=>Array.isArray(p)&&typeof p[0]==="string"&&typeof p[1]==="string").slice(0,3);
+const sameEn=(a,b)=>a.keys.some(k=>b.keys.includes(k));
+const sameM=(a,b)=>mkey(a.m)===mkey(b.m);
+const okAns=(x,s)=>{const v=norm(s);if(!v)return false;const vs=v.replace(/ /g,"");return x.keys.some(k=>k===v||k.replace(/ /g,"")===vs)};
+const nearAns=(x,s)=>{const vs=norm(s).replace(/ /g,"");if(!vs)return false;return x.keys.some(k=>{const ks=k.replace(/ /g,"");return ks.length>=4&&lev(ks,vs)<=(ks.length>=8?2:1)})};
+const hintOf=x=>x.ans[0].split(" ").map(t=>t.split("").map((c,i)=>i===0?c:/[a-z]/i.test(c)?"_":c).join(" ")).join("   ");
+
+/* ================= TRẠNG THÁI ================= */
+const TABS=["list","flash","learn","test","match","speak"];
+let scope="unit",unitSel=1,examSel=new Set(ALLU),tab="list";
+let M={},sp={},days=new Set(),mt={},tests=[];
+let samp=null,dict=null;
+const lvl=id=>M[id]??-1;
+const sel=()=>scope==="unit"?W.filter(x=>x.u===unitSel):W.filter(x=>examSel.has(x.u));
+const selKey=()=>scope==="unit"?"u"+unitSel:"e"+[...examSel].sort((a,b)=>a-b).join("-");
+const selName=()=>{if(scope==="unit")return `Unit ${unitSel}`;const a=[...examSel].sort((a,b)=>a-b);return a.length===ALLU.length?"cả 12 unit":a.length?"Unit "+a.join(", "):"chưa chọn unit"};
+const counts=list=>{let m=0,l=0;for(const x of list){const v=lvl(x.id);if(v>=2)m++;else if(v>=0)l++}return{m,l,n:list.length-m-l,t:list.length}};
+const distract=(x,n)=>{
+  const ok=y=>y.id!==x.id&&!sameEn(y,x)&&!sameM(y,x);
+  let pool=sel().filter(ok);
+  if(pool.length<n+2)pool=W.filter(ok);
+  const same=shuffle(pool.filter(y=>y.p===x.p)),other=shuffle(pool.filter(y=>y.p!==x.p));
+  const out=[];
+  for(const y of [...same,...other]){if(out.length>=n)break;if(out.some(z=>sameEn(z,y)||sameM(z,y)))continue;out.push(y)}
+  return out;
+};
+
+/* ================= GIỌNG ĐỌC MẪU ================= */
+const syn=("speechSynthesis" in window)?window.speechSynthesis:null;
+const NOVEL=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy|deranged|hysterical)\b/i;
+const OLDV=/^(eddy|flo|reed|rocko|sandy|shelley|grandma|grandpa)\b/i;
+const FEM=/female|woman|samantha|karen|serena|kate|moira|tessa|fiona|victoria|susan|allison|\bava\b|zoe|zira|hazel|libby|sonia|maisie|emma|\bamy\b|joanna|kendra|kimberly|salli|\bivy\b|olivia|\baria\b|jenny|michelle|catherine|natasha|clara|martha|stephanie|nicky|veena|isha|google us english|\bflo\b|sandy|shelley|grandma/i;
+const MAL=/\bmale\b|daniel|\balex\b|\btom\b|oliver|arthur|aaron|rishi|gordon|\blee\b|\bguy\b|ryan|thomas|george|david|\bmark\b|james|brian|joey|justin|matthew|russell|eddy|reed|rocko|grandpa|evan|nathan|noah/i;
+const gender=v=>FEM.test(v.name)?"f":MAL.test(v.name)?"m":"?";
+const VN={girl:"Bé gái",female:"Nữ",male:"Nam"};
+const vs0=load("phat-am-giong-v1",{});
+let mode=["girl","female","male"].includes(vs0.mode)?vs0.mode:"girl",chosen=typeof vs0.name==="string"?vs0.name:"";
+let en=[],voice=null;
+const vscore=v=>(/^en[-_]GB/i.test(v.lang)?3:/^en[-_]US/i.test(v.lang)?2:1)+(/enhanced|premium|natural|neural/i.test(v.name)?2:0)-(OLDV.test(v.name)?4:0);
+const autoPick=()=>{
+  const want=mode==="male"?"m":"f";
+  const c=en.filter(v=>gender(v)===want).sort((a,b)=>vscore(b)-vscore(a));
+  if(c.length){$("#vnote").textContent="";return c[0]}
+  if(en.length)$("#vnote").textContent=`Máy không ghi rõ giọng nào là ${want==="f"?"nữ":"nam"}. Hãy thử từng giọng trong ô “Giọng khác”.`;
+  return [...en].sort((a,b)=>vscore(b)-vscore(a))[0]||null;
+};
+const refreshV=()=>{
+  if(!syn)return;
+  try{en=syn.getVoices().filter(v=>/^en/i.test(v.lang)&&!NOVEL.test(v.name))}catch(e){en=[]}
+  const tag=v=>{const g=gender(v);return g==="f"?" · nữ":g==="m"?" · nam":""};
+  $("#vsel").innerHTML=`<option value="">Tự chọn theo nút bên cạnh</option>`+en.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})${tag(v)}</option>`).join("");
+  const c=chosen&&en.find(v=>v.name===chosen);
+  if(c){voice=c;$("#vnote").textContent=""}else{chosen="";voice=autoPick()}
+  $("#vsel").value=chosen;
+};
+const noSound=()=>{$("#nosound").hidden=false};
+if(syn){refreshV();try{syn.addEventListener("voiceschanged",refreshV)}catch(e){syn.onvoiceschanged=refreshV}}else{noSound();$("#cklisten").hidden=true}
+const say=(t,r)=>{
+  if(!syn){noSound();return}
+  try{
+    if(syn.speaking||syn.pending)syn.cancel();
+    const u=new SpeechSynthesisUtterance(String(t).replace(/\*/g,"").replace(/\s*\(.*?\)/g,""));
+    u.lang=voice?voice.lang:"en-GB";
+    if(voice)u.voice=voice;
+    u.rate=r||.9;
+    u.pitch=mode==="girl"?1.3:1;
+    u.onerror=e=>{if(e.error&&e.error!=="interrupted"&&e.error!=="canceled")noSound()};
+    syn.speak(u);
+  }catch(e){noSound()}
+};
+const sayW=id=>{const x=BYID[id];if(x)say(x.ans[0])};
+const paintSeg=()=>{document.querySelectorAll("#vseg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===mode)));$("#vsum").textContent="Giọng đọc mẫu: "+(chosen||VN[mode])};
+const saveV=()=>store("phat-am-giong-v1",{mode,name:chosen});
+
+/* ================= ĐẦU TRANG + CHỌN UNIT ================= */
+const prog=()=>{
+  const c=counts(W);
+  $("#prog").textContent=`Đã thuộc ${c.m}/${c.t} từ`;
+  $("#lans").innerHTML=ALLU.map(u=>{const k=counts(W.filter(x=>x.u===u)),p=Math.round(k.m/k.t*100);return `<span class="lan${p>=100?" on":""}" style="--p:${p}%" title="Unit ${u}: ${p}%"></span>`}).join("");
+  $("#days").textContent=days.size?`Đã học ${days.size} ngày`:"";
+};
+const scopeUI=()=>{
+  document.querySelectorAll("#scopeSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===scope)));
+  $("#units").innerHTML=UNITS.map(([u,t])=>{const k=counts(W.filter(x=>x.u===u)),p=Math.round(k.m/k.t*100),on=scope==="unit"?u===unitSel:examSel.has(u);return `<button class="uchip" data-u="${u}" aria-pressed="${on}" title="${esc(t)}: đã thuộc ${k.m}/${k.t}"><b>Unit ${u}</b><span>${esc(t)}</span><i style="--p:${p}%"></i></button>`}).join("");
+  const n=sel().length;
+  $("#ssum").textContent=scope==="unit"?`Unit ${unitSel}: ${UT[unitSel]}, ${n} từ`:examSel.size?`Ôn ${selName()}, ${n} từ`:"Hãy chọn ít nhất một unit để ôn";
+  $("#allU").hidden=scope!=="exam"||examSel.size===ALLU.length;
+  $("#noneU").hidden=scope!=="exam"||!examSel.size;
+};
+const chipIntoView=()=>{if(scope!=="unit")return;const b=document.querySelector(`.uchip[data-u="${unitSel}"]`);const box=$("#units");if(b&&box)box.scrollLeft=Math.max(0,b.offsetLeft-box.offsetLeft-16)};
+const selChanged=()=>{
+  scopeUI();
+  L.key="";T.qs=null;mStop();
+  renderTab(tab);
+  touch(false);
+};
+$("#units").addEventListener("click",e=>{
+  const b=e.target.closest(".uchip");if(!b)return;
+  const u=+b.dataset.u;
+  if(scope==="unit"){if(u===unitSel)return;unitSel=u}
+  else{examSel.has(u)?examSel.delete(u):examSel.add(u)}
+  selChanged();
+});
+document.querySelectorAll("#scopeSeg button").forEach(b=>b.addEventListener("click",()=>{if(scope===b.dataset.s)return;scope=b.dataset.s;selChanged();chipIntoView()}));
+$("#allU").addEventListener("click",()=>{examSel=new Set(ALLU);selChanged()});
+$("#noneU").addEventListener("click",()=>{examSel=new Set();selChanged()});
+
+/* ================= DANH SÁCH ================= */
+let openId=null;
+const EXF=x=>EXH[x.id]||null;
+const lvCls=id=>{const v=lvl(id);return v>=2?"lv2":v>=0?"lv1":"lv0"};
+const lvTxt=id=>{const v=lvl(id);return v>=2?"Đã thuộc":v>=0?"Đang học":"Chưa học"};
+const rowHTML=x=>`<li class="wr" data-id="${esc(x.id)}"><div class="wrow"><button class="wsp" data-say="${esc(x.id)}" aria-label="Nghe ${esc(x.w)}">${SPK}</button><button class="wmain" data-open="${esc(x.id)}" aria-expanded="false"><span class="ww">${esc(x.w)}${x.p?` <span class="pos">${esc(x.p)}</span>`:""}</span><span class="wi ipa">/${esc(x.ipa)}/</span><span class="wm">${esc(x.m)}</span></button><span class="lv ${lvCls(x.id)}" title="${lvTxt(x.id)}"></span></div><div class="wd" hidden></div></li>`;
+const exBoxHTML=x=>{
+  const ex=EXF(x);
+  if(!ex||!ex.length)return `<p class="note">Chưa tải được câu ví dụ. Hãy tải lại trang.</p>`;
+  return `<h4>Ví dụ <span class="note" style="font:600 14px Nunito,sans-serif">(chạm vào câu để nghe)</span></h4><ol class="exl">${ex.map(([e,v],k)=>`<li data-exsay="${esc(x.id)}|${k}"><button aria-label="Nghe câu ${k+1}">${SPK}</button><div><p class="en">${exHTML(e)}</p><p class="vn">${esc(v)}</p></div></li>`).join("")}</ol>`;
+};
+const detHTML=x=>{
+  const bits=[];
+  if(x.sy)bits.push(`Trọng âm rơi vào âm tiết thứ ${x.sy.st} (từ có ${x.sy.n} âm tiết).`);
+  if(x.p)bits.push(`Loại từ: ${posFull(x.p)}.`);
+  const tip=TIP[x.w];
+  return `${bits.length?`<p class="dline">${esc(bits.join(" "))}</p>`:""}${tip?`<p class="tip"><b>Chú ý:</b> ${esc(tip)}</p>`:""}<div class="acts"><button class="btn alt" data-slow="${esc(x.id)}">${SPK}Nghe chậm</button><button class="btn alt" data-speak="${esc(x.id)}">Luyện nói từ này</button></div><div class="exbox" data-ex="${esc(x.id)}">${exBoxHTML(x)}</div>`;
+};
+const exBox=id=>document.querySelector(`.exbox[data-ex="${CSS.escape(id)}"]`);
+const refreshEx=id=>{const b=exBox(id);if(b)b.innerHTML=exBoxHTML(BYID[id])};
+const listRender=()=>{
+  const S=sel();
+  if(!S.length){$("#wl").innerHTML='<p class="empty card">Hãy chọn ít nhất một unit.</p>';return}
+  const raw=$("#q").value,q=norm(raw),qm=mkey(raw);
+  let html="",shown=0;
+  for(const u of [...new Set(S.map(x=>x.u))]){
+    const rows=S.filter(x=>x.u===u&&(!raw.trim()||(q&&norm(x.w).includes(q))||(qm&&mkey(x.m).includes(qm))));
+    if(!rows.length)continue;
+    shown+=rows.length;
+    html+=`<section class="ugroup"><h3>Unit ${u}: ${esc(UT[u])}</h3><ul class="wl">${rows.map(rowHTML).join("")}</ul></section>`;
+  }
+  $("#wl").innerHTML=shown?html:'<p class="empty card">Không tìm thấy từ nào.</p>';
+  if(openId)openRow(openId,true);
+};
+const closeAll=()=>document.querySelectorAll(".wr .wd:not([hidden])").forEach(d=>{d.hidden=true;d.innerHTML="";d.closest(".wr").querySelector(".wmain").setAttribute("aria-expanded","false")});
+const openRow=(id,keep)=>{
+  const li=document.querySelector(`.wr[data-id="${CSS.escape(id)}"]`);
+  const was=li&&!li.querySelector(".wd").hidden;
+  closeAll();
+  if(!li||(was&&!keep)){openId=null;return}
+  const d=li.querySelector(".wd");
+  d.innerHTML=detHTML(BYID[id]);d.hidden=false;li.querySelector(".wmain").setAttribute("aria-expanded","true");openId=id;
+};
+$("#q").addEventListener("input",()=>{openId=null;listRender()});
+$("#wl").addEventListener("click",e=>{
+  const t=e.target.closest("[data-say],[data-open],[data-slow],[data-speak],[data-exsay]");if(!t)return;
+  if(t.dataset.say){sayW(t.dataset.say);return}
+  if(t.dataset.open){openRow(t.dataset.open);return}
+  if(t.dataset.slow){const x=BYID[t.dataset.slow];say(x.ans[0],.55);return}
+  if(t.dataset.speak){kid=t.dataset.speak;tab_("speak");window.scrollTo({top:0,behavior:"smooth"});return}
+  if(t.dataset.exsay){const [id,k]=t.dataset.exsay.split("|"),ex=EXF(BYID[id]);if(ex&&ex[+k])say(ex[+k][0],.85);return}
+});
+
+/* ================= THẺ GHI NHỚ ================= */
+const fs={key:"",q:[],cur:null,flip:false,seen:false,dir:"ev",ok:0,size:0,hard:new Set(),done:false};
+const fface=()=>{
+  const x=BYID[fs.cur];if(!x)return;
+  const ex=EXF(x),e0=ex&&ex[0];
+  const pos=x.p?`<span class="pos">${esc(posFull(x.p))}</span>`:"";
+  const exm=e0?`<div class="fexw" data-fex="1" role="button" aria-label="Nghe câu ví dụ"><button class="wsp" aria-label="Nghe câu ví dụ">${SPK}</button><div><p class="en">${exHTML(e0[0])}</p><p class="vn">${esc(e0[1])}</p></div></div>`:"";
+  const spk='<button class="fsp" data-say="1" aria-label="Nghe từ">'+SPK+'</button>';
+  const ipa=`<p class="ipa fipa">/${esc(x.ipa)}/</p>${x.sy?`<p class="fhint">Trọng âm: âm tiết thứ ${x.sy.st}</p>`:""}`;
+  if(fs.dir==="ev"){
+    $("#ffront").innerHTML=`${spk}<p class="fhint">Unit ${x.u}: từ này nghĩa là gì?</p><p class="fword">${esc(x.w)}</p><p class="fhint">Chạm vào thẻ để lật</p>`;
+    $("#fback").innerHTML=`${spk}<p class="fsmall">${esc(x.w)}</p><p class="fmean">${esc(x.m)}</p>${pos}${ipa}${exm}`;
+  }else{
+    $("#ffront").innerHTML=`<p class="fhint">Unit ${x.u}: từ tiếng Anh nào có nghĩa là</p><p class="fmean">${esc(x.m)}</p>${pos}<p class="fhint">Nghĩ ra rồi chạm vào thẻ để lật</p>`;
+    $("#fback").innerHTML=`${spk}<p class="fword">${esc(x.w)}</p>${ipa}${exm}`;
+  }
+};
+const fset=()=>{
+  $("#fc").classList.toggle("flip",fs.flip);
+  $("#fctl1").hidden=fs.seen;$("#fctl2").hidden=!fs.seen;
+  $("#fleft").textContent=`Còn ${fs.q.length+1} thẻ`;
+  $("#fbar").style.width=(fs.size?fs.ok/fs.size*100:0)+"%";
+};
+const fview=v=>{$("#fplay").hidden=v!=="play";$("#fdone").hidden=v!=="done";$("#fempty").hidden=v!=="empty";$(".fhead").hidden=v==="empty";$(".fbar").hidden=v==="empty"};
+const fdone=()=>{
+  fs.done=true;fview("done");
+  $("#fbar").style.width="100%";$("#fleft").textContent="Xong lượt";
+  const h=[...fs.hard].filter(id=>BYID[id]);
+  $("#fdtitle").textContent=h.length?`Xong rồi! Bé đã nhớ cả ${fs.size} thẻ.`:`Tuyệt vời! Nhớ hết ${fs.size} thẻ ngay lần đầu.`;
+  $("#fdtext").textContent=h.length?`Có ${h.length} từ phải ôn lại trong lượt này:`:"Không có từ nào phải ôn lại.";
+  $("#fagain").innerHTML=h.map(id=>`<span>${esc(BYID[id].w)}</span>`).join("");
+  $("#fhard").hidden=!h.length;
+};
+const noAnim=f=>{const ci=$("#fci");ci.style.transition="none";$("#fc").classList.remove("flip");f();void ci.offsetWidth;ci.style.transition=""};
+const fnext=spk=>{
+  if(!fs.q.length){fdone();return}
+  fs.cur=fs.q.shift();fs.flip=false;fs.seen=false;fs.done=false;
+  fview("play");noAnim(fface);fset();
+  if(spk&&fs.dir==="ev")sayW(fs.cur);
+};
+const fstart=(ids,spk)=>{
+  fs.key=selKey();fs.q=shuffle([...ids]);fs.size=ids.length;fs.ok=0;fs.hard=new Set();fs.done=false;
+  if(!ids.length){fview("empty");return}
+  fnext(spk);touch(false);
+};
+const fensure=()=>{
+  if(!sel().length){fs.key="";fview("empty");return}
+  if(fs.key!==selKey()||(!fs.cur&&!fs.done)){fstart(sel().map(x=>x.id),false);return}
+  if(fs.done){fdone();return}
+  fview("play");noAnim(fface);fset();
+};
+const fflip=()=>{fs.flip=!fs.flip;fs.seen=true;fset();if(fs.flip&&fs.dir==="ve")sayW(fs.cur)};
+const fgrade=k=>{
+  const id=fs.cur;
+  if(k){if(lvl(id)<1)M[id]=1;fs.ok++}
+  else{M[id]=0;fs.hard.add(id);fs.q.splice(Math.min(3,fs.q.length),0,id)}
+  fnext(true);touch(true);
+};
+$("#fc").addEventListener("click",e=>{
+  if(e.target.closest("[data-say]")){e.stopPropagation();sayW(fs.cur);return}
+  if(e.target.closest("[data-fex]")){e.stopPropagation();const ex=EXF(BYID[fs.cur]);if(ex)say(ex[0][0],.85);return}
+  fflip();
+});
+$("#fflip").addEventListener("click",fflip);
+$("#fyes").addEventListener("click",()=>fgrade(true));
+$("#fno").addEventListener("click",()=>fgrade(false));
+$("#fshuf").addEventListener("click",()=>fstart(sel().map(x=>x.id),true));
+$("#fall").addEventListener("click",()=>fstart(sel().map(x=>x.id),true));
+$("#fhard").addEventListener("click",()=>fstart([...fs.hard].filter(id=>BYID[id]),true));
+document.querySelectorAll("#fdir button").forEach(b=>b.addEventListener("click",()=>{
+  fs.dir=b.dataset.d;
+  document.querySelectorAll("#fdir button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  if(fs.cur&&!fs.done){fs.flip=false;fs.seen=false;noAnim(fface);fset()}
+  touch(false);
+}));
+
+/* ================= HỌC (kiểu Quizlet Learn) ================= */
+const L={key:"",q:[],round:[],res:{},retry:new Set(),cur:null,type:null,opts:[],ans:false,timer:0,n:0};
+const lview=v=>{["q","sum","all","empty"].forEach(k=>$("#l"+k).hidden=k!==v)};
+const learnBar=()=>{
+  const c=counts(sel()),t=c.t||1;
+  $("#lbar").innerHTML=`<i class="m2" style="width:${c.m/t*100}%"></i><i class="m1" style="width:${c.l/t*100}%"></i>`;
+  $("#lleg").innerHTML=`<span style="--c:var(--ok)">Đã thuộc <b>${c.m}</b></span><span style="--c:var(--gold)">Đang học <b>${c.l}</b></span><span style="--c:var(--line)">Chưa học <b>${c.n}</b></span>`;
+};
+const lstart=spk=>{
+  clearTimeout(L.timer);L.key=selKey();
+  const S=sel();learnBar();
+  if(!S.length){lview("empty");return}
+  const cand=S.filter(x=>lvl(x.id)<2);
+  if(!cand.length){lview("all");return}
+  const pr=x=>{const v=lvl(x.id);return v===1?0:v===0?1:2};
+  L.round=shuffle([...cand]).sort((a,b)=>pr(a)-pr(b)).slice(0,7).map(x=>x.id);
+  L.q=[...L.round];L.res={};L.retry=new Set();L.n=0;
+  lnext(spk);
+};
+const lnext=spk=>{
+  clearTimeout(L.timer);
+  if(!L.q.length){lsummary();return}
+  L.cur=L.q.shift();L.ans=false;L.n++;
+  const types=["ev","ve",...(syn?["listen"]:[])];
+  L.type=lvl(L.cur)>=1?"write":types[rnd(types.length)];
+  lview("q");lrender(spk);
+};
+const lrender=spk=>{
+  const x=BYID[L.cur],t=L.type;
+  $("#lpos").textContent=`Vòng này: câu ${L.n}/${L.round.length+L.retry.size}`;
+  let h="";
+  if(t==="write"){
+    h=`<p class="qlab">Viết từ tiếng Anh có nghĩa là</p><p class="qmean">${esc(x.m)}</p>${x.p?`<p class="qsub"><span class="pos">${esc(posFull(x.p))}</span></p>`:""}
+<form class="winp" id="lform" autocomplete="off"><input id="lin" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Từ tiếng Anh" placeholder="Gõ từ tiếng Anh…"><button class="btn" type="submit">Kiểm tra</button></form>
+<div class="ctr"><button class="btn alt" type="button" data-l="hint">Gợi ý</button><button class="btn alt" type="button" data-l="say">${SPK}Nghe gợi ý</button><button class="btn alt" type="button" data-l="skip">Không biết</button></div>
+<p class="qsub hintw" id="lhtxt" hidden></p>`;
+  }else{
+    L.opts=shuffle([x,...distract(x,3)]).map(o=>o.id);
+    const showM=t==="ev";
+    h=(t==="ev"?`<p class="qlab">Chọn nghĩa đúng</p><p class="qbig">${esc(x.w)}</p><p class="qsub">${x.p?`<span class="pos">${esc(x.p)}</span>`:""}<button class="wsp" data-l="say" aria-label="Nghe">${SPK}</button></p>`
+      :t==="ve"?`<p class="qlab">Chọn từ tiếng Anh đúng</p><p class="qmean">${esc(x.m)}</p>${x.p?`<p class="qsub"><span class="pos">${esc(posFull(x.p))}</span></p>`:""}`
+      :`<p class="qlab">Nghe rồi chọn từ đúng</p><div class="qplay"><button class="bigplay" data-l="say" aria-label="Nghe lại">${SPK}</button></div>`)
+      +`<div class="opts${showM?" long":""}" id="lopts">${L.opts.map((id,k)=>`<button class="opt" data-i="${esc(id)}"><span class="k">${k+1}</span><span>${esc(showM?BYID[id].m:BYID[id].w)}</span></button>`).join("")}</div>`;
+  }
+  $("#lbody").innerHTML=h+'<div id="lfb"></div>';
+  if(t==="write"&&window.matchMedia&&matchMedia("(pointer:fine)").matches)$("#lin").focus();
+  if(spk&&t==="listen")sayW(x.id);
+};
+const lfb=(ok,html,extra)=>{
+  $("#lfb").innerHTML=`<div class="fbk ${ok?"good":"nope"}">${ok?"Đúng rồi!":"Chưa đúng."} ${html}</div><div class="ctr"><button class="btn" data-l="cont">Tiếp tục</button>${extra||""}</div>`;
+};
+const requeue=()=>{if(!L.retry.has(L.cur)){L.retry.add(L.cur);L.q.push(L.cur)}};
+const lpick=id=>{
+  if(L.ans)return;L.ans=true;
+  const x=BYID[L.cur],ok=id===L.cur;
+  document.querySelectorAll("#lopts .opt").forEach(b=>{b.disabled=true;if(b.dataset.i===L.cur)b.classList.add("ok");else if(b.dataset.i===id)b.classList.add("bad")});
+  if(ok){if(lvl(L.cur)<1)M[L.cur]=1;if(L.res[L.cur]==null)L.res[L.cur]=true;lfb(true,`<b>${esc(x.w)}</b>: ${esc(x.m)}`);sayW(x.id);L.timer=setTimeout(()=>lnext(true),1300)}
+  else{M[L.cur]=0;L.res[L.cur]=false;requeue();lfb(false,`Đáp án: <b>${esc(x.w)}</b> <span class="ipa">/${esc(x.ipa)}/</span>: ${esc(x.m)}`);sayW(x.id)}
+  touch(true);learnBar();
+};
+const lcheck=skip=>{
+  if(L.ans)return;
+  const x=BYID[L.cur],inp=$("#lin"),val=skip?"":inp.value;
+  if(!skip&&!val.trim()){inp.focus();return}
+  L.ans=true;inp.disabled=true;
+  document.querySelectorAll("#lbody [data-l]").forEach(b=>b.disabled=true);
+  if(!skip&&okAns(x,val)){
+    M[L.cur]=2;if(L.res[L.cur]==null)L.res[L.cur]=true;
+    lfb(true,`<b>${esc(x.ans[0])}</b> <span class="ipa">/${esc(x.ipa)}/</span>`);sayW(x.id);
+    L.timer=setTimeout(()=>lnext(true),1500);
+  }else{
+    const near=!skip&&nearAns(x,val);
+    M[L.cur]=1;L.res[L.cur]=false;requeue();
+    lfb(false,`${near?"Gần đúng, chú ý chính tả. ":""}Đáp án: <b>${esc(x.ans[0])}</b> <span class="ipa">/${esc(x.ipa)}/</span>${skip?"":`<br>Bé viết: <s>${esc(val)}</s>`}`,skip?"":`<button class="btn alt" data-l="over">Tôi viết đúng mà</button>`);
+    sayW(x.id);
+  }
+  touch(true);learnBar();
+};
+const lsummary=()=>{
+  lview("sum");learnBar();
+  const ids=L.round,ok=ids.filter(id=>L.res[id]).length;
+  $("#lsumt").textContent=`Xong vòng! Đúng ngay lần đầu ${ok}/${ids.length} từ.`;
+  $("#lsuml").innerHTML=ids.map(id=>{const x=BYID[id];return `<li><span class="lv ${lvCls(id)}"></span><b>${esc(x.w)}</b><span class="m">${esc(x.m)}</span><span class="tag">${lvTxt(id)}</span></li>`}).join("");
+};
+$("#lbody").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");if(o){lpick(o.dataset.i);return}
+  const b=e.target.closest("[data-l]");if(!b)return;
+  const a=b.dataset.l,x=BYID[L.cur];
+  if(a==="say")sayW(x.id);
+  else if(a==="hint"){const h=$("#lhtxt");h.hidden=false;h.textContent="Gợi ý: "+hintOf(x)}
+  else if(a==="skip")lcheck(true);
+  else if(a==="cont")lnext(true);
+  else if(a==="over"){M[L.cur]=2;L.res[L.cur]=true;const i=L.q.lastIndexOf(L.cur);if(i>=0)L.q.splice(i,1);L.retry.delete(L.cur);touch(true);learnBar();lnext(true)}
+});
+$("#lbody").addEventListener("submit",e=>{e.preventDefault();lcheck(false)});
+$("#lnextr").addEventListener("click",()=>lstart(true));
+$("#ltest").addEventListener("click",()=>tab_("test"));
+$("#lreset").addEventListener("click",()=>{for(const x of sel())M[x.id]=0;touch(false);lstart(true)});
+
+/* ================= KIỂM TRA (ôn thi) ================= */
+const T={qs:null,key:"",done:false,arm:false};
+const SEC={tf:"Đúng hay sai?",ev:"Chọn đáp án đúng",ve:"Chọn đáp án đúng",listen:"Nghe và chọn từ đúng",stress:"Chọn từ có trọng âm khác với các từ còn lại",write:"Viết từ tiếng Anh (gợi ý chữ cái đầu)"};
+const ROMAN=["I","II","III","IV","V","VI"];
+const stressQ=pool=>{
+  const C=[];const seen=[];
+  for(const x of pool){if(!x.sy||x.ipa.includes(",")||(x.sy.n!==2&&x.sy.n!==3))continue;if(seen.some(y=>sameEn(y,x)))continue;seen.push(x);C.push(x)}
+  const by={};
+  for(const x of C){((by[x.sy.n]??={})[x.sy.st]??=[]).push(x)}
+  const opts=[];
+  for(const n in by)for(const st in by[n]){
+    if(by[n][st].length<3)continue;
+    const oth=Object.keys(by[n]).filter(k=>k!==st).flatMap(k=>by[n][k]);
+    if(oth.length)opts.push([by[n][st],oth]);
+  }
+  if(!opts.length)return null;
+  const [maj,oth]=opts[rnd(opts.length)];
+  const three=shuffle([...maj]).slice(0,3),odd=oth[rnd(oth.length)];
+  return {k:"stress",ids:shuffle([...three,odd].map(x=>x.id)),ans:odd.id};
+};
+const testCfg=()=>{
+  $("#tcfg").hidden=false;$("#tpaper").hidden=true;
+  const S=sel();
+  $("#tinfo").textContent=S.length?`Đề lấy từ ${selName()} (${S.length} từ). Đổi unit ở thanh chọn phía trên.`:"Hãy chọn ít nhất một unit ở thanh phía trên.";
+  $("#tgo").disabled=S.length<4;
+  $("#thist").innerHTML=tests.length?`<h4>Các lần kiểm tra gần đây</h4><ol>${tests.slice(0,6).map(t=>`<li>${esc(String(t.d).slice(8,10)+"/"+String(t.d).slice(5,7))}: <b>${esc(vnum(t.sc))} điểm</b> (${+t.c}/${+t.n} câu), ${esc(t.s||"")}</li>`).join("")}</ol>`:"";
+};
+const tmake=()=>{
+  const S=sel();if(S.length<4)return;
+  const n=+$("#tn").value;
+  let types=[...document.querySelectorAll("#ttypes input:checked")].map(i=>i.value).filter(t=>t!=="listen"||syn);
+  if(!types.length)types=["mcq"];
+  const per={};types.forEach(t=>per[t]=0);
+  for(let k=0;k<n;k++)per[types[k%types.length]]++;
+  let pool=[];const take=()=>{if(!pool.length)pool=shuffle([...S]);return pool.pop()};
+  const qs=[];
+  for(let k=0;k<(per.stress||0);k++){const q=stressQ(S);if(q)qs.push(q);else per.mcq=(per.mcq||0)+1}
+  for(let k=0;k<(per.tf||0);k++){const x=take(),truth=Math.random()<.5,d=truth?null:distract(x,1)[0];qs.push({k:"tf",id:x.id,shown:d?d.m:x.m,truth:!d})}
+  for(let k=0;k<(per.mcq||0);k++){const x=take();qs.push({k:Math.random()<.5?"ev":"ve",id:x.id,opts:shuffle([x,...distract(x,3)]).map(o=>o.id)})}
+  for(let k=0;k<(per.listen||0);k++){const x=take();qs.push({k:"listen",id:x.id,opts:shuffle([x,...distract(x,3)]).map(o=>o.id)})}
+  for(let k=0;k<(per.write||0);k++){const x=take();qs.push({k:"write",id:x.id})}
+  const ORD=["tf","ev","listen","stress","write"],o=k=>ORD.indexOf(k==="ve"?"ev":k);
+  qs.sort((a,b)=>o(a.k)-o(b.k));
+  qs.forEach(q=>{q.a=null;q.ok=null});
+  T.qs=qs;T.key=selKey();T.done=false;T.arm=false;
+  trender();
+};
+const topts=(n,list,q)=>`<div class="topts${q.k==="tf"?" tf":""}">${list.map(([v,t],k)=>`<button class="topt${q.a===v?" pick":""}" data-n="${n}" data-v="${esc(v)}"><span class="k">${"ABCD"[k]}</span><span>${esc(t)}</span></button>`).join("")}</div>`;
+const tqHTML=(q,n)=>{
+  const x=q.id?BYID[q.id]:null,num=`<b>${n+1}.</b>`;
+  let qt="",body="";
+  if(q.k==="tf"){qt=`${num} <span class="tw">${esc(x.w)}</span> nghĩa là “${esc(q.shown)}”`;body=topts(n,[["T","Đúng"],["F","Sai"]],q)}
+  else if(q.k==="ev"){qt=`${num} <span class="tw">${esc(x.w)}</span> nghĩa là gì?`;body=topts(n,q.opts.map(id=>[id,BYID[id].m]),q)}
+  else if(q.k==="ve"){qt=`${num} Từ nào có nghĩa “${esc(x.m)}”?${x.p?` <span class="pos">${esc(x.p)}</span>`:""}`;body=topts(n,q.opts.map(id=>[id,BYID[id].w]),q)}
+  else if(q.k==="listen"){qt=`${num} <button class="wsp" data-tsay="${esc(x.id)}" aria-label="Nghe câu ${n+1}">${SPK}</button> Bấm loa, nghe rồi chọn từ đúng.`;body=topts(n,q.opts.map(id=>[id,BYID[id].w]),q)}
+  else if(q.k==="stress"){qt=`${num} Chọn từ có trọng âm khác.`;body=topts(n,q.ids.map(id=>[id,BYID[id].w]),q)}
+  else{qt=`${num} “${esc(x.m)}”${x.p?` <span class="pos">${esc(x.p)}</span>`:""} <span class="hintw">${esc(hintOf(x))}</span>`;body=`<input class="tin" data-n="${n}" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Câu ${n+1}" value="${esc(q.a||"")}">`}
+  return `<div class="tq" data-n="${n}"><p class="qt">${qt}</p>${body}<p class="corr" hidden></p></div>`;
+};
+const trender=()=>{
+  let h="",sec="",si=0;
+  T.qs.forEach((q,n)=>{const s=SEC[q.k];if(s!==sec){if(sec)h+="</section>";sec=s;h+=`<section class="tsec"><h3>${ROMAN[si++]}. ${esc(s)}</h3>`}h+=tqHTML(q,n)});
+  $("#tlist").innerHTML=h+"</section>";
+  $("#tscope").textContent=`Đề ${T.qs.length} câu, ${selName()}`;
+  $("#tcfg").hidden=true;$("#tpaper").hidden=false;$("#tres").hidden=true;
+  $("#tsubmit").hidden=false;$("#tsubmit").textContent="Nộp bài";
+  $("#tpaper").scrollIntoView({block:"start"});
+};
+const tgrade=()=>{
+  let c=0;
+  T.qs.forEach((q,n)=>{
+    const x=q.id?BYID[q.id]:null;let ok=false,corr="";
+    if(q.k==="tf"){ok=q.a!=null&&(q.a==="T")===q.truth;corr=q.truth?`Đúng: ${x.w} nghĩa là “${x.m}”.`:`Sai: ${x.w} nghĩa là “${x.m}”.`}
+    else if(q.k==="stress"){ok=q.a===q.ans;corr=q.ids.map(id=>`${BYID[id].w} /${BYID[id].ipa}/`).join(", ")+`. Đáp án: ${BYID[q.ans].w}.`}
+    else if(q.k==="write"){ok=okAns(x,q.a||"");corr=`Đáp án: ${x.ans[0]} /${x.ipa}/`}
+    else{ok=q.a===q.id;corr=`Đáp án: ${x.w} /${x.ipa}/: ${x.m}`}
+    q.ok=ok;if(ok)c++;
+    if(x){if(ok){if(q.k==="write")M[x.id]=2;else if(lvl(x.id)<1)M[x.id]=1}else M[x.id]=0}
+    const el=document.querySelector(`.tq[data-n="${n}"]`);
+    el.classList.add(ok?"right":"wrong");
+    el.querySelectorAll(".topt").forEach(b=>{b.disabled=true;const v=b.dataset.v,right=q.k==="tf"?(v==="T")===q.truth:q.k==="stress"?v===q.ans:v===q.id;if(right)b.classList.add("ok");else if(v===q.a)b.classList.add("bad")});
+    const inp=el.querySelector(".tin");if(inp)inp.disabled=true;
+    const cd=el.querySelector(".corr");if(!ok||q.k==="stress"){cd.hidden=false;cd.textContent=corr}
+  });
+  T.done=true;
+  const n=T.qs.length,sc=Math.round(c/n*40)/4;
+  tests.unshift({d:today(),sc,c,n,s:selName()});tests=tests.slice(0,20);
+  const r=$("#tring");r.style.setProperty("--p",c/n*100);r.style.setProperty("--rc",sc>=8?"var(--ok)":sc>=5?"var(--gold)":"var(--bad)");
+  $("#tscore").textContent=vnum(sc);
+  $("#tverdict").textContent=sc>=8?"Rất tốt!":sc>=6.5?"Khá tốt, xem lại các câu sai nhé.":sc>=5?"Đạt, cần ôn thêm.":"Cần ôn thêm nhiều hơn.";
+  $("#tcount").textContent=`Đúng ${c}/${n} câu. Các từ làm sai đã được chuyển về “Đang học” để ôn trong phần Học.`;
+  $("#tres").hidden=false;$("#tsubmit").hidden=true;
+  $("#tres").scrollIntoView({behavior:"smooth",block:"start"});
+  touch(true);
+};
+$("#tgo").addEventListener("click",tmake);
+$("#tagain").addEventListener("click",tmake);
+$("#tcfgb").addEventListener("click",testCfg);
+$("#tlearn").addEventListener("click",()=>{L.key="";tab_("learn")});
+$("#tlist").addEventListener("click",e=>{
+  const s=e.target.closest("[data-tsay]");if(s){sayW(s.dataset.tsay);return}
+  const b=e.target.closest(".topt");if(!b||T.done)return;
+  const n=+b.dataset.n,q=T.qs[n];q.a=b.dataset.v;
+  document.querySelectorAll(`.topt[data-n="${n}"]`).forEach(o=>o.classList.toggle("pick",o===b));
+  if(T.arm){T.arm=false;$("#tsubmit").textContent="Nộp bài"}
+});
+$("#tlist").addEventListener("input",e=>{const i=e.target.closest(".tin");if(i&&!T.done)T.qs[+i.dataset.n].a=i.value});
+$("#tsubmit").addEventListener("click",()=>{
+  if(!T.qs||T.done)return;
+  const left=T.qs.filter(q=>q.a==null||(q.k==="write"&&!String(q.a).trim())).length;
+  if(left&&!T.arm){T.arm=true;$("#tsubmit").textContent=`Còn ${left} câu chưa làm. Bấm lần nữa để nộp`;return}
+  tgrade();
+});
+
+/* ================= GHÉP THẺ ================= */
+const G={tiles:[],sel:null,left:0,t0:0,pen:0,iv:0,on:false,key:""};
+const fmtS=ms=>vnum((ms/1000).toFixed(1))+" giây";
+const mview=v=>{["intro","play","done"].forEach(k=>$("#m"+k).hidden=k!==v)};
+const mStop=()=>{G.on=false;clearInterval(G.iv)};
+const mIntro=()=>{
+  mStop();mview("intro");
+  const n=sel().length,b=mt[selKey()];
+  $("#mgo").disabled=n<2;
+  $("#mbest").textContent=n<2?"Hãy chọn ít nhất một unit.":b!=null?`Kỷ lục của ${selName()}: ${fmtS(b)}`:`Chưa có kỷ lục cho ${selName()}.`;
+};
+const mstart=()=>{
+  const pick=[];
+  for(const x of shuffle([...sel()])){if(pick.length>=6)break;if(pick.some(y=>sameEn(x,y)||sameM(x,y)))continue;pick.push(x)}
+  if(pick.length<2)return;
+  G.tiles=shuffle(pick.flatMap(x=>[{id:x.id,s:"en",t:x.w},{id:x.id,s:"vi",t:x.m}]));
+  G.sel=null;G.left=pick.length;G.pen=0;G.t0=performance.now();G.on=true;G.key=selKey();
+  $("#mgrid").innerHTML=G.tiles.map((t,k)=>`<button class="tile ${t.s}" data-k="${k}">${esc(t.t)}</button>`).join("");
+  mview("play");clearInterval(G.iv);G.iv=setInterval(mtick,100);mtick();
+};
+const mtick=()=>{if(G.on)$("#mtime").textContent=fmtS(performance.now()-G.t0+G.pen)};
+const mfinish=()=>{
+  mStop();
+  const ms=Math.round(performance.now()-G.t0+G.pen),b=mt[G.key],rec=b==null||ms<b;
+  if(rec)mt[G.key]=ms;
+  mview("done");
+  $("#mres").textContent=`Xong trong ${fmtS(ms)}!`;
+  $("#mrec").textContent=rec?"Kỷ lục mới!":`Kỷ lục: ${fmtS(b)}`;
+  touch(true);
+};
+$("#mgrid").addEventListener("click",e=>{
+  const b=e.target.closest(".tile");if(!b||!G.on||b.classList.contains("done"))return;
+  const k=+b.dataset.k;
+  if(G.sel===null){G.sel=k;b.classList.add("sel");return}
+  if(G.sel===k){b.classList.remove("sel");G.sel=null;return}
+  const a=G.tiles[G.sel],c=G.tiles[k],ba=document.querySelector(`.tile[data-k="${G.sel}"]`);
+  ba.classList.remove("sel");G.sel=null;
+  if(a.id===c.id&&a.s!==c.s){ba.classList.add("done");b.classList.add("done");G.left--;if(G.left===0)mfinish()}
+  else{ba.classList.add("bad");b.classList.add("bad");G.pen+=1000;setTimeout(()=>{ba.classList.remove("bad");b.classList.remove("bad")},450)}
+});
+$("#mgo").addEventListener("click",mstart);
+$("#magain").addEventListener("click",mstart);
+$("#mquit").addEventListener("click",mIntro);
+
+/* ================= LUYỆN NÓI ================= */
+let kid=null,listening=false,heard="",part="",waiting=false,saw=false,stopT=0,lastHeard="";
+const kfix=()=>{const S=sel();if(!S.length){kid=null;return}if(!kid||!S.some(x=>x.id===kid))kid=S[0].id};
+const col=s=>s==null?"transparent":s>=90?"var(--ok)":s>=70?"var(--gold)":"var(--bad)";
+const board=()=>{
+  const S=sel(),done=S.filter(x=>sp[x.id]!=null).sort((a,b)=>sp[a.id]-sp[b.id]);
+  $("#kboard").innerHTML=done.map(x=>{const s=sp[x.id];return `<button class="brow${x.id===kid?" cur":""}" data-i="${esc(x.id)}"><span>${esc(x.w)}</span><span class="bar"><i style="width:${s}%;background:${col(s)}"></i></span><span class="bs">${s}</span></button>`}).join("");
+  $("#ksum").textContent=done.length?`Đã luyện ${done.length}/${S.length} từ, điểm trung bình ${Math.round(done.reduce((a,x)=>a+sp[x.id],0)/done.length)}. Từ điểm thấp ở trên cùng.`:"Chưa luyện từ nào trong phần này. Bấm micro để bắt đầu.";
+};
+const idleMsg="Bấm micro rồi đọc to từ trên.";
+const sshow=()=>{
+  kfix();
+  const S=sel();
+  if(!kid){$("#kword").textContent="";$("#knum").textContent="Hãy chọn ít nhất một unit.";$("#kipa").textContent="";$("#kmean").textContent="";$("#kbest").textContent="";$("#kres").hidden=true;board();return}
+  const x=BYID[kid],i=S.findIndex(y=>y.id===kid);
+  $("#knum").textContent=`Unit ${x.u}, từ ${i+1}/${S.length}`;
+  $("#kbest").textContent=`Điểm cao nhất: ${sp[kid]==null?"chưa có":sp[kid]}`;
+  $("#kword").textContent=x.w;$("#kipa").textContent=`/${x.ipa}/`;$("#kmean").textContent=x.m;
+  $("#kres").hidden=true;
+  if(dict)$("#kstate").textContent=idleMsg;
+  kclear();
+  board();
+};
+let kurl="";
+const kclear=()=>{$("#kplay").hidden=true;const a=$("#kaudio");try{a.pause()}catch(e){}a.removeAttribute("src");if(kurl){URL.revokeObjectURL(kurl);kurl=""}$("#kselfmsg").textContent="";$("#kfile").value=""};
+const showRec=f=>{
+  if(kurl)URL.revokeObjectURL(kurl);
+  kurl=URL.createObjectURL(f);
+  if(/^video\//.test(f.type||"")){kclear();return}
+  const a=$("#kaudio"),el=a;
+  el.src=kurl;$("#kplay").hidden=false;$("#kselfmsg").textContent="";
+  try{el.play().catch(()=>{})}catch(err){}
+};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+$("#kfile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)showRec(f)});
+let mr=null,mrT=0;
+const mrUI=on=>{$("#krectxt").textContent=on?"Đang ghi… bấm để dừng":"Ghi âm giọng của bé";$("#krecbtn").classList.toggle("yes",on)};
+$("#krecbtn").addEventListener("click",async()=>{
+  if(mr&&mr.state==="recording"){clearTimeout(mrT);mr.stop();return}
+  if(syn)try{syn.cancel()}catch(e){}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[];mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());mrUI(false);if(chunks.length)showRec(new Blob(chunks,{type:mr.mimeType||chunks[0].type||"audio/mp4"}))};
+    mr.start();mrUI(true);$("#kplay").hidden=true;$("#kselfmsg").textContent="";
+    mrT=setTimeout(()=>{if(mr&&mr.state==="recording")mr.stop()},6000);
+  }catch(e){mrUI(false);$("#knomic").hidden=false;$("#knomic").textContent="Chưa bật được micro. Hãy cho phép trình duyệt dùng micro (Cài đặt > Safari > Micrô) rồi thử lại."}
+});
+$("#kp3").addEventListener("click",()=>sayW(kid));
+$("#kplay").addEventListener("click",e=>{
+  const b=e.target.closest("[data-self]");if(!b||!kid)return;
+  const sc=+b.dataset.self;
+  if(sp[kid]==null||sc>sp[kid])sp[kid]=sc;
+  $("#kselfmsg").textContent=sc>=90?"Tuyệt! Chuyển sang từ tiếp theo nhé.":sc>=70?"Gần được rồi, nghe mẫu và ghi âm lại lần nữa.":"Nghe mẫu thật kỹ, đọc chậm rồi ghi âm lại nhé.";
+  $("#kbest").textContent=`Điểm cao nhất: ${sp[kid]}`;
+  board();touch(true);
+});
+const kgo=n=>{const S=sel();if(!S.length)return;const i=S.findIndex(y=>y.id===kid);kid=S[(i+n+S.length)%S.length].id;sshow();sayW(kid);touch(false)};
+const kscore=(x,text)=>{const b=norm(text).replace(/ /g,"");let best=0;for(const k of x.keys){const a=k.replace(/ /g,"");if(!a)continue;if(b.includes(a))return 100;best=Math.max(best,Math.round((1-lev(a,b)/Math.max(a.length,b.length))*100))}return Math.max(0,best)};
+const grade=text=>{
+  if(!norm(text)){$("#kstate").textContent="Máy chưa nghe thấy gì. Bé đọc to, rõ và gần micro hơn nhé.";return}
+  const x=BYID[kid],sc=kscore(x,text);
+  lastHeard=text;
+  if(sp[kid]==null||sc>sp[kid])sp[kid]=sc;
+  $("#kstate").textContent="";$("#kres").hidden=false;
+  const r=$("#ring");r.style.setProperty("--p",sc);r.style.setProperty("--rc",col(sc));
+  $("#kscore").textContent=sc;
+  $("#kverdict").textContent=sc>=90?"Rất tốt!":sc>=70?"Gần đúng, luyện thêm chút nữa":"Chưa đúng, nghe mẫu rồi thử lại";
+  $("#kheard").textContent=text;
+  $("#ktip").textContent=sc>=100?`Máy nghe đúng “${x.w}”.${x.sy?` Nhớ nhấn vào âm tiết thứ ${x.sy.st}.`:""}`:(TIP[x.w]||`Nghe mẫu thật kỹ, đọc chậm từng âm tiết${x.sy?`, nhấn vào âm tiết thứ ${x.sy.st}`:""} và đọc rõ âm cuối.`);
+  $("#kai").hidden=!(samp&&sc<100);$("#kaitext").textContent="";
+  $("#kbest").textContent=`Điểm cao nhất: ${sp[kid]}`;
+  board();touch(true);
+};
+const micUI=()=>{const b=$("#mic");b.classList.toggle("on",listening);b.setAttribute("aria-pressed",String(listening));$("#miclab").textContent=listening?"Đang nghe… bấm để dừng":"Bấm rồi đọc to"};
+const noMic=()=>{if(IOS&&window.claude)$("#knomic").textContent="Trang trong app Claude không được dùng micro. Hãy mở bản riêng của trang (đường link sẽ gửi sau) để máy chấm giọng.";$("#knomic").hidden=false;$("#mic").disabled=true;$("#mic").hidden=true;$("#miclab").hidden=true;$("#krec").hidden=false;$("#kstate").textContent=""};
+const startErr=e=>{const c=e&&(e.code||e.message);$("#kstate").textContent=c==="not_granted"?"Micro chưa được cho phép. Hãy cho phép micro rồi tải lại trang.":"Chưa bật được micro, bấm lại để thử."};
+$("#mic").addEventListener("click",()=>{
+  if(!dict||!kid)return;
+  if(listening){dict.stop().catch(()=>{});return}
+  if(syn)try{syn.cancel()}catch(e){}
+  heard="";part="";waiting=true;saw=false;
+  let p;
+  try{p=dict.start()}catch(e){waiting=false;startErr(e);return}
+  Promise.resolve(p).catch(e=>{waiting=false;startErr(e)});
+  $("#kres").hidden=true;$("#kstate").textContent="Mời bé đọc…";
+  clearTimeout(stopT);stopT=setTimeout(()=>{if(listening)dict.stop().catch(()=>{})},7000);
+  if(!window.claude)setTimeout(()=>{if(waiting&&!saw){waiting=false;try{dict.stop()}catch(e){}$("#kstate").textContent="Micro chưa bật được. Bé có thể ghi âm rồi tự nghe lại ở phía dưới.";$("#krec").hidden=false}},6000);
+});
+$("#kai").addEventListener("click",()=>{
+  if(!samp)return;
+  const x=BYID[kid],btn=$("#kai"),out=$("#kaitext");
+  btn.disabled=true;out.textContent="Đang nhận xét…";
+  const prompt=`Bạn là giáo viên dạy phát âm tiếng Anh cho học sinh THCS người Việt.
+Từ cần đọc: "${x.ans[0]}" (phiên âm Anh-Anh /${x.ipa}/, nghĩa: ${x.m}).
+Phần mềm nhận dạng giọng nói nghe học sinh đọc thành: "${lastHeard}".
+Dựa vào khác biệt giữa hai chữ, hãy đoán âm nào học sinh có thể đã đọc chưa đúng. Lưu ý các lỗi hay gặp của người Việt: bỏ hoặc nuốt âm cuối, đặt sai trọng âm, đọc /æ/ thành /e/, /ʃ/ thành /s/, /dʒ/ thành /z/, chèn nguyên âm vào cụm phụ âm.
+Trả lời bằng tiếng Việt, tối đa 3 câu ngắn, giọng khích lệ: nêu âm có thể sai kèm ký hiệu IPA, rồi chỉ cách đặt môi, lưỡi để sửa. Chỉ dùng IPA, không phiên âm bằng chữ Việt. Nói rõ đây là phỏng đoán từ kết quả nhận dạng. Không dùng markdown.`;
+  samp(prompt,{modelTier:"quick",onText:({text})=>{out.textContent=text}})
+    .then(r=>{out.textContent=r.text})
+    .catch(e=>{const c=e&&e.code;if(c==="not_granted"){btn.hidden=true;samp=null;out.textContent=""}else out.textContent=c==="rate_limited"?"Đang có nhiều lượt hỏi, đợi một chút rồi thử lại nhé.":"Chưa nhận xét được, thử lại sau nhé."})
+    .finally(()=>{btn.disabled=false});
+});
+$("#kp1").addEventListener("click",()=>sayW(kid));
+$("#kp2").addEventListener("click",()=>{const x=BYID[kid];if(x)say(x.ans[0],.55)});
+$("#kprev").addEventListener("click",()=>kgo(-1));
+$("#knext").addEventListener("click",()=>kgo(1));
+$("#krand").addEventListener("click",()=>{const S=sel();if(S.length){kid=S[rnd(S.length)].id;sshow();sayW(kid);touch(false)}});
+$("#kboard").addEventListener("click",e=>{const b=e.target.closest(".brow");if(!b||listening)return;kid=b.dataset.i;sshow();sayW(kid);touch(false);if(window.innerWidth<900)$("#kc").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* ================= CHUYỂN PHẦN ================= */
+const renderTab=t=>{
+  if(t==="list")listRender();
+  else if(t==="flash")fensure();
+  else if(t==="learn"){if(L.key!==selKey())lstart(false);else learnBar()}
+  else if(t==="test"){if(!T.qs||T.key!==selKey())testCfg()}
+  else if(t==="match"){if(!G.on)mIntro()}
+  else if(t==="speak")sshow();
+};
+const tab_=t=>{
+  if(!TABS.includes(t))t="list";
+  if(tab==="match"&&t!=="match"&&G.on)mIntro();
+  tab=t;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
+  TABS.forEach(x=>{$("#t-"+x).hidden=x!==t});
+  if(syn)try{syn.cancel()}catch(e){}
+  if(dict&&listening)dict.stop().catch(()=>{});
+  renderTab(t);
+  const tb=document.querySelector(`.tab[data-t="${t}"]`);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:"nearest",inline:"nearest"});
+  touch(false);
+};
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab_(b.dataset.t)));
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const inField=e.target.closest("input,select,textarea");
+  if(tab==="flash"){
+    if($("#fplay").hidden||inField)return;
+    if(e.key===" "||e.key==="Enter"){if(e.target.closest("button,a"))return;e.preventDefault();fflip()}
+    else if(e.key==="ArrowRight"&&fs.seen)fgrade(true);
+    else if(e.key==="ArrowLeft"&&fs.seen)fgrade(false);
+  }else if(tab==="learn"){
+    if($("#lq").hidden)return;
+    if(L.ans&&e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();lnext(true);return}
+    if(!inField&&!L.ans&&L.type!=="write"&&/^[1-4]$/.test(e.key)){const id=L.opts[+e.key-1];if(id)lpick(id)}
+  }else if(tab==="speak"&&!inField){
+    if(e.key==="ArrowRight")kgo(1);else if(e.key==="ArrowLeft")kgo(-1);
+  }
+});
+
+/* ================= CHỌN GIỌNG ================= */
+document.querySelectorAll("#vseg button").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.v;chosen="";
+  if(syn){voice=autoPick();$("#vsel").value=""}
+  paintSeg();saveV();say("Hello! Let's learn English.");
+}));
+$("#vsel").addEventListener("change",e=>{
+  chosen=e.target.value;
+  if(chosen){voice=en.find(v=>v.name===chosen)||voice;$("#vnote").textContent=""}else voice=autoPick();
+  paintSeg();saveV();say("Hello! Let's learn English.");
+});
+
+/* ================= LƯU TIẾN ĐỘ ================= */
+const KP="ta8-tien-do-v3";
+let booting=true,ref=null,writing=false,wAgain=false,wT=0,lastT=0,rT=0,tm=0;
+const setSync=s=>{$("#sync").textContent=s};
+const snap=()=>({v:3,t:lastT,scope,unit:unitSel,exam:[...examSel],tab,M,sp,days:[...days].sort().slice(-400),mt,tests,kid,
+  fl:{key:fs.key,dir:fs.dir,q:fs.q,cur:fs.cur,ok:fs.ok,size:fs.size,hard:[...fs.hard],done:fs.done}});
+const pushRemote=()=>{
+  if(!ref)return;
+  if(writing){wAgain=true;return}
+  writing=true;setSync("Đang lưu…");
+  ref.set(snap())
+    .then(()=>setSync("Đã lưu vào tài khoản lúc "+hm()))
+    .catch(e=>{const c=e&&e.code;if(["invalid_argument","revoked","not_granted","capability_disabled","capability_removed"].includes(c)){ref=null;setSync("Đang lưu trên máy này")}else setSync("Chưa lưu lên tài khoản được, vẫn lưu trên máy này")})
+    .finally(()=>{writing=false;if(wAgain&&ref){wAgain=false;pushRemote()}});
+};
+const touch=study=>{
+  if(booting)return;
+  if(study)days.add(today());
+  lastT=Date.now();
+  store(KP,snap());
+  prog();scopeUI();
+  clearTimeout(wT);
+  if(ref){setSync("Đang lưu…");wT=setTimeout(pushRemote,1200)}
+  else setSync("Đã lưu trên máy này lúc "+hm());
+};
+const normalize=P=>{
+  if(!P||typeof P!=="object")return null;
+  if(P.v===3)return P;
+  const O={v:3,t:+P.t||0,scope:"unit",unit:5,exam:ALLU,tab:{learn:"list",flash:"flash",speak:"speak",listen:"learn",stress:"test"}[P.tab]||"list",M:{},sp:{},days:Array.isArray(P.days)?P.days:[],mt:{},tests:[]};
+  for(const w of (Array.isArray(P.learned)?P.learned:[]))if(BYID["5:"+w])O.M["5:"+w]=2;
+  for(const [w,s] of Object.entries(P.best||{}))if(BYID["5:"+w]&&typeof s==="number")O.sp["5:"+w]=s;
+  return O;
+};
+const apply=(P0,withTab)=>{
+  const P=normalize(P0);if(!P)return;
+  const was=booting;booting=true;
+  lastT=+P.t||0;
+  scope=P.scope==="exam"?"exam":"unit";
+  unitSel=ALLU.includes(+P.unit)?+P.unit:1;
+  examSel=new Set((Array.isArray(P.exam)?P.exam:ALLU).map(Number).filter(u=>ALLU.includes(u)));
+  M={};for(const [k,v] of Object.entries(P.M||{}))if(BYID[k]&&[0,1,2].includes(v))M[k]=v;
+  sp={};for(const [k,v] of Object.entries(P.sp||{}))if(BYID[k]&&typeof v==="number")sp[k]=v;
+  days=new Set((Array.isArray(P.days)?P.days:[]).filter(x=>typeof x==="string"));
+  mt={};for(const [k,v] of Object.entries(P.mt||{}))if(typeof v==="number")mt[k]=v;
+  tests=(Array.isArray(P.tests)?P.tests:[]).filter(o=>o&&typeof o.sc==="number").slice(0,20);
+  if(P.kid&&BYID[P.kid])kid=P.kid;
+  const f=P.fl;
+  if(f&&typeof f.key==="string"&&f.key===selKey()&&Array.isArray(f.q)){
+    fs.key=f.key;fs.dir=f.dir==="ve"?"ve":"ev";
+    fs.q=f.q.filter(id=>BYID[id]);fs.size=+f.size||fs.q.length;fs.ok=+f.ok||0;
+    fs.hard=new Set((Array.isArray(f.hard)?f.hard:[]).filter(id=>BYID[id]));
+    fs.cur=BYID[f.cur]?f.cur:null;fs.done=!!f.done;fs.flip=false;fs.seen=false;
+  }else{fs.key="";fs.cur=null;fs.done=false}
+  document.querySelectorAll("#fdir button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.d===fs.dir)));
+  L.key="";T.qs=null;
+  scopeUI();prog();
+  tab_(withTab&&TABS.includes(P.tab)?P.tab:tab);
+  booting=was;
+};
+const merge=(a0,b0)=>{
+  const a=normalize(a0),b=normalize(b0);
+  if(!b)return a;if(!a)return b;
+  const n=(+b.t||0)>(+a.t||0)?b:a,o=n===a?b:a;
+  const m={...n,sp:{...(o.sp||{})},days:[...new Set([...(o.days||[]),...(n.days||[])])].sort().slice(-400),t:Math.max(+a.t||0,+b.t||0)};
+  for(const [k,s] of Object.entries(n.sp||{}))if(m.sp[k]==null||s>m.sp[k])m.sp[k]=s;
+  return m;
+};
+$("#reset").addEventListener("click",()=>{
+  const b=$("#reset");
+  if(!b.dataset.armed){
+    b.dataset.armed="1";b.textContent="Bấm lần nữa để xoá hết";
+    rT=setTimeout(()=>{delete b.dataset.armed;b.textContent="Xoá tiến độ"},4000);
+    return;
+  }
+  clearTimeout(rT);delete b.dataset.armed;b.textContent="Xoá tiến độ";
+  M={};sp={};days=new Set();mt={};tests=[];
+  fs.key="";fs.cur=null;fs.done=false;L.key="";T.qs=null;mStop();
+  renderTab(tab);touch(false);
+});
+
+/* ================= KHỞI ĐỘNG ================= */
+paintSeg();
+let P0=load(KP,null)||load("phat-am-tien-do-v2",null);
+if(!P0){const Lw=load("phat-am-le-hoi-v1",null),B=load("phat-am-diem-v1",null);if(Lw||B)P0={v:2,t:1,learned:Lw||[],best:B||{}}}
+if(P0)apply(P0,true);else{scopeUI();prog();tab_("list")}
+chipIntoView();
+booting=false;
+const cl=window.claude;
+const useDict=d=>{
+  dict=d;
+  if(!d){noMic();return}
+  d.onPartial(({text})=>{part=text||"";if(listening&&part)$("#kstate").textContent="Máy đang nghe: "+part});
+  d.onFinal(({text})=>{if(text){heard=(heard+" "+text).trim();part="";if(waiting)d.stop().catch(()=>{})}});
+  d.onState(({state})=>{
+    listening=state==="listening";micUI();
+    if(listening)saw=true;
+    else if(waiting&&saw){waiting=false;clearTimeout(stopT);grade((heard||part).trim())}
+  });
+  $("#mic").disabled=false;$("#kstate").textContent=idleMsg;
+};
+/* Bản chạy ngoài claude.ai: nhận dạng giọng nói của trình duyệt */
+const mkSR=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  const cb={};let rec=null;
+  return{
+    onPartial:f=>{cb.p=f},onFinal:f=>{cb.f=f},onState:f=>{cb.s=f},
+    start:()=>{
+      rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      let err="";
+      rec.onstart=()=>cb.s&&cb.s({state:"listening"});
+      rec.onresult=e=>{let fin="",par="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else par+=r[0].transcript}if(par&&cb.p)cb.p({text:par});if(fin&&cb.f)cb.f({text:fin})};
+      rec.onerror=e=>{err=e.error||"";if(err==="not-allowed"||err==="service-not-allowed"){waiting=false;noMic();$("#knomic").textContent="Trình duyệt chưa cho dùng micro hoặc chưa bật Đọc chính tả, nên máy chưa tự chấm được. Bé có thể ghi âm rồi tự nghe lại so với giọng mẫu ở dưới."}};
+      rec.onend=()=>cb.s&&cb.s({state:"idle",reason:err||"stopped"});
+      rec.start();
+      return Promise.resolve();
+    },
+    stop:()=>{try{rec&&rec.stop()}catch(e){}return Promise.resolve()}
+  };
+};
+if(cl&&typeof cl.use==="function"){
+  cl.use("sample").then(s=>{samp=s||null}).catch(()=>{});
+  cl.use("dictation").then(useDict).catch(()=>noMic());
+  Promise.all([cl.use("db"),cl.use("user")]).then(async([db,u])=>{
+    if(!db||!u)return;
+    const id=await u.id();
+    if(!id)return;
+    const r=db.doc("data/users/"+id+"/progress");
+    setSync("Đang tải tiến độ…");
+    tm=setTimeout(()=>setSync("Chưa kết nối được tài khoản, vẫn lưu trên máy này"),10000);
+    const s=await r.get();
+    clearTimeout(tm);
+    ref=r;
+    const R=s.exists?s.data():null;
+    const Lc=load(KP,null)||load("phat-am-tien-do-v2",null);
+    const Mg=merge(Lc,R);
+    if(Mg){apply(Mg,!Lc);store(KP,Mg)}
+    if(Mg&&(!R||JSON.stringify(Mg)!==JSON.stringify(R)))pushRemote();
+    else setSync("Đã đồng bộ với tài khoản");
+  }).catch(()=>{clearTimeout(tm);ref=null;setSync("Đang lưu trên máy này")});
+}else{
+  const sr=mkSR();
+  if(sr)useDict(sr);else noMic();
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder){$("#kfilelab").hidden=true;$("#krecbtn").hidden=false}
+  $("#krec").hidden=false;
+  $("#knomic").textContent="Trình duyệt này chưa nhận dạng được giọng nói, nên máy chưa tự chấm được. Bé bấm “Ghi âm giọng của bé”, nghe lại so với giọng mẫu rồi tự chấm.";
+}
+}
+</script>
+</body>
+</html>
