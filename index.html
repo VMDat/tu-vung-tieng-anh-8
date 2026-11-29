@@ -481,7 +481,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
         <button class="btn alt" id="krand">Từ ngẫu nhiên</button>
         <button class="btn alt" id="knext">Từ sau ›</button>
       </div>
-      <p class="note" style="text-align:left">Cách chấm: máy chuyển giọng nói thành chữ rồi so với từ cần đọc. Điểm cho biết máy có hiểu đúng từ bé nói hay không; đây là kiểm tra gần đúng, không chấm từng âm như ELSA.</p>
+      <p class="note" style="text-align:left">Cách chấm mặc định: máy chuyển giọng nói thành chữ rồi so với từ cần đọc, nên chỉ là kiểm tra gần đúng. Bật “Chấm từng âm bằng máy chủ Azure” (nếu có) để xem từng âm đúng hay sai.</p>
     </article>
     <aside class="side">
       <h2>Từ cần luyện thêm</h2>
@@ -1444,6 +1444,88 @@ $("#kplay").addEventListener("click",e=>{
 });
 const kgo=n=>{const S=sel();if(!S.length)return;const i=S.findIndex(y=>y.id===kid);kid=S[(i+n+S.length)%S.length].id;sshow();sayW(kid);touch(false)};
 const kscore=(x,text)=>{const b=norm(text).replace(/ /g,"");let best=0;for(const k of x.keys){const a=k.replace(/ /g,"");if(!a)continue;if(b.includes(a))return 100;best=Math.max(best,Math.round((1-lev(a,b)/Math.max(a.length,b.length))*100))}return Math.max(0,best)};
+
+/* ===== Chấm từng âm bằng Azure (qua Cloudflare Worker). Để trống AZURE_URL thì tính năng tắt. ===== */
+const AZURE_URL="";
+const AZK="ta8-azure-on";
+const azOn=()=>{try{return localStorage.getItem(AZK)==="1"}catch(e){return false}};
+let azRec=null;
+const azWav=(f32,rate)=>{const r=16000,ratio=rate/r,n=Math.floor(f32.length/ratio),o=new DataView(new ArrayBuffer(44+n*2));
+  const w=(i,s)=>{for(let k=0;k<s.length;k++)o.setUint8(i+k,s.charCodeAt(k))};
+  w(0,"RIFF");o.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");o.setUint32(16,16,true);o.setUint16(20,1,true);o.setUint16(22,1,true);o.setUint32(24,r,true);o.setUint32(28,r*2,true);o.setUint16(32,2,true);o.setUint16(34,16,true);w(36,"data");o.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const a=Math.floor(i*ratio),b=Math.min(f32.length,Math.floor((i+1)*ratio));let t=0;for(let j=a;j<b;j++)t+=f32[j];const v=Math.max(-1,Math.min(1,t/Math.max(1,b-a)));o.setInt16(44+i*2,v<0?v*0x8000:v*0x7fff,true)}
+  return o.buffer};
+const azRecord=async()=>{
+  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
+  if(ctx.state==="suspended")await ctx.resume();
+  const src=ctx.createMediaStreamSource(st),pr=ctx.createScriptProcessor(4096,1,1),bufs=[];
+  pr.onaudioprocess=e=>{bufs.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+  const mute=ctx.createGain();mute.gain.value=0;src.connect(pr);pr.connect(mute);mute.connect(ctx.destination);
+  return {stop:()=>{try{pr.disconnect();src.disconnect();st.getTracks().forEach(t=>t.stop())}catch(e){}
+    const rate=ctx.sampleRate;ctx.close().catch(()=>{});
+    let n=0;bufs.forEach(b=>n+=b.length);const all=new Float32Array(n);let p=0;bufs.forEach(b=>{all.set(b,p);p+=b.length});
+    return azWav(all,rate)}};
+};
+const azSend=async(wav,text)=>{
+  const r=await fetch(AZURE_URL+"?text="+encodeURIComponent(text),{method:"POST",body:wav,headers:{"Content-Type":"audio/wav"},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+  if(r.status===429)throw new Error("limit");
+  if(!r.ok)throw new Error("net");
+  return r.json();
+};
+const azShow=(d,x)=>{
+  const nb=d&&d.NBest&&d.NBest[0];
+  if(!nb||!nb.Words||!nb.Words.length){$("#kstate").textContent="Máy chưa nghe rõ. Bé đọc to, rõ và gần micro hơn rồi thử lại nhé.";return}
+  const pa=nb.PronunciationAssessment||{};
+  const sc=Math.round(pa.AccuracyScore!=null?pa.AccuracyScore:(nb.Words[0].PronunciationAssessment||{}).AccuracyScore||0);
+  if(sp[kid]==null||sc>sp[kid])sp[kid]=sc;
+  $("#kstate").textContent="";$("#kres").hidden=false;
+  const r=$("#ring");r.style.setProperty("--p",sc);r.style.setProperty("--rc",col(sc));
+  $("#kscore").textContent=sc;
+  $("#kverdict").textContent=sc>=90?"Rất tốt!":sc>=70?"Gần đúng, luyện thêm chút nữa":"Chưa đúng, nghe mẫu rồi thử lại";
+  const h=$("#kheard");h.textContent="";
+  const weak=[];
+  nb.Words.forEach((w,wi)=>{
+    if(wi)h.appendChild(document.createTextNode("  "));
+    const ph=w.Phonemes||[];
+    if(!ph.length){const s=document.createElement("span");s.textContent=w.Word;h.appendChild(s);return}
+    ph.forEach(p=>{const a=Math.round((p.PronunciationAssessment||{}).AccuracyScore||0),s=document.createElement("span");
+      s.textContent="/"+p.Phoneme+"/";s.title=a+"/100";s.style.cssText="display:inline-block;margin:2px 3px;padding:2px 7px;border-radius:8px;font-weight:800;color:#fff;background:"+col(a);
+      h.appendChild(s);if(a<70)weak.push(p.Phoneme)});
+  });
+  const miss=nb.Words.some(w=>{const e=(w.PronunciationAssessment||{}).ErrorType;return e&&e!=="None"});
+  $("#ktip").textContent=weak.length?`Các âm cần luyện: ${[...new Set(weak)].map(p=>"/"+p+"/").join(", ")}. Nghe mẫu thật kỹ, đọc chậm rồi thử lại.`:(miss?"Máy thấy có chỗ bé đọc khác từ cần đọc. Nghe mẫu rồi thử lại nhé.":`Các âm đều tốt!${x.sy?` Nhớ nhấn vào âm tiết thứ ${x.sy.st}.`:""}`);
+  $("#kai").hidden=true;$("#kaitext").textContent="";
+  $("#kbest").textContent=`Điểm cao nhất: ${sp[kid]}`;
+  board();touch(true);
+};
+const azBtn=async()=>{
+  const b=$("#azbtn"),t=$("#aztxt");
+  if(azRec){const rec=azRec;azRec=null;clearTimeout(azRec2);t.textContent="Đang chấm…";b.disabled=true;
+    const wav=rec.stop();
+    try{azShow(await azSend(wav,BYID[kid].w),BYID[kid])}
+    catch(e){$("#kstate").textContent=e.message==="limit"?"Hôm nay máy chấm đã hết lượt. Mai bé thử lại nhé.":"Chưa kết nối được máy chấm. Kiểm tra mạng rồi thử lại."}
+    b.disabled=false;t.textContent="Đọc và chấm từng âm";b.classList.remove("yes");return}
+  if(syn)try{syn.cancel()}catch(e){}
+  try{azRec=await azRecord();t.textContent="Đang nghe… bấm để dừng";b.classList.add("yes");$("#kstate").textContent="Mời bé đọc…";$("#kres").hidden=true;
+    azRec2=setTimeout(()=>{if(azRec)azBtn()},6000)}
+  catch(e){azRec=null;$("#kstate").textContent="Chưa bật được micro. Hãy cho phép micro rồi thử lại."}
+};
+let azRec2=0;
+if(AZURE_URL&&!window.claude){
+  const box=document.createElement("div");box.className="ctr";box.style.marginTop="12px";
+  box.innerHTML='<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="azchk"> Chấm từng âm bằng máy chủ Azure</label>';
+  const note=document.createElement("p");note.className="note";note.style.textAlign="left";
+  note.textContent="Khi bật, giọng của bé được gửi qua mạng đến Cloudflare rồi Microsoft Azure để chấm, chỉ xử lý tạm thời, không lưu. Dành cho phụ huynh bật. Tắt thì giọng ở lại trong điện thoại.";
+  const btn=document.createElement("div");btn.className="ctr";btn.id="azwrap";btn.hidden=true;
+  btn.innerHTML='<button class="btn big" id="azbtn"><svg><use href="#micI"/></svg><span id="aztxt">Đọc và chấm từng âm</span></button>';
+  const anchor=$("#kstate");anchor.parentNode.insertBefore(box,anchor);anchor.parentNode.insertBefore(note,anchor);anchor.parentNode.insertBefore(btn,anchor);
+  const chk=$("#azchk");chk.checked=azOn();
+  const apply=()=>{$("#azwrap").hidden=!chk.checked;$("#mic").hidden=chk.checked;$("#miclab").hidden=chk.checked;$("#krec").hidden=chk.checked||$("#krec").hidden;$("#krecbtn").disabled=chk.checked};
+  chk.addEventListener("change",()=>{try{localStorage.setItem(AZK,chk.checked?"1":"0")}catch(e){}apply()});
+  $("#azbtn").addEventListener("click",azBtn);
+  setTimeout(apply,0);
+}
 const grade=text=>{
   if(!norm(text)){$("#kstate").textContent="Máy chưa nghe thấy gì. Bé đọc to, rõ và gần micro hơn nhé.";return}
   const x=BYID[kid],sc=kscore(x,text);
