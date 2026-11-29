@@ -496,6 +496,15 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
     <button class="btn alt" id="bkup">Sao lưu tiến độ</button>
     <button class="btn alt" id="rstr">Khôi phục từ file</button>
     <input id="rfile" class="vh" type="file" accept=".json,application/json">
+    <div id="syncbox" hidden style="margin-top:14px;text-align:left">
+      <p class="note" id="synctxt" style="margin:0 0 8px"></p>
+      <div class="ctr" style="justify-content:flex-start;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="glogin">Đăng nhập Google để đồng bộ</button>
+        <button class="btn alt" id="gnow" hidden>Đồng bộ ngay</button>
+        <button class="btn alt" id="gout" hidden>Đăng xuất</button>
+        <button class="btn alt" id="gdel" hidden>Xoá dữ liệu trên cloud</button>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -1448,8 +1457,11 @@ $("#kplay").addEventListener("click",e=>{
 const kgo=n=>{const S=sel();if(!S.length)return;const i=S.findIndex(y=>y.id===kid);kid=S[(i+n+S.length)%S.length].id;sshow();sayW(kid);touch(false)};
 const kscore=(x,text)=>{const b=norm(text).replace(/ /g,"");let best=0;for(const k of x.keys){const a=k.replace(/ /g,"");if(!a)continue;if(b.includes(a))return 100;best=Math.max(best,Math.round((1-lev(a,b)/Math.max(a.length,b.length))*100))}return Math.max(0,best)};
 
-/* ===== Chấm từng âm bằng Azure (qua Cloudflare Worker). Để trống AZURE_URL thì tính năng tắt. ===== */
-const AZURE_URL="";
+/* ===== Địa chỉ Cloudflare Worker của phụ huynh (đăng nhập Google, đồng bộ, chấm Azure). Để trống thì tắt hết. ===== */
+const WORKER_URL="";
+/* ===== Chấm từng âm bằng Azure: bật AZURE_ON khi đã cài khoá Azure trong Worker ===== */
+const AZURE_ON=false;
+const AZURE_URL=WORKER_URL&&AZURE_ON?WORKER_URL+"/assess":"";
 const AZK="ta8-azure-on";
 const azOn=()=>{try{return localStorage.getItem(AZK)==="1"}catch(e){return false}};
 let azRec=null;
@@ -1633,9 +1645,11 @@ $("#vsel").addEventListener("change",e=>{
 
 /* ================= LƯU TIẾN ĐỘ ================= */
 const KP="ta8-tien-do-v3";
+let syncKick=()=>{},syncOn=false;
 let booting=true,ref=null,writing=false,wAgain=false,wT=0,lastT=0,rT=0,tm=0;
 const setSync=s=>{$("#sync").textContent=s};
-const snap=()=>({v:3,t:lastT,scope,unit:unitSel,exam:[...examSel],tab,M,sp,days:[...days].sort().slice(-400),mt,tests,kid,
+let rz=0,rzd="",ts={},Mp={},Sp={};
+const snap=()=>({v:3,t:lastT,rz,rzd,ts,scope,unit:unitSel,exam:[...examSel],tab,M,sp,days:[...days].sort().slice(-400),mt,tests,kid,
   fl:{key:fs.key,dir:fs.dir,q:fs.q,cur:fs.cur,ok:fs.ok,size:fs.size,hard:[...fs.hard],done:fs.done}});
 const pushRemote=()=>{
   if(!ref)return;
@@ -1646,15 +1660,25 @@ const pushRemote=()=>{
     .catch(e=>{const c=e&&e.code;if(["invalid_argument","revoked","not_granted","capability_disabled","capability_removed"].includes(c)){ref=null;setSync("Đang lưu trên máy này")}else setSync("Chưa lưu lên tài khoản được, vẫn lưu trên máy này")})
     .finally(()=>{writing=false;if(wAgain&&ref){wAgain=false;pushRemote()}});
 };
+/* ghi dấu thời gian cho từng từ vừa thay đổi (để gộp giữa các thiết bị cho đúng) */
+const stamp=()=>{
+  const now=Date.now();
+  for(const k of new Set([...Object.keys(M),...Object.keys(Mp)]))if(M[k]!==Mp[k]){if(k in M)ts["M:"+k]=now;else delete ts["M:"+k]}
+  for(const k of new Set([...Object.keys(sp),...Object.keys(Sp)]))if(sp[k]!==Sp[k]){if(k in sp)ts["S:"+k]=now;else delete ts["S:"+k]}
+  Mp={...M};Sp={...sp};
+};
 const touch=study=>{
   if(booting)return;
   if(study)days.add(today());
   lastT=Date.now();
+  stamp();
   const saved=store(KP,snap());
   prog();scopeUI();
   clearTimeout(wT);
   if(ref){setSync("Đang lưu…");wT=setTimeout(pushRemote,1200)}
+  else if(saved&&syncOn)setSync("Đã lưu trên máy, sắp đồng bộ…");
   else setSync(saved?"Đã lưu trên máy này lúc "+hm():"Không lưu được trên trình duyệt này (đang ở chế độ riêng tư?). Hãy bấm Sao lưu để giữ tiến độ.");
+  syncKick();
 };
 const normalize=P=>{
   if(!P||typeof P!=="object")return null;
@@ -1664,18 +1688,29 @@ const normalize=P=>{
   for(const [w,s] of Object.entries(P.best||{}))if(BYID["5:"+w]&&typeof s==="number")O.sp["5:"+w]=s;
   return O;
 };
+const setData=P=>{
+  const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+  rz=+P.rz||0;rzd=typeof P.rzd==="string"?P.rzd:"";
+  M={};for(const [k,v] of Object.entries(ob(P.M)))if(BYID[k]&&[0,1,2].includes(v))M[k]=v;
+  sp={};for(const [k,v] of Object.entries(ob(P.sp)))if(BYID[k]&&typeof v==="number")sp[k]=v;
+  days=new Set((Array.isArray(P.days)?P.days:[]).filter(x=>typeof x==="string"));
+  mt={};for(const [k,v] of Object.entries(ob(P.mt)))if(typeof v==="number")mt[k]=v;
+  tests=(Array.isArray(P.tests)?P.tests:[]).filter(o=>o&&typeof o.sc==="number").slice(0,20);
+  const T0=ob(P.ts),base=+P.t||0;ts={};
+  for(const k of Object.keys(M))ts["M:"+k]=typeof T0["M:"+k]==="number"?T0["M:"+k]:base;
+  for(const k of Object.keys(sp))ts["S:"+k]=typeof T0["S:"+k]==="number"?T0["S:"+k]:base;
+  Mp={...M};Sp={...sp};
+};
+/* nhận dữ liệu gộp từ thiết bị khác trong lúc đang học: chỉ cập nhật tiến độ, không đổi màn hình đang dùng */
+const applyData=P=>{const was=booting;booting=true;setData(P);prog();scopeUI();if(tab==="speak")board();booting=was};
 const apply=(P0,withTab)=>{
   const P=normalize(P0);if(!P)return;
   const was=booting;booting=true;
   lastT=+P.t||0;
+  setData(P);
   scope=P.scope==="exam"?"exam":"unit";
   unitSel=ALLU.includes(+P.unit)?+P.unit:1;
   examSel=new Set((Array.isArray(P.exam)?P.exam:ALLU).map(Number).filter(u=>ALLU.includes(u)));
-  M={};for(const [k,v] of Object.entries(P.M||{}))if(BYID[k]&&[0,1,2].includes(v))M[k]=v;
-  sp={};for(const [k,v] of Object.entries(P.sp||{}))if(BYID[k]&&typeof v==="number")sp[k]=v;
-  days=new Set((Array.isArray(P.days)?P.days:[]).filter(x=>typeof x==="string"));
-  mt={};for(const [k,v] of Object.entries(P.mt||{}))if(typeof v==="number")mt[k]=v;
-  tests=(Array.isArray(P.tests)?P.tests:[]).filter(o=>o&&typeof o.sc==="number").slice(0,20);
   if(P.kid&&BYID[P.kid])kid=P.kid;
   const f=P.fl;
   if(f&&typeof f.key==="string"&&f.key===selKey()&&Array.isArray(f.q)){
@@ -1690,14 +1725,46 @@ const apply=(P0,withTab)=>{
   tab_(withTab&&TABS.includes(P.tab)?P.tab:tab);
   booting=was;
 };
-const merge=(a0,b0)=>{
-  const a=normalize(a0),b=normalize(b0);
-  if(!b)return a;if(!a)return b;
-  const n=(+b.t||0)>(+a.t||0)?b:a,o=n===a?b:a;
-  const m={...n,sp:{...(o.sp||{})},days:[...new Set([...(o.days||[]),...(n.days||[])])].sort().slice(-400),t:Math.max(+a.t||0,+b.t||0)};
-  for(const [k,s] of Object.entries(n.sp||{}))if(m.sp[k]==null||s>m.sp[k])m.sp[k]=s;
-  return m;
+/*MERGE-BEGIN (bản giống hệt nằm trong index.html và worker/worker.js; sửa ở đây rồi chạy tests/build.py)*/
+const canon=v=>Array.isArray(v)?"["+v.map(canon).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}":JSON.stringify(v);
+/* Gộp 2 bản tiến độ: mỗi từ lấy thay đổi mới nhất (theo dấu thời gian từng từ), điểm nói lấy cao nhất,
+   ngày học cộng dồn; mọi thứ cũ hơn lần “Xoá tiến độ” (rz) bị bỏ. Cài đặt (unit, tab…) lấy từ bản mới hơn. */
+const mergeP=(a,b)=>{
+  if(!b||typeof b!=="object")return a||null;if(!a||typeof a!=="object")return b;
+  const ta=+a.t||0,tb=+b.t||0,n=tb>ta?b:a,o=n===a?b:a;
+  const ra=+a.rz||0,rb=+b.rz||0,rz=Math.max(ra,rb),rzd=String((ra>=rb?a.rzd:b.rzd)||"");
+  const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+  const st=(P,k)=>{const v=ob(P.ts)[k];return typeof v==="number"?v:(+P.t||0)};
+  const live=P=>(+P.t||0)>=rz;
+  const M={},sp={},ts={};
+  const aM=ob(a.M),bM=ob(b.M);
+  for(const k of new Set([...Object.keys(aM),...Object.keys(bM)])){
+    const xa=k in aM?st(a,"M:"+k):-1,xb=k in bM?st(b,"M:"+k):-1;
+    const useB=xb>xa||(xb===xa&&bM[k]>aM[k]),x=useB?xb:xa;
+    if(x<rz)continue;
+    M[k]=useB?bM[k]:aM[k];ts["M:"+k]=x;
+  }
+  const aS=ob(a.sp),bS=ob(b.sp);
+  for(const k of new Set([...Object.keys(aS),...Object.keys(bS)])){
+    let v=null,x=-1;
+    for(const [P,S] of [[a,aS],[b,bS]]){
+      if(typeof S[k]!=="number")continue;
+      const y=st(P,"S:"+k);if(y<rz)continue;
+      if(v==null||S[k]>v||(S[k]===v&&y>x)){v=S[k];x=y}
+    }
+    if(v!=null){sp[k]=v;ts["S:"+k]=x}
+  }
+  const arr=x=>Array.isArray(x)?x:[];
+  const days=[...new Set([...(live(a)?arr(a.days):[]),...(live(b)?arr(b.days):[])])].filter(d=>typeof d==="string"&&(!rzd||d>=rzd)).sort().slice(-400);
+  const tests=[],seen=new Set();
+  for(const P of [n,o])if(live(P))for(const t of arr(P.tests)){if(!t||typeof t.sc!=="number")continue;const q=canon(t);if(seen.has(q))continue;seen.add(q);tests.push(t)}
+  tests.sort((x,y)=>String(y.d||"")<String(x.d||"")?-1:String(y.d||"")>String(x.d||"")?1:0);
+  const mt={};
+  for(const P of [a,b])if(live(P))for(const [k,v] of Object.entries(ob(P.mt)))if(typeof v==="number"&&(mt[k]==null||v<mt[k]))mt[k]=v;
+  return {...n,v:3,t:Math.max(ta,tb),rz,rzd,M,sp,ts,days,tests:tests.slice(0,20),mt};
 };
+/*MERGE-END*/
+const merge=(a0,b0)=>mergeP(normalize(a0),normalize(b0));
 $("#reset").addEventListener("click",()=>{
   const b=$("#reset");
   if(!b.dataset.armed){
@@ -1706,7 +1773,7 @@ $("#reset").addEventListener("click",()=>{
     return;
   }
   clearTimeout(rT);delete b.dataset.armed;b.textContent="Xoá tiến độ";
-  M={};sp={};days=new Set();mt={};tests=[];
+  M={};sp={};days=new Set();mt={};tests=[];rz=Date.now();rzd=today();
   fs.key="";fs.cur=null;fs.done=false;L.key="";T.qs=null;mStop();
   renderTab(tab);touch(false);
 });
@@ -1731,6 +1798,65 @@ $("#rfile").addEventListener("change",e=>{
   r.readAsText(f);
 });
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+
+/* ===== Đồng bộ nhiều thiết bị bằng tài khoản Google (qua Cloudflare Worker của phụ huynh) =====
+   Chỉ tiến độ học được gửi đi; giọng nói không bao giờ rời máy. Máy chủ không lưu email, chỉ lưu mã băm của tài khoản. */
+const GTK="ta8-g-token",GEM="ta8-g-email";
+const lsG=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
+const lsS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+let gTok=lsG(GTK),gEm=lsG(GEM),gBusy=false,gAgain=false,gT=0,gDirty=false,gDelT=0;
+const dataPart=P=>({M:P.M,sp:P.sp,days:P.days,tests:P.tests,mt:P.mt,rz:P.rz});
+const gUI=()=>{
+  const on=!!gTok;syncOn=on;
+  $("#synctxt").textContent=on?`Đang đồng bộ bằng Google: ${gEm}. Tiến độ học tự cập nhật trên mọi thiết bị đăng nhập cùng tài khoản. Giọng nói không bao giờ được gửi đi.`:"Bé dùng nhiều thiết bị (điện thoại, iPad)? Đăng nhập Google để tiến độ giống nhau trên mọi máy. Chỉ tiến độ học được lưu lên cloud, giọng nói không bao giờ được gửi đi.";
+  $("#glogin").hidden=on;$("#gnow").hidden=!on;$("#gout").hidden=!on;$("#gdel").hidden=!on;
+};
+const gReq=(method,body,keep)=>fetch(WORKER_URL+"/me/progress",{method,body,keepalive:!!keep,headers:body?{"Authorization":"Bearer "+gTok,"Content-Type":"application/json"}:{"Authorization":"Bearer "+gTok},cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+const gLogout=msg=>{clearTimeout(gT);gT=0;gTok="";gEm="";lsS(GTK,"");lsS(GEM,"");gUI();if(msg)setSync(msg)};
+const gSync=async first=>{
+  if(!gTok)return;
+  if(gBusy){gAgain=true;return}
+  gBusy=true;gDirty=false;
+  try{
+    setSync("Đang đồng bộ…");
+    const r=await gReq("PUT",JSON.stringify(snap()));
+    if(r.status===401){gLogout("Phiên đăng nhập Google đã hết hạn. Hãy đăng nhập lại để đồng bộ.");return}
+    if(!r.ok)throw new Error("net");
+    const R=normalize(await r.json()),cur=snap(),fin=mergeP(cur,R);
+    if(first){if(canon(fin)!==canon(cur)){apply(fin,true);store(KP,snap())}}
+    else if(canon(dataPart(fin))!==canon(dataPart(cur))){applyData(fin);store(KP,snap())}
+    setSync("Đã đồng bộ lúc "+hm());
+  }catch(e){gDirty=true;setSync("Chưa đồng bộ được (mất mạng?). Tiến độ vẫn lưu trên máy này, có mạng sẽ tự đồng bộ.")}
+  finally{gBusy=false;if(gAgain&&gTok){gAgain=false;clearTimeout(gT);gT=setTimeout(()=>{gT=0;gSync()},800)}}
+};
+/* rời trang/ẩn app: gửi ngay phần chưa đồng bộ (máy chủ tự gộp) */
+const gFlush=()=>{if(!gTok||!(gDirty||gT))return;clearTimeout(gT);gT=0;const b=JSON.stringify(snap());if(b.length<60000){gDirty=false;gReq("PUT",b,true).catch(()=>{})}};
+if(WORKER_URL&&!window.claude){
+  $("#syncbox").hidden=false;
+  const h=location.hash||"",q=new URLSearchParams(h.slice(1));
+  if(q.get("gst")||q.get("gerr")){
+    try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+    if(q.get("gst")){gTok=q.get("gst");gEm=q.get("gem")||"";lsS(GTK,gTok);lsS(GEM,gEm)}
+    else setSync({notallowed:"Gmail này chưa được phép dùng. Phụ huynh cần thêm email vào danh sách cho phép trong Worker.",cancel:"Đã huỷ đăng nhập Google.",state:"Đăng nhập bị gián đoạn, hãy thử lại.",config:"Máy chủ chưa cài đặt đăng nhập Google."}[q.get("gerr")]||"Google chưa xác nhận được, hãy thử lại sau.");
+  }
+  gUI();
+  syncKick=()=>{if(!gTok)return;gDirty=true;clearTimeout(gT);gT=setTimeout(()=>{gT=0;gSync()},5000)};
+  $("#glogin").addEventListener("click",()=>{store(KP,snap());location.href=WORKER_URL+"/auth/start?ret="+encodeURIComponent(location.pathname)});
+  $("#gnow").addEventListener("click",()=>{clearTimeout(gT);gT=0;gSync()});
+  $("#gout").addEventListener("click",()=>{gFlush();gLogout("Đã đăng xuất. Tiến độ vẫn nằm trên máy này.")});
+  $("#gdel").addEventListener("click",async()=>{
+    const b=$("#gdel");
+    if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Bấm lần nữa để xoá trên cloud";gDelT=setTimeout(()=>{delete b.dataset.armed;b.textContent="Xoá dữ liệu trên cloud"},4000);return}
+    clearTimeout(gDelT);delete b.dataset.armed;b.textContent="Xoá dữ liệu trên cloud";
+    clearTimeout(gT);gT=0;
+    try{const r=await gReq("DELETE");if(!r.ok&&r.status!==401)throw 0;gLogout("Đã xoá dữ liệu trên cloud và đăng xuất. Tiến độ trên máy này vẫn còn.")}
+    catch(e){setSync("Chưa xoá được dữ liệu trên cloud (mất mạng?). Hãy thử lại.")}
+  });
+  document.addEventListener("visibilitychange",()=>{if(!gTok)return;if(document.visibilityState==="hidden")gFlush();else gSync()});
+  window.addEventListener("pagehide",gFlush);
+  window.addEventListener("online",()=>{if(gTok)gSync()});
+  if(gTok)setTimeout(()=>gSync(true),300);
+}
 /* ================= KHỞI ĐỘNG ================= */
 paintSeg();
 let P0=load(KP,null)||load("phat-am-tien-do-v2",null);

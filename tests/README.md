@@ -1,0 +1,12 @@
+# Kiểm thử
+
+```
+python3 -m http.server 8765 &                        # phục vụ trang trong repo
+python3 tests/prog.py && python3 tests/prog2.py      # lưu trên máy, sao lưu/khôi phục
+node tests/merge_test.mjs                            # hàm gộp tiến độ
+python3 tests/check_merge_copies.py                  # bản gộp trong trang và Worker giống shared/merge.js
+node tests/fake_env.mjs &                            # Worker thật + Google giả (cổng 8790, 8791)
+mkdir -p /tmp/gsite && sed 's#const WORKER_URL="";#const WORKER_URL="http://localhost:8790";#' index.html > /tmp/gsite/index.html
+(cd /tmp/gsite && python3 -m http.server 8766 &)
+python3 tests/gsync_test.py                          # đồng bộ Gmail trên 2 thiết bị
+```
