@@ -1458,7 +1458,7 @@ const kgo=n=>{const S=sel();if(!S.length)return;const i=S.findIndex(y=>y.id===ki
 const kscore=(x,text)=>{const b=norm(text).replace(/ /g,"");let best=0;for(const k of x.keys){const a=k.replace(/ /g,"");if(!a)continue;if(b.includes(a))return 100;best=Math.max(best,Math.round((1-lev(a,b)/Math.max(a.length,b.length))*100))}return Math.max(0,best)};
 
 /* ===== Địa chỉ Cloudflare Worker của phụ huynh (đăng nhập Google, đồng bộ, chấm Azure). Để trống thì tắt hết. ===== */
-const WORKER_URL="";
+const WORKER_URL="https://tu-vung-tieng-anh-8.vominhdat312.workers.dev";
 /* ===== Chấm từng âm bằng Azure: bật AZURE_ON khi đã cài khoá Azure trong Worker ===== */
 const AZURE_ON=false;
 const AZURE_URL=WORKER_URL&&AZURE_ON?WORKER_URL+"/assess":"";
