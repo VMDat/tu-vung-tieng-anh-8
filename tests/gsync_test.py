@@ -7,7 +7,7 @@ def ok(n,c,i=""): res.append(bool(c)); print(("PASS " if c else "FAIL ")+n+(" | 
 def ls(pg): return pg.evaluate(f"JSON.parse(localStorage.getItem('{KP}')||'null')")
 def tab(pg,t): pg.click(f'.tab[data-t="{t}"]'); pg.wait_for_timeout(250)
 def get(u): return urllib.request.urlopen(u).read().decode()
-def dump(): return json.loads(get("http://localhost:8790/__dump"))
+def dump(): return [kv for kv in json.loads(get("http://localhost:8790/__dump")) if kv[0].startswith("g:")]
 def gas(sub,email,cancel=0): get(f"http://localhost:8791/__as?sub={sub}&email={email}&cancel={cancel}")
 def know(pg,n,yes=True):
     tab(pg,"flash")

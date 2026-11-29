@@ -8,7 +8,8 @@
 //   ALLOWED_EMAILS       biến   gmail của bé (và phụ huynh), cách nhau bằng dấu phẩy. Để trống = không ai đăng nhập được.
 //   GOOGLE_CLIENT_ID     biến   lấy từ Google Cloud Console
 //   GOOGLE_CLIENT_SECRET secret lấy từ Google Cloud Console
-//   SESSION_SECRET       secret chuỗi ngẫu nhiên dài (≥ 32 ký tự). ĐỪNG đổi sau khi đã dùng: đổi là mất dữ liệu cloud.
+//   SESSION_SECRET       (tuỳ chọn) nếu không đặt, Worker tự tạo một khoá ngẫu nhiên và giữ trong KV (khoá "cfg:secret").
+//                        ĐỪNG đổi/xoá khoá này sau khi đã dùng: mất khoá là mất dữ liệu cloud.
 //   SYNC                 KV namespace binding
 //   (sau này) AZURE_KEY secret, AZURE_REGION biến, RATE KV binding, DAILY_LIMIT biến
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -79,8 +80,20 @@ const mergeP=(a,b)=>{
 };
 /*MERGE-END*/
 
+let SECRET_CACHE = "";
+const withSecret = async env => {
+  if (env.SESSION_SECRET || !env.SYNC) return env;
+  if (!SECRET_CACHE) {
+    let s = await env.SYNC.get("cfg:secret");
+    if (!s) { s = b64u(crypto.getRandomValues(new Uint8Array(48))); await env.SYNC.put("cfg:secret", s); }
+    SECRET_CACHE = s;
+  }
+  return { ...env, SESSION_SECRET: SECRET_CACHE };
+};
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env0) {
+    const env = await withSecret(env0);
     const url = new URL(req.url);
     const path = url.pathname;
     const nostore = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };

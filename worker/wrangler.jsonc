@@ -1,0 +1,15 @@
+{
+  // Cloudflare tự đọc file này khi repo được nối với Worker (Workers Builds, thư mục gốc: worker)
+  "name": "tu-vung-tieng-anh-8",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "kv_namespaces": [{ "binding": "SYNC", "id": "a24a8bcc97ba4b4cb169eaf9218b4038" }],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://vmdat.github.io",
+    "GOOGLE_CLIENT_ID": ""
+  }
+  // Khoá bí mật đặt trong Cloudflare (Settings → Variables and Secrets, loại Secret), KHÔNG đặt ở đây:
+  //   GOOGLE_CLIENT_SECRET, ALLOWED_EMAILS
+}

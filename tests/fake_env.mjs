@@ -7,7 +7,7 @@ let googleUser = { sub: "1001", email: "be@gmail.com" }, googleCancel = false;
 const env = {
   ALLOWED_ORIGIN: "http://localhost:8766", ALLOWED_EMAILS: "be@gmail.com, Ba@Gmail.com",
   GOOGLE_CLIENT_ID: "cid.apps.googleusercontent.com", GOOGLE_CLIENT_SECRET: "gsecret",
-  SESSION_SECRET: "test-secret-0123456789-abcdefghijklmnop", SYNC: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async k => { kv.delete(k); } },
+  SYNC: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async k => { kv.delete(k); } },
   GOOGLE_AUTH_URL: "http://localhost:8791/auth", GOOGLE_TOKEN_URL: "http://localhost:8791/token",
 };
 const codes = new Map();
