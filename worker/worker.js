@@ -76,7 +76,14 @@ const mergeP=(a,b)=>{
   tests.sort((x,y)=>String(y.d||"")<String(x.d||"")?-1:String(y.d||"")>String(x.d||"")?1:0);
   const mt={};
   for(const P of [a,b])if(live(P))for(const [k,v] of Object.entries(ob(P.mt)))if(typeof v==="number"&&(mt[k]==null||v<mt[k]))mt[k]=v;
-  return {...n,v:3,t:Math.max(ta,tb),rz,rzd,M,sp,ts,days,tests:tests.slice(0,20),mt};
+  /* lịch ôn (thẻ FSRS) của từng từ: lấy bản có lần ôn gần nhất (vị trí 4 = thời điểm ôn) */
+  const aC=ob(a.C),bC=ob(b.C),C={},okC=v=>Array.isArray(v)&&typeof v[4]==="number";
+  for(const k of new Set([...Object.keys(aC),...Object.keys(bC)])){
+    const x=okC(aC[k])?aC[k]:null,y=okC(bC[k])?bC[k]:null;
+    const c=x&&y?(y[4]>x[4]||(y[4]===x[4]&&(y[6]|0)>(x[6]|0))?y:x):(x||y);
+    if(c&&c[4]>=rz)C[k]=c;
+  }
+  return {...n,v:3,t:Math.max(ta,tb),rz,rzd,M,sp,ts,days,tests:tests.slice(0,20),mt,C};
 };
 /*MERGE-END*/
 

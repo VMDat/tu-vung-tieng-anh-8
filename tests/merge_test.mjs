@@ -56,5 +56,14 @@ ok("12 dữ liệu rác không làm sập", !crash, crash);
 a = P(100, { M: { x: 1 }, ts: { "M:x": 90 } }); b = P(200, { M: { y: 2 }, ts: { "M:y": 150 } });
 m = mergeP(a, b);
 ok("13 gộp lại lần nữa không đổi", canon(mergeP(m, b)) === canon(m) && canon(mergeP(m, m)) === canon(m));
+// 14. lịch ôn (thẻ FSRS): lấy bản ôn gần nhất; bỏ thẻ cũ hơn lần xoá tiến độ
+a = P(100, { C: { x: [2, -1, 3, 5, 50, 900, 1, 0], y: [2, -1, 8, 5, 60, 990, 2, 0] } });
+b = P(200, { C: { x: [2, -1, 9, 4, 70, 990, 2, 0], z: [2, -1, 3, 5, 80, 900, 1, 0] } });
+m = mergeP(a, b);
+ok("14 lịch ôn: mỗi từ lấy bản ôn gần nhất, giữ từ chỉ có ở 1 máy", m.C.x[4] === 70 && m.C.y[4] === 60 && m.C.z[4] === 80, m.C);
+ok("14b lịch ôn: gộp đối xứng", canon(mergeP(a, b).C) === canon(mergeP(b, a).C));
+a = P(500, { rz: 75, C: { x: [2, -1, 3, 5, 70, 990, 2, 0], w: [2, -1, 3, 5, 90, 990, 1, 0] } });
+ok("14c xoá tiến độ: bỏ lịch ôn cũ hơn lần xoá", canon(Object.keys(mergeP(a, b).C).sort()) === canon(["w", "z"]), mergeP(a, b).C);
+ok("14d lịch ôn hỏng bị bỏ qua", canon(mergeP(P(1, { C: { q: "x", r: [1, 2] } }), P(2, { C: null })).C) === "{}");
 console.log(`${pass}/${pass + fail} đạt`);
 process.exit(fail ? 1 : 0);

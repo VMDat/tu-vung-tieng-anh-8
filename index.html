@@ -59,6 +59,13 @@ main{padding:16px max(5vw,16px) 28px}
 .uchip[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
 .uchip[aria-pressed=true] b::before{content:"✓ ";color:var(--redt)}
 .ssum{margin:0;font-weight:800}
+.revgo{align-self:flex-start;margin-top:6px;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;background:var(--gold);color:#3a2400;cursor:pointer}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--gold);color:#3a2400;font-size:13px;line-height:20px;text-align:center}
+.rmean{font-size:1.5rem;font-weight:800;margin:6px 0 2px}
+.rfb{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg2,#fff6ee)}
+.rfb.ok{box-shadow:inset 0 0 0 2px var(--ok)}.rfb.no{box-shadow:inset 0 0 0 2px var(--redt)}
+.rword{font-size:1.4rem;font-weight:800}
+.rup{list-style:none;padding:0;margin:8px 0 0}.rup li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
 .lnk{border:0;background:transparent;color:var(--redt);font-weight:800;text-decoration:underline;padding:8px 4px;min-height:44px}
 .vdet{margin-bottom:12px}
 .vdet summary{cursor:pointer;font-weight:800;color:var(--mut);min-height:40px;display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}
@@ -271,11 +278,13 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
         <div class="lans" id="lans" aria-hidden="true"></div>
         <span id="prog">Đã thuộc 0/280 từ</span>
         <span class="sync" id="days"></span>
+        <button class="revgo" id="revgo" hidden></button>
         <span class="sync" id="sync" aria-live="polite">Đang lưu trên máy này</span>
       </div>
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-t="list" aria-selected="true">Danh sách</button>
+      <button class="tab" role="tab" data-t="rev" aria-selected="false">Ôn tập <b class="badge" id="revn" hidden></b></button>
       <button class="tab" role="tab" data-t="flash" aria-selected="false">Thẻ ghi nhớ</button>
       <button class="tab" role="tab" data-t="learn" aria-selected="false">Học</button>
       <button class="tab" role="tab" data-t="test" aria-selected="false">Kiểm tra</button>
@@ -319,6 +328,32 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
       <div class="legend"><span style="--c:var(--gold)">Đã thuộc</span><span style="--c:var(--half)">Đã nhớ</span><span class="lgr">Đang học</span><span style="--c:var(--line)">Chưa học</span></div>
     </div>
     <div id="wl"></div>
+  </section>
+
+  <section id="t-rev" class="in" hidden>
+    <div class="card box">
+      <div class="fhead"><span class="num" id="rleft"></span></div>
+      <div class="fbar"><i id="rbar"></i></div>
+      <div id="rq" hidden>
+        <p class="num" id="rmeta"></p>
+        <p class="rmean" id="rmean"></p>
+        <p class="num" id="rhintt" hidden></p>
+        <form class="winp" id="rform" autocomplete="off"><input id="rin" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Từ tiếng Anh" placeholder="Gõ từ tiếng Anh…"><button class="btn" type="submit" id="rsub">Kiểm tra</button></form>
+        <div class="ctr" id="rtools"><button class="btn alt" id="rhint" type="button">Gợi ý chữ đầu</button><button class="btn alt" id="rsay" type="button">Nghe từ</button><button class="btn alt" id="rskip" type="button">Không nhớ</button></div>
+        <div class="rfb" id="rfb" hidden>
+          <p class="qh" id="rfbt" style="margin:0"></p>
+          <p style="margin:6px 0"><span class="rword" id="rfbw"></span> <span class="ipa" id="rfbi"></span></p>
+          <p id="rfbn" style="margin:0"></p>
+          <div class="ctr"><button class="btn alt" id="rtypo" type="button" hidden>Bé chỉ gõ nhầm, tính là đúng</button><button class="btn" id="rgo" type="button" hidden>Từ tiếp theo</button></div>
+        </div>
+      </div>
+      <div id="rdone" hidden class="empty">
+        <p class="qh" id="rdt" style="margin-top:10px"></p>
+        <p id="rdx"></p>
+        <ul class="rup" id="rup"></ul>
+      </div>
+      <p class="note">Ôn tập gồm các từ bé đã thuộc ở mọi unit. App tự hẹn ngày ôn cho từng từ (thuật toán FSRS, giống Anki): lần đầu sau 1 ngày; gõ đúng thì lần sau giãn ra (khoảng 3, 8, 19, 43 ngày…), gõ sai thì hôm sau ôn lại. Dùng gợi ý vẫn tính là nhớ, nhưng lần ôn sau sẽ gần hơn. Từ được hẹn ôn sau 30 ngày trở lên là “nhớ lâu”.</p>
+    </div>
   </section>
 
   <section id="t-flash" class="in" hidden>
@@ -913,7 +948,7 @@ const nearAns=(x,s)=>{const vs=norm(s).replace(/ /g,"");if(!vs)return false;retu
 const hintOf=x=>x.ans[0].split(" ").map(t=>t.split("").map((c,i)=>i===0?c:/[a-z]/i.test(c)?"_":c).join(" ")).join("   ");
 
 /* ================= TRẠNG THÁI ================= */
-const TABS=["list","flash","learn","test","match","speak"];
+const TABS=["list","rev","flash","learn","test","match","speak"];
 let scope="unit",unitSel=1,examSel=new Set(ALLU),tab="list";
 let M={},sp={},days=new Set(),mt={},tests=[];
 let samp=null,dict=null;
@@ -985,6 +1020,10 @@ const prog=()=>{
   $("#prog").textContent=`Đã thuộc ${c.m}/${c.t} từ`+(c.k?` · đã nhớ ${c.k}`:"");
   $("#lans").innerHTML=ALLU.map(u=>{const k=counts(W.filter(x=>x.u===u)),p=Math.round(k.m/k.t*100);return `<span class="lan${p>=100?" on":""}" style="--p:${p}%" title="Unit ${u}: ${p}%"></span>`}).join("");
   $("#days").textContent=days.size?`Đã học ${days.size} ngày`:"";
+  const dn=dueIds().length,lt=Object.values(C).filter(longT).length;
+  const rb=$("#revgo");rb.hidden=!dn;rb.textContent=`Hôm nay cần ôn ${dn} từ →`;
+  $("#revn").textContent=dn?String(dn):"";$("#revn").hidden=!dn;
+  if(lt)$("#prog").textContent+=` · nhớ lâu ${lt}`;
 };
 const scopeUI=()=>{
   document.querySelectorAll("#scopeSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===scope)));
@@ -1606,6 +1645,95 @@ $("#krand").addEventListener("click",()=>{const S=sel();if(S.length){kid=S[rnd(S
 $("#kboard").addEventListener("click",e=>{const b=e.target.closest(".brow");if(!b||listening)return;kid=b.dataset.i;sshow();sayW(kid);touch(false);if(window.innerWidth<900)$("#kc").scrollIntoView({behavior:"smooth",block:"start"})});
 
 /* ================= CHUYỂN PHẦN ================= */
+/* ================= ÔN TẬP THEO LỊCH (FSRS) ================= */
+const isDue=(c,t=Date.now())=>dayIdx(c.due)<=dayIdx(t);
+const dueIds=()=>Object.keys(C).filter(k=>BYID[k]&&isDue(C[k]));
+const RV={q:[],cur:null,mode:"ask",hint:false,prev:null,n:0};
+const whenTxt=c=>{const n=dayIdx(c.due)-dayIdx(Date.now()),d=new Date(c.due);return n<=1?"ngày mai":`${n} ngày nữa (${d.getDate()}/${d.getMonth()+1})`};
+const revEnter=()=>{if(RV.cur&&BYID[RV.cur]&&C[RV.cur])revShow();else revBuild()};
+const revBuild=()=>{const t=Date.now();RV.q=dueIds().sort((a,b)=>SRS.R(C[a],t)-SRS.R(C[b],t)||C[a].due-C[b].due);RV.n=RV.q.length;RV.cur=null;revNext()};
+const revBar=()=>{
+  const left=RV.q.length+(RV.cur&&RV.mode==="ask"?1:0),tot=Math.max(RV.n,1);
+  $("#rbar").parentNode.hidden=!RV.n;$("#rbar").style.width=((tot-left)/tot*100)+"%";
+  $("#rleft").textContent=!RV.n?"Ôn tập theo lịch":left?`Còn ${left} từ cần ôn hôm nay`:"Đã ôn xong hôm nay";
+};
+const revNext=()=>{
+  if(!RV.q.length){RV.cur=null;revDone();return}
+  RV.cur=RV.q.shift();RV.hint=false;RV.mode="ask";RV.prev=null;revShow();
+};
+const revShow=()=>{
+  const x=BYID[RV.cur],c=C[RV.cur];
+  $("#rdone").hidden=true;$("#rq").hidden=false;
+  $("#rmeta").textContent=`Unit ${x.u}${x.p?" · "+x.p:""}${c&&c.r?` · lần ôn thứ ${c.r+1}`:" · lần ôn đầu"}`;
+  $("#rmean").textContent=x.m;
+  if(RV.mode==="ask"){
+    $("#rhintt").hidden=!RV.hint;$("#rfb").hidden=true;$("#rtools").hidden=false;
+    const inp=$("#rin");inp.value="";inp.placeholder="Gõ từ tiếng Anh…";$("#rsub").textContent="Kiểm tra";
+    if(window.matchMedia&&matchMedia("(pointer:fine)").matches)inp.focus();
+  }
+  revBar();
+};
+const revFb=(ok,title,note)=>{
+  const x=BYID[RV.cur],f=$("#rfb");
+  f.hidden=false;f.className="rfb "+(ok?"ok":"no");
+  $("#rfbt").textContent=title;$("#rfbw").textContent=x.w;$("#rfbi").textContent=x.ipa?"/"+x.ipa+"/":"";$("#rfbn").textContent=note;
+  $("#rtools").hidden=true;
+};
+const revGrade=(g,val)=>{
+  const id=RV.cur,c=C[id],now=Date.now();
+  RV.prev={c,m:M[id]};
+  C[id]={...SRS.review(c,g,now),r:(c.r|0)+1,l:(c.l|0)+(g===1?1:0)};
+  if(g>1){if(lvl(id)<2)M[id]=2}else if(lvl(id)>=2)M[id]=1;
+  touch(true);sayW(id);
+  if(g>1){
+    RV.mode="fb";revFb(true,g===2?"Đúng rồi (có gợi ý)":"Đúng rồi!",`Lần ôn sau: ${whenTxt(C[id])}.`);
+    $("#rtypo").hidden=true;$("#rgo").hidden=false;$("#rgo").focus();
+  }else{
+    RV.mode="retype";revFb(false,val?"Chưa đúng, từ đúng là:":"Từ cần nhớ là:","Bé gõ lại từ này một lần cho nhớ. Ngày mai sẽ ôn lại.");
+    const close=val&&x_close(id,val);$("#rtypo").hidden=!close;$("#rgo").hidden=true;
+    const inp=$("#rin");inp.value="";inp.placeholder="Gõ lại từ đúng…";$("#rsub").textContent="Gõ lại";inp.focus();
+  }
+  revBar();
+};
+const x_close=(id,val)=>{const v=norm(val);return !!v&&BYID[id].keys.some(k=>lev(v,k)<=Math.max(1,Math.floor(k.length/6)))};
+const revSubmit=()=>{
+  if(!RV.cur)return;
+  const x=BYID[RV.cur],val=$("#rin").value;
+  if(RV.mode==="fb"){revNext();return}
+  if(RV.mode==="retype"){
+    if(okAns(x,val)){revNext();return}
+    $("#rfbn").textContent="Chưa khớp. Nhìn từ ở trên và gõ lại nhé.";$("#rin").select();return;
+  }
+  if(!norm(val)){$("#rin").focus();return}
+  revGrade(okAns(x,val)?(RV.hint?2:3):1,val);
+};
+const revDone=()=>{
+  $("#rq").hidden=true;$("#rdone").hidden=false;revBar();
+  const all=Object.keys(C).filter(k=>BYID[k]),t=Date.now(),td=dayIdx(t);
+  const doneT=all.filter(k=>dayIdx(C[k].lr)===td&&(C[k].r|0)>0).length;
+  const lt=all.filter(k=>longT(C[k])).length;
+  if(!all.length){
+    $("#rdt").textContent="Chưa có từ nào cần ôn";
+    $("#rdx").textContent="Khi bé thuộc một từ (gõ đúng ở mục Học hoặc Kiểm tra), app sẽ hẹn ngày ôn lại từ đó.";
+    $("#rup").innerHTML="";return;
+  }
+  $("#rdt").textContent=doneT?`Hôm nay bé đã ôn ${doneT} từ. Giỏi lắm!`:"Hôm nay không có từ nào đến hạn ôn.";
+  $("#rdx").textContent=`Đang theo dõi ${all.length} từ${lt?`, trong đó ${lt} từ đã nhớ lâu (trên 30 ngày)`:""}. Lịch ôn sắp tới:`;
+  const by={};for(const k of all){const d=dayIdx(C[k].due);if(d>td&&d<=td+7)by[d]=(by[d]||0)+1}
+  const ks=Object.keys(by).map(Number).sort((a,b)=>a-b);
+  $("#rup").innerHTML=ks.length?ks.map(d=>{const n=d-td,dt=new Date(d*864e5);return `<li><span>${n===1?"Ngày mai":`${n} ngày nữa`} (${dt.getUTCDate()}/${dt.getUTCMonth()+1})</span><b>${by[d]} từ</b></li>`}).join(""):"<li><span>7 ngày tới chưa có từ nào đến hạn</span></li>";
+};
+$("#rform").addEventListener("submit",e=>{e.preventDefault();revSubmit()});
+$("#rgo").addEventListener("click",revNext);
+$("#rhint").addEventListener("click",()=>{if(!RV.cur||RV.mode!=="ask")return;RV.hint=true;const w=BYID[RV.cur].w;$("#rhintt").textContent="Gợi ý: "+w.replace(/[A-Za-z]/g,(ch,i)=>i===0?ch:"_ ").trim();$("#rhintt").hidden=false;$("#rin").focus()});
+$("#rsay").addEventListener("click",()=>{if(!RV.cur)return;if(RV.mode==="ask")RV.hint=true;sayW(RV.cur)});
+$("#rskip").addEventListener("click",()=>{if(RV.cur&&RV.mode==="ask")revGrade(1,"")});
+$("#rtypo").addEventListener("click",()=>{
+  if(!RV.cur||!RV.prev)return;const id=RV.cur;C[id]=RV.prev.c;M[id]=RV.prev.m;
+  if(RV.prev.m==null)delete M[id];
+  RV.hint=true;revGrade(2,"");
+});
+$("#revgo").addEventListener("click",()=>tab_("rev"));
 const renderTab=t=>{
   if(t==="list")listRender();
   else if(t==="flash")fensure();
@@ -1613,6 +1741,7 @@ const renderTab=t=>{
   else if(t==="test"){if(!T.qs||T.key!==selKey())testCfg()}
   else if(t==="match"){if(!G.on)mIntro()}
   else if(t==="speak")sshow();
+  else if(t==="rev")revEnter();
 };
 const tab_=t=>{
   if(!TABS.includes(t))t="list";
@@ -1620,6 +1749,7 @@ const tab_=t=>{
   tab=t;
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
   TABS.forEach(x=>{$("#t-"+x).hidden=x!==t});
+  $("main > .scope").hidden=t==="rev";
   if(syn)try{syn.cancel()}catch(e){}
   if(dict&&listening)dict.stop().catch(()=>{});
   renderTab(t);
@@ -1661,8 +1791,9 @@ const KP="ta8-tien-do-v3";
 let syncKick=()=>{},syncOn=false;
 let booting=true,ref=null,writing=false,wAgain=false,wT=0,lastT=0,rT=0,tm=0;
 const setSync=s=>{$("#sync").textContent=s};
-let rz=0,rzd="",ts={},Mp={},Sp={};
-const snap=()=>({v:3,t:lastT,rz,rzd,ts,scope,unit:unitSel,exam:[...examSel],tab,M,sp,days:[...days].sort().slice(-400),mt,tests,kid,
+let rz=0,rzd="",ts={},Mp={},Sp={},C={};
+const packC=()=>{const o={};for(const [k,c] of Object.entries(C))o[k]=[c.st,c.sp==null?-1:c.sp,Math.round(c.s*1e4)/1e4,Math.round(c.d*1e4)/1e4,c.lr,c.due,c.r|0,c.l|0];return o};
+const snap=()=>({v:3,t:lastT,rz,rzd,ts,C:packC(),scope,unit:unitSel,exam:[...examSel],tab,M,sp,days:[...days].sort().slice(-400),mt,tests,kid,
   fl:{key:fs.key,dir:fs.dir,q:fs.q,cur:fs.cur,ok:fs.ok,size:fs.size,hard:[...fs.hard],done:fs.done}});
 const pushRemote=()=>{
   if(!ref)return;
@@ -1679,6 +1810,7 @@ const stamp=()=>{
   for(const k of new Set([...Object.keys(M),...Object.keys(Mp)]))if(M[k]!==Mp[k]){if(k in M)ts["M:"+k]=now;else delete ts["M:"+k]}
   for(const k of new Set([...Object.keys(sp),...Object.keys(Sp)]))if(sp[k]!==Sp[k]){if(k in sp)ts["S:"+k]=now;else delete ts["S:"+k]}
   Mp={...M};Sp={...sp};
+  for(const k of Object.keys(M))if(M[k]===2&&!C[k])C[k]=newCard(now);
 };
 const touch=study=>{
   if(booting)return;
@@ -1713,6 +1845,11 @@ const setData=P=>{
   for(const k of Object.keys(M))ts["M:"+k]=typeof T0["M:"+k]==="number"?T0["M:"+k]:base;
   for(const k of Object.keys(sp))ts["S:"+k]=typeof T0["S:"+k]==="number"?T0["S:"+k]:base;
   Mp={...M};Sp={...sp};
+  C={};
+  for(const [k,a] of Object.entries(ob(P.C)))if(BYID[k]&&Array.isArray(a)&&a.length>=6&&[1,2,3].includes(a[0])&&[a[2],a[3],a[4],a[5]].every(v=>typeof v==="number"&&isFinite(v))&&a[2]>0)
+    C[k]={st:a[0],sp:a[1]<0?null:a[1],s:a[2],d:a[3],lr:a[4],due:a[5],r:a[6]|0,l:a[7]|0};
+  /* từ đã thuộc từ trước khi có lịch ôn: hẹn ôn 1 ngày sau lúc thuộc */
+  for(const k of Object.keys(M))if(M[k]===2&&!C[k])C[k]=newCard(ts["M:"+k]||base||Date.now());
 };
 /* nhận dữ liệu gộp từ thiết bị khác trong lúc đang học: chỉ cập nhật tiến độ, không đổi màn hình đang dùng */
 const applyData=P=>{const was=booting;booting=true;setData(P);prog();scopeUI();if(tab==="speak")board();booting=was};
@@ -1738,6 +1875,60 @@ const apply=(P0,withTab)=>{
   tab_(withTab&&TABS.includes(P.tab)?P.tab:tab);
   booting=was;
 };
+/*FSRS-BEGIN (FSRS-6, chuyển từ py-fsrs của open-spaced-repetition; bản giống hệt nằm trong index.html)*/
+const FSRS_W=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+/* Thẻ: {st:1 học|2 ôn|3 học lại, sp:bước, s:độ bền (ngày), d:độ khó 1–10, lr:lần ôn cuối (ms), due:hạn (ms)}. Điểm: 1 Sai, 2 Khó, 3 Được, 4 Dễ */
+const fsrsMake=(o={})=>{
+  const w=o.w||FSRS_W,R0=o.retention||0.9,LS=o.learn||[60e3,600e3],RS=o.relearn||[600e3],MAXI=o.maxIvl||36500;
+  const DECAY=-w[20],FACTOR=Math.pow(0.9,1/DECAY)-1;
+  const days=o.days||((a,b)=>Math.floor((b-a)/864e5));
+  const clampD=d=>Math.min(Math.max(d,1),10),clampS=s=>Math.max(s,0.001);
+  const initS=g=>clampS(w[g-1]);
+  const initD=(g,c)=>{const d=w[4]-Math.exp(w[5]*(g-1))+1;return c?clampD(d):d};
+  const R=(c,now)=>{if(c.lr==null||c.s==null)return 0;const t=Math.max(0,days(c.lr,now));return Math.pow(1+FACTOR*t/c.s,DECAY)};
+  const ivl=s=>Math.min(Math.max(Math.round(s/FACTOR*(Math.pow(R0,1/DECAY)-1)),1),MAXI);
+  const shortS=(s,g)=>{let inc=Math.exp(w[17]*(g-3+w[18]))*Math.pow(s,-w[19]);if(g>=2)inc=Math.max(inc,1);return clampS(s*inc)};
+  const nextD=(d,g)=>{const dd=-(w[6]*(g-3)),a2=d+(10-d)*dd/9;return clampD(w[7]*initD(4,false)+(1-w[7])*a2)};
+  const forgetS=(d,s,r)=>Math.min(w[11]*Math.pow(d,-w[12])*(Math.pow(s+1,w[13])-1)*Math.exp((1-r)*w[14]),s/Math.exp(w[17]*w[18]));
+  const recallS=(d,s,r,g)=>s*(1+Math.exp(w[8])*(11-d)*Math.pow(s,-w[9])*(Math.exp((1-r)*w[10])-1)*(g===2?w[15]:1)*(g===4?w[16]:1));
+  const nextS=(d,s,r,g)=>clampS(g===1?forgetS(d,s,r):recallS(d,s,r,g));
+  const review=(c0,g,now)=>{
+    const c={st:1,sp:0,s:null,d:null,lr:null,due:null,...c0};
+    const ds=c.lr!=null?days(c.lr,now):null;
+    let next;   // ms nếu là bước ngắn, hoặc {days} nếu là lịch theo ngày
+    const memo=(stepCard)=>{
+      if(c.s==null||c.d==null){c.s=initS(g);c.d=initD(g,true);return}
+      if(ds!=null&&ds<1){c.s=shortS(c.s,g);if(stepCard)c.d=nextD(c.d,g);return}
+      c.s=nextS(c.d,c.s,R(c,now),g);if(stepCard)c.d=nextD(c.d,g);
+    };
+    const steps=(S)=>{
+      if(!S.length||(c.sp>=S.length&&g>=2)){c.st=2;c.sp=null;return {days:ivl(c.s)}}
+      if(g===1){c.sp=0;return S[0]}
+      if(g===2){return c.sp===0&&S.length===1?S[0]*1.5:c.sp===0?(S[0]+S[1])/2:S[c.sp]}
+      if(g===3){if(c.sp+1===S.length){c.st=2;c.sp=null;return {days:ivl(c.s)}}c.sp++;return S[c.sp]}
+      c.st=2;c.sp=null;return {days:ivl(c.s)};
+    };
+    if(c.st===1){memo(true);next=steps(LS)}
+    else if(c.st===2){
+      if(ds!=null&&ds<1)c.s=shortS(c.s,g);else c.s=nextS(c.d,c.s,R(c,now),g);
+      c.d=nextD(c.d,g);
+      if(g===1){if(!RS.length)next={days:ivl(c.s)};else{c.st=3;c.sp=0;next=RS[0]}}
+      else next={days:ivl(c.s)};
+    }else{memo(true);next=steps(RS)}
+    c.due=typeof next==="number"?now+next:now+next.days*864e5;
+    c.ivl=typeof next==="number"?0:next.days;
+    c.lr=now;
+    return c;
+  };
+  return {review,R,ivl,initS,initD};
+};
+/*FSRS-END*/
+/* lịch ôn của app: tính theo ngày lịch; mục tiêu nhớ 95% (học để thi), ôn ít nhất 60 ngày/lần;
+   lần ôn đầu luôn sau 1 ngày (theo ý bé); sai thì FSRS tự rút ngắn lịch */
+const dayIdx=ms=>{const t=new Date(ms);return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)};
+const SRS=fsrsMake({learn:[],relearn:[],retention:0.95,maxIvl:60,days:(a,b)=>dayIdx(b)-dayIdx(a)});
+const newCard=t=>({...SRS.review({},3,t),due:t+864e5,r:0,l:0});
+const longT=c=>SRS.ivl(c.s)>=30;
 /*MERGE-BEGIN (bản giống hệt nằm trong index.html và worker/worker.js; sửa ở đây rồi chạy tests/build.py)*/
 const canon=v=>Array.isArray(v)?"["+v.map(canon).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}":JSON.stringify(v);
 /* Gộp 2 bản tiến độ: mỗi từ lấy thay đổi mới nhất (theo dấu thời gian từng từ), điểm nói lấy cao nhất,
@@ -1774,7 +1965,14 @@ const mergeP=(a,b)=>{
   tests.sort((x,y)=>String(y.d||"")<String(x.d||"")?-1:String(y.d||"")>String(x.d||"")?1:0);
   const mt={};
   for(const P of [a,b])if(live(P))for(const [k,v] of Object.entries(ob(P.mt)))if(typeof v==="number"&&(mt[k]==null||v<mt[k]))mt[k]=v;
-  return {...n,v:3,t:Math.max(ta,tb),rz,rzd,M,sp,ts,days,tests:tests.slice(0,20),mt};
+  /* lịch ôn (thẻ FSRS) của từng từ: lấy bản có lần ôn gần nhất (vị trí 4 = thời điểm ôn) */
+  const aC=ob(a.C),bC=ob(b.C),C={},okC=v=>Array.isArray(v)&&typeof v[4]==="number";
+  for(const k of new Set([...Object.keys(aC),...Object.keys(bC)])){
+    const x=okC(aC[k])?aC[k]:null,y=okC(bC[k])?bC[k]:null;
+    const c=x&&y?(y[4]>x[4]||(y[4]===x[4]&&(y[6]|0)>(x[6]|0))?y:x):(x||y);
+    if(c&&c[4]>=rz)C[k]=c;
+  }
+  return {...n,v:3,t:Math.max(ta,tb),rz,rzd,M,sp,ts,days,tests:tests.slice(0,20),mt,C};
 };
 /*MERGE-END*/
 const merge=(a0,b0)=>mergeP(normalize(a0),normalize(b0));
@@ -1786,7 +1984,7 @@ $("#reset").addEventListener("click",()=>{
     return;
   }
   clearTimeout(rT);delete b.dataset.armed;b.textContent="Xoá tiến độ";
-  M={};sp={};days=new Set();mt={};tests=[];rz=Date.now();rzd=today();
+  M={};sp={};days=new Set();mt={};tests=[];C={};rz=Date.now();rzd=today();
   fs.key="";fs.cur=null;fs.done=false;L.key="";T.qs=null;mStop();
   renderTab(tab);touch(false);
 });
@@ -1818,7 +2016,7 @@ const GTK="ta8-g-token",GEM="ta8-g-email";
 const lsG=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
 const lsS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 let gTok=lsG(GTK),gEm=lsG(GEM),gBusy=false,gAgain=false,gT=0,gDirty=false,gDelT=0;
-const dataPart=P=>({M:P.M,sp:P.sp,days:P.days,tests:P.tests,mt:P.mt,rz:P.rz});
+const dataPart=P=>({M:P.M,sp:P.sp,days:P.days,tests:P.tests,mt:P.mt,rz:P.rz,C:P.C});
 const gUI=()=>{
   const on=!!gTok;syncOn=on;
   $("#synctxt").textContent=on?`Đang đồng bộ bằng Google: ${gEm}. Tiến độ học tự cập nhật trên mọi thiết bị đăng nhập cùng tài khoản. Giọng nói không bao giờ được gửi đi.`:"Bé dùng nhiều thiết bị (điện thoại, iPad)? Đăng nhập Google để tiến độ giống nhau trên mọi máy. Chỉ tiến độ học được lưu lên cloud, giọng nói không bao giờ được gửi đi.";
