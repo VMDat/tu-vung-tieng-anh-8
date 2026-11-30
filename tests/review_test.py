@@ -54,7 +54,7 @@ with sync_playwright() as p:
     ok("R2 học ở mục Học cho tới khi thuộc 3 từ",learn_until(pa,1,3))
     d=ls(pa); th=[k for k,v in d["M"].items() if v==2]
     ok("R3 mỗi từ vừa thuộc có lịch ôn",all(k in d["C"] for k in th),(th,list(d["C"])))
-    ok("R3b lần ôn đầu hẹn đúng 1 ngày sau",all(dayi(d["C"][k][5])-dayi(d["C"][k][4])==1 for k in th),[d["C"][k] for k in th])
+    ok("R3b lần ôn đầu hẹn đúng 1 ngày sau ngày thuộc",all(d["C"][k][3]-d["C"][k][2]==1 and d["C"][k][2]==dayi(d["C"][k][4]) for k in th),[d["C"][k] for k in th])
     pa.click('.tab[data-t="rev"]'); pa.wait_for_timeout(200)
     ok("R4 hôm nay chưa đến hạn: báo không có từ đến hạn, có lịch ngày mai","không có từ nào đến hạn" in pa.inner_text("#rdt") and "Ngày mai" in pa.inner_text("#rup"),pa.inner_text("#t-rev")[:300])
     # ---- ngày 1 ----
@@ -63,13 +63,13 @@ with sync_playwright() as p:
     ok("R5 hôm sau: đầu trang báo 'Hôm nay cần ôn N từ'",pa.locator("#revgo").is_visible() and f"cần ôn {n} từ" in pa.inner_text("#revgo"),pa.inner_text("#revgo"))
     ok("R5b tab Ôn tập có số "+str(n),pa.inner_text("#revn")==str(n))
     pa.click("#revgo"); pa.wait_for_timeout(300)
-    ok("R6 bấm nút: mở Ôn tập, hiện nghĩa tiếng Việt",pa.locator("#rq").is_visible() and pa.inner_text("#rmean")!="")
+    ok("R6 bấm nút: mở Ôn tập, hiện nghĩa tiếng Việt, ghi mốc 1 ngày",pa.locator("#rq").is_visible() and pa.inner_text("#rmean")!="" and "mốc 1 ngày" in pa.inner_text("#rmeta"),pa.inner_text("#rmeta"))
     ok("R6b tab Ôn tập ẩn phần chọn unit",not pa.locator("main > .scope").is_visible())
     pa.set_viewport_size({"width":390,"height":844}); pa.screenshot(path="/tmp/rev_q.png")
     # câu 1: đúng
     w1=answer_word(pa); id1=None
     pa.fill("#rin",w1); pa.click("#rsub"); pa.wait_for_timeout(200)
-    ok("R7 gõ đúng: báo đúng, hẹn 3 ngày nữa","Đúng rồi" in pa.inner_text("#rfbt") and "3 ngày nữa" in pa.inner_text("#rfbn"),pa.inner_text("#rfb"))
+    ok("R7 gõ đúng: hẹn mốc 3 ngày (2 ngày nữa)","Đúng rồi" in pa.inner_text("#rfbt") and "2 ngày nữa" in pa.inner_text("#rfbn") and "mốc 3 ngày" in pa.inner_text("#rfbn"),pa.inner_text("#rfb"))
     pa.click("#rgo"); pa.wait_for_timeout(200)
     # câu 2: sai, phải gõ lại
     w2=answer_word(pa)
@@ -82,13 +82,13 @@ with sync_playwright() as p:
     pa.fill("#rin",w2); pa.click("#rsub"); pa.wait_for_timeout(200)
     d=ls(pa); k2=[k for k in d["C"] if k.split(":",1)[1]==w2 or MEAN.get((int(k.split(":")[0]),k.split(":",1)[1]))==MEAN.get((1,w2))]
     k2=[k for k in d["C"] if WORD.get((int(k.split(":")[0]),MEAN.get((int(k.split(":")[0]),k.split(":",1)[1]),"")))==w2]
-    ok("R10 từ gõ sai: về 'đã nhớ', ngày mai ôn lại",k2 and d["M"][k2[0]]==1 and dayi(d["C"][k2[0]][5])-dayi(d["C"][k2[0]][4])==1,(k2,d["M"].get(k2[0] if k2 else ""),d["C"].get(k2[0] if k2 else "")))
+    ok("R10 từ gõ sai: về 'đã nhớ', ngày mai ôn thêm, mốc giữ nguyên",k2 and d["M"][k2[0]]==1 and d["C"][k2[0]][3]-dayi(d["C"][k2[0]][4])==1 and d["C"][k2[0]][1]==1,(k2,d["M"].get(k2[0] if k2 else ""),d["C"].get(k2[0] if k2 else "")))
     # câu 3: dùng gợi ý rồi đúng
     w3=answer_word(pa)
     pa.click("#rhint"); pa.wait_for_timeout(100)
     ok("R11 gợi ý chữ đầu",pa.inner_text("#rhintt").startswith("Gợi ý: "+w3[0]),pa.inner_text("#rhintt"))
     pa.fill("#rin",w3); pa.click("#rsub"); pa.wait_for_timeout(200)
-    ok("R12 đúng nhờ gợi ý: lịch gần hơn (2 ngày)","có gợi ý" in pa.inner_text("#rfbt") and "2 ngày nữa" in pa.inner_text("#rfbn"),pa.inner_text("#rfb"))
+    ok("R12 đúng nhờ gợi ý: vẫn theo mốc 3 ngày","có gợi ý" in pa.inner_text("#rfbt") and "mốc 3 ngày" in pa.inner_text("#rfbn"),pa.inner_text("#rfb"))
     pa.click("#rgo"); pa.wait_for_timeout(200)
     ok("R13 ôn hết: báo đã ôn 3 từ, nút trên đầu trang biến mất","đã ôn 3 từ" in pa.inner_text("#rdt") and not pa.locator("#revgo").is_visible(),pa.inner_text("#rdt"))
     # ---- đồng bộ: iPad đăng nhập cùng Gmail, cùng ngày ----
@@ -109,7 +109,7 @@ with sync_playwright() as p:
     ok("R16 sai 1 chữ: hiện nút 'Bé chỉ gõ nhầm'",pb.locator("#rtypo").is_visible())
     pb.click("#rtypo"); pb.wait_for_timeout(200)
     db=ls(pb)
-    ok("R16b bấm gõ nhầm: tính là đúng (có gợi ý), từ trở lại 'đã thuộc'","có gợi ý" in pb.inner_text("#rfbt") and db["M"][k2[0]]==2,(pb.inner_text("#rfb"),db["M"][k2[0]]))
+    ok("R16b bấm gõ nhầm: tính là đúng, từ trở lại 'đã thuộc', hẹn mốc 3 ngày","Đúng rồi" in pb.inner_text("#rfbt") and "mốc 3 ngày" in pb.inner_text("#rfbn") and db["M"][k2[0]]==2,(pb.inner_text("#rfb"),db["M"][k2[0]]))
     pb.click("#rgo"); pb.wait_for_timeout(6500)
     pa.evaluate("Object.defineProperty(document,'visibilityState',{value:'visible',configurable:true});document.dispatchEvent(new Event('visibilitychange'))"); pa.wait_for_timeout(1500)
     ok("R17 điện thoại nhận kết quả ôn từ iPad: không còn từ cần ôn",not pa.locator("#revgo").is_visible() and ls(pa)["M"][k2[0]]==2,(pa.inner_text("#revgo"),ls(pa)["M"].get(k2[0])))
