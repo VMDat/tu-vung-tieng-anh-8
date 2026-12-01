@@ -44,6 +44,7 @@ h1{font:800 clamp(32px,6vw,46px)/1.05 "Baloo 2",Nunito,sans-serif;letter-spacing
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
 .tab{flex:none;border:0;background:transparent;color:#fff;font-weight:800;padding:10px 14px;min-height:44px;border-radius:14px 14px 0 0;opacity:.85;white-space:nowrap}
 .tab[aria-selected=true]{background:var(--bg);color:var(--redt);opacity:1}
+@media (max-width:420px){.tabs{gap:0}.tab{padding:10px 8px;font-size:15px}.tab .badge{margin-left:2px;padding:0 5px;min-width:18px;font-size:12px;line-height:18px}.tlong{display:none}}
 main{padding:16px max(5vw,16px) 28px}
 .scope{display:grid;gap:8px;margin-bottom:12px}
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
@@ -272,7 +273,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
     <div class="hd">
       <div>
         <h1>Từ vựng Tiếng Anh 8</h1>
-        <p class="sub">280 từ của 12 unit. Học từng unit, hoặc ôn thi nhiều unit bằng thẻ ghi nhớ, học theo vòng, kiểm tra và ghép thẻ.</p>
+        <p class="sub">280 từ của 12 unit. Thẻ ghi nhớ → Học (tự viết lại từ) → Ôn tập theo lịch 1, 3, 7, 14, 30 ngày.</p>
       </div>
       <div class="prog">
         <div class="lans" id="lans" aria-hidden="true"></div>
@@ -284,9 +285,9 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-t="list" aria-selected="true">Danh sách</button>
+      <button class="tab" role="tab" data-t="flash" aria-selected="false" aria-label="Thẻ ghi nhớ">Thẻ <span class="tlong">ghi </span>nhớ</button>
+      <button class="tab" role="tab" data-t="learn" aria-selected="false">Học <b class="badge" id="learnn" hidden></b></button>
       <button class="tab" role="tab" data-t="rev" aria-selected="false">Ôn tập <b class="badge" id="revn" hidden></b></button>
-      <button class="tab" role="tab" data-t="flash" aria-selected="false">Thẻ ghi nhớ</button>
-      <button class="tab" role="tab" data-t="learn" aria-selected="false">Học</button>
       <button class="tab" role="tab" data-t="test" aria-selected="false">Kiểm tra</button>
       <button class="tab" role="tab" data-t="match" aria-selected="false">Ghép thẻ</button>
       <button class="tab" role="tab" data-t="speak" aria-selected="false">Luyện nói</button>
@@ -337,6 +338,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
       <div id="rq" hidden>
         <p class="num" id="rmeta"></p>
         <p class="rmean" id="rmean"></p>
+        <p class="num" id="rcue" hidden></p>
         <p class="num" id="rhintt" hidden></p>
         <form class="winp" id="rform" autocomplete="off"><input id="rin" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Từ tiếng Anh" placeholder="Gõ từ tiếng Anh…"><button class="btn" type="submit" id="rsub">Kiểm tra</button></form>
         <div class="ctr" id="rtools"><button class="btn alt" id="rhint" type="button">Gợi ý chữ đầu</button><button class="btn alt" id="rsay" type="button">Nghe từ</button><button class="btn alt" id="rskip" type="button">Không nhớ</button></div>
@@ -393,7 +395,7 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
 
   <section id="t-learn" class="in" hidden>
     <div class="card box">
-      <div class="stackwrap"><div class="stack" id="lbar"></div><div class="legend" id="lleg"></div></div>
+      <div class="legend" id="lleg"></div>
       <div id="lq">
         <p class="num" id="lpos" style="margin-top:14px"></p>
         <div id="lbody"></div>
@@ -401,15 +403,14 @@ mark{background:color-mix(in srgb,var(--gold) 50%,transparent);color:inherit;bor
       <div id="lsum" hidden>
         <p class="qh" id="lsumt" style="margin-top:20px"></p>
         <ul class="rlist" id="lsuml"></ul>
-        <div class="ctr"><button class="btn big" id="lnextr">Vòng tiếp theo</button></div>
+        <div class="ctr"><button class="btn big" id="lnextr">Kiểm tra lại các từ chưa đúng</button><button class="btn alt" id="lflash2">Mở Thẻ ghi nhớ</button></div>
       </div>
-      <div id="lall" hidden class="empty">
-        <p class="qh" style="margin-top:16px">Đã thuộc hết các từ đang chọn!</p>
-        <p>Bé có thể làm bài Kiểm tra, chơi Ghép thẻ, hoặc học lại từ đầu.</p>
-        <div class="ctr"><button class="btn" id="ltest">Làm bài kiểm tra</button><button class="btn alt" id="lreset">Học lại từ đầu</button></div>
+      <div id="lnone" hidden class="empty">
+        <p class="qh" style="margin-top:16px" id="lnonet"></p>
+        <p id="lnonex"></p>
+        <div class="ctr"><button class="btn" id="lflash">Mở Thẻ ghi nhớ</button></div>
       </div>
-      <p id="lempty" hidden class="empty">Hãy chọn ít nhất một unit.</p>
-      <p class="note">Mỗi vòng 7 từ. Từ mới được hỏi trắc nghiệm trước; trả lời đúng thì lần sau phải tự viết. Viết đúng thì từ được tính là đã thuộc.</p>
+      <p class="note">Học là bước kiểm tra những từ bé đã bấm “Đã nhớ” ở Thẻ ghi nhớ (của mọi unit). Bé nhìn nghĩa tiếng Việt rồi gõ từ tiếng Anh. Viết đúng thì app đọc lại từ đó, từ được tính là đã thuộc và chuyển sang Ôn tập (ôn sau 1, 3, 7, 14, 30 ngày). Viết sai thì từ ở lại để kiểm tra lại.</p>
     </div>
   </section>
 
@@ -945,10 +946,14 @@ const sameEn=(a,b)=>a.keys.some(k=>b.keys.includes(k));
 const sameM=(a,b)=>mkey(a.m)===mkey(b.m);
 const okAns=(x,s)=>{const v=norm(s);if(!v)return false;const vs=v.replace(/ /g,"");return x.keys.some(k=>k===v||k.replace(/ /g,"")===vs)};
 const nearAns=(x,s)=>{const vs=norm(s).replace(/ /g,"");if(!vs)return false;return x.keys.some(k=>{const ks=k.replace(/ /g,"");return ks.length>=4&&lev(ks,vs)<=(ks.length>=8?2:1)})};
+/* từ trùng nghĩa (vd fancy/fond, cattle/livestock): chỉ nhìn nghĩa thì không biết phải viết từ nào */
+const twins=x=>W.filter(y=>y!==x&&y.m===x.m&&!y.keys.some(k=>x.keys.includes(k)));
+const twinCue=x=>twins(x).length?`Có từ khác cùng nghĩa: từ cần viết bắt đầu bằng chữ “${x.ans[0][0]}”.`:"";
+const twinHit=(x,val)=>twins(x).find(y=>okAns(y,val));
 const hintOf=x=>x.ans[0].split(" ").map(t=>t.split("").map((c,i)=>i===0?c:/[a-z]/i.test(c)?"_":c).join(" ")).join("   ");
 
 /* ================= TRẠNG THÁI ================= */
-const TABS=["list","rev","flash","learn","test","match","speak"];
+const TABS=["list","flash","learn","rev","test","match","speak"];
 let scope="unit",unitSel=1,examSel=new Set(ALLU),tab="list";
 let M={},sp={},days=new Set(),mt={},tests=[];
 let samp=null,dict=null;
@@ -1023,6 +1028,7 @@ const prog=()=>{
   const dn=dueIds().length,lt=Object.values(C).filter(longT).length;
   const rb=$("#revgo");rb.hidden=!dn;rb.textContent=`Hôm nay cần ôn ${dn} từ →`;
   $("#revn").textContent=dn?String(dn):"";$("#revn").hidden=!dn;
+  const lp=W.filter(x=>lvl(x.id)===1).length;$("#learnn").textContent=lp?String(lp):"";$("#learnn").hidden=!lp;
   if(lt)$("#prog").textContent+=` · nhớ lâu ${lt}`;
 };
 const scopeUI=()=>{
@@ -1191,104 +1197,86 @@ document.querySelectorAll("#fdir button").forEach(b=>b.addEventListener("click",
   touch(false);
 }));
 
-/* ================= HỌC (kiểu Quizlet Learn) ================= */
-const L={key:"",q:[],round:[],res:{},retry:new Set(),cur:null,type:null,opts:[],ans:false,timer:0,n:0};
-const lview=v=>{["q","sum","all","empty"].forEach(k=>$("#l"+k).hidden=k!==v)};
+/* ================= HỌC: kiểm tra các từ bé đã bấm “Đã nhớ” =================
+   Thẻ ghi nhớ (Đã nhớ) → Học (nhìn nghĩa, gõ tiếng Anh; đúng thì app đọc lại) → đã thuộc → Ôn tập (1, 3, 7, 14, 30 ngày) */
+const L={key:"",q:[],round:[],res:{},retry:new Set(),cur:null,type:"write",ans:false,timer:0,n:0,done:false};
+const lview=v=>{["q","sum","none"].forEach(k=>$("#l"+k).hidden=k!==v)};
+const lpend=()=>W.filter(x=>lvl(x.id)===1).map(x=>x.id);
 const learnBar=()=>{
-  const c=counts(sel()),t=c.t||1;
-  $("#lbar").innerHTML=`<i class="m2" style="width:${c.m/t*100}%"></i><i class="m1" style="width:${c.l/t*100}%"></i>`;
-  $("#lleg").innerHTML=`<span style="--c:var(--ok)">Đã thuộc <b>${c.m}</b></span><span style="--c:var(--gold)">Đang học <b>${c.l}</b></span><span style="--c:var(--line)">Chưa học <b>${c.n}</b></span>`;
+  const p=lpend().length,m=W.filter(x=>lvl(x.id)>=2).length,lt=Object.keys(C).filter(k=>BYID[k]&&longT(C[k])).length;
+  $("#lleg").innerHTML=`<span style="--c:var(--gold)">Chờ kiểm tra <b>${p}</b></span><span style="--c:var(--ok)">Đã thuộc <b>${m}</b></span>${lt?`<span style="--c:var(--ok)">Nhớ lâu <b>${lt}</b></span>`:""}`;
 };
 const lstart=spk=>{
-  clearTimeout(L.timer);L.key=selKey();
-  const S=sel();learnBar();
-  if(!S.length){lview("empty");return}
-  const cand=S.filter(x=>lvl(x.id)<2);
-  if(!cand.length){lview("all");return}
-  const pr=x=>{const v=lvl(x.id);return v===1?0:v===0?1:2};
-  L.round=shuffle([...cand]).sort((a,b)=>pr(a)-pr(b)).slice(0,7).map(x=>x.id);
-  L.q=[...L.round];L.res={};L.retry=new Set();L.n=0;
+  clearTimeout(L.timer);L.key="all";L.done=false;
+  const P=lpend();learnBar();
+  if(!P.length){lnone();return}
+  L.round=shuffle(P);L.q=[...L.round];L.res={};L.retry=new Set();L.n=0;L.cur=null;
   lnext(spk);
+};
+const lnone=()=>{
+  L.done=true;L.cur=null;lview("none");
+  const m=W.filter(x=>lvl(x.id)>=2).length;
+  $("#lnonet").textContent="Chưa có từ nào chờ kiểm tra";
+  $("#lnonex").textContent=m?"Bé đã kiểm tra hết các từ đã nhớ. Vào Thẻ ghi nhớ để nhớ thêm từ mới, rồi quay lại đây viết thử.":"Vào Thẻ ghi nhớ, bấm “Đã nhớ” ở những từ bé thuộc, rồi quay lại đây để viết thử.";
 };
 const lnext=spk=>{
   clearTimeout(L.timer);
   if(!L.q.length){lsummary();return}
   L.cur=L.q.shift();L.ans=false;L.n++;
-  const types=["ev","ve",...(syn?["listen"]:[])];
-  L.type=lvl(L.cur)>=1?"write":types[rnd(types.length)];
   lview("q");lrender(spk);
 };
-const lrender=spk=>{
-  const x=BYID[L.cur],t=L.type;
-  $("#lpos").textContent=`Vòng này: câu ${L.n}/${L.round.length+L.retry.size}`;
-  let h="";
-  if(t==="write"){
-    h=`<p class="qlab">Viết từ tiếng Anh có nghĩa là</p><p class="qmean">${esc(x.m)}</p>${x.p?`<p class="qsub"><span class="pos">${esc(posFull(x.p))}</span></p>`:""}
+const lrender=()=>{
+  const x=BYID[L.cur];
+  $("#lpos").textContent=`Câu ${L.n}/${L.round.length+L.retry.size} · Unit ${x.u}`;
+  $("#lbody").innerHTML=`<p class="qlab">Viết từ tiếng Anh có nghĩa là</p><p class="qmean">${esc(x.m)}</p>${x.p?`<p class="qsub"><span class="pos">${esc(posFull(x.p))}</span></p>`:""}${twinCue(x)?`<p class="qsub" id="lcue">${esc(twinCue(x))}</p>`:""}
 <form class="winp" id="lform" autocomplete="off"><input id="lin" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Từ tiếng Anh" placeholder="Gõ từ tiếng Anh…"><button class="btn" type="submit">Kiểm tra</button></form>
-<div class="ctr"><button class="btn alt" type="button" data-l="hint">Gợi ý</button><button class="btn alt" type="button" data-l="say">${SPK}Nghe gợi ý</button><button class="btn alt" type="button" data-l="skip">Không biết</button></div>
-<p class="qsub hintw" id="lhtxt" hidden></p>`;
-  }else{
-    L.opts=shuffle([x,...distract(x,3)]).map(o=>o.id);
-    const showM=t==="ev";
-    h=(t==="ev"?`<p class="qlab">Chọn nghĩa đúng</p><p class="qbig">${esc(x.w)}</p><p class="qsub">${x.p?`<span class="pos">${esc(x.p)}</span>`:""}<button class="wsp" data-l="say" aria-label="Nghe">${SPK}</button></p>`
-      :t==="ve"?`<p class="qlab">Chọn từ tiếng Anh đúng</p><p class="qmean">${esc(x.m)}</p>${x.p?`<p class="qsub"><span class="pos">${esc(posFull(x.p))}</span></p>`:""}`
-      :`<p class="qlab">Nghe rồi chọn từ đúng</p><div class="qplay"><button class="bigplay" data-l="say" aria-label="Nghe lại">${SPK}</button></div>`)
-      +`<div class="opts${showM?" long":""}" id="lopts">${L.opts.map((id,k)=>`<button class="opt" data-i="${esc(id)}"><span class="k">${k+1}</span><span>${esc(showM?BYID[id].m:BYID[id].w)}</span></button>`).join("")}</div>`;
-  }
-  $("#lbody").innerHTML=h+'<div id="lfb"></div>';
-  if(t==="write"&&window.matchMedia&&matchMedia("(pointer:fine)").matches)$("#lin").focus();
-  if(spk&&t==="listen")sayW(x.id);
+<div class="ctr"><button class="btn alt" type="button" data-l="hint">Gợi ý</button><button class="btn alt" type="button" data-l="skip">Không nhớ</button></div>
+<p class="qsub hintw" id="lhtxt" hidden></p><div id="lfb"></div>`;
+  if(window.matchMedia&&matchMedia("(pointer:fine)").matches)$("#lin").focus();
 };
 const lfb=(ok,html,extra)=>{
   $("#lfb").innerHTML=`<div class="fbk ${ok?"good":"nope"}">${ok?"Đúng rồi!":"Chưa đúng."} ${html}</div><div class="ctr"><button class="btn" data-l="cont">Tiếp tục</button>${extra||""}</div>`;
 };
 const requeue=()=>{if(!L.retry.has(L.cur)){L.retry.add(L.cur);L.q.push(L.cur)}};
-const lpick=id=>{
-  if(L.ans)return;L.ans=true;
-  const x=BYID[L.cur],ok=id===L.cur;
-  document.querySelectorAll("#lopts .opt").forEach(b=>{b.disabled=true;if(b.dataset.i===L.cur)b.classList.add("ok");else if(b.dataset.i===id)b.classList.add("bad")});
-  if(ok){if(lvl(L.cur)<1)M[L.cur]=1;if(L.res[L.cur]==null)L.res[L.cur]=true;lfb(true,`<b>${esc(x.w)}</b>: ${esc(x.m)}`);sayW(x.id);L.timer=setTimeout(()=>lnext(true),1300)}
-  else{M[L.cur]=0;L.res[L.cur]=false;requeue();lfb(false,`Đáp án: <b>${esc(x.w)}</b> <span class="ipa">/${esc(x.ipa)}/</span>: ${esc(x.m)}`);sayW(x.id)}
-  touch(true);learnBar();
-};
 const lcheck=skip=>{
   if(L.ans)return;
   const x=BYID[L.cur],inp=$("#lin"),val=skip?"":inp.value;
   if(!skip&&!val.trim()){inp.focus();return}
+  const tw=!skip&&twinHit(x,val);
+  if(tw){const h=$("#lhtxt");h.hidden=false;h.textContent=`“${tw.ans[0]}” cũng có nghĩa này, nhưng app đang hỏi một từ khác, bắt đầu bằng chữ “${x.ans[0][0]}”. Bé thử lại nhé.`;inp.select();return}
   L.ans=true;inp.disabled=true;
   document.querySelectorAll("#lbody [data-l]").forEach(b=>b.disabled=true);
   if(!skip&&okAns(x,val)){
     M[L.cur]=2;if(L.res[L.cur]==null)L.res[L.cur]=true;
-    lfb(true,`<b>${esc(x.ans[0])}</b> <span class="ipa">/${esc(x.ipa)}/</span>`);sayW(x.id);
-    L.timer=setTimeout(()=>lnext(true),1500);
+    lfb(true,`<b>${esc(x.ans[0])}</b> <span class="ipa">/${esc(x.ipa)}/</span><br>Từ này đã thuộc, ngày mai ôn lại ở mục Ôn tập.`);sayW(x.id);
+    L.timer=setTimeout(()=>lnext(true),2200);
   }else{
     const near=!skip&&nearAns(x,val);
-    M[L.cur]=1;L.res[L.cur]=false;requeue();
+    L.res[L.cur]=false;requeue();
     lfb(false,`${near?"Gần đúng, chú ý chính tả. ":""}Đáp án: <b>${esc(x.ans[0])}</b> <span class="ipa">/${esc(x.ipa)}/</span>${skip?"":`<br>Bé viết: <s>${esc(val)}</s>`}`,skip?"":`<button class="btn alt" data-l="over">Tôi viết đúng mà</button>`);
     sayW(x.id);
   }
   touch(true);learnBar();
 };
 const lsummary=()=>{
-  lview("sum");learnBar();
-  const ids=L.round,ok=ids.filter(id=>L.res[id]).length;
-  $("#lsumt").textContent=`Xong vòng! Đúng ngay lần đầu ${ok}/${ids.length} từ.`;
+  L.done=true;L.cur=null;lview("sum");learnBar();
+  const ids=L.round,ok=ids.filter(id=>lvl(id)>=2).length,left=lpend().length;
+  $("#lsumt").textContent=`Xong! Bé viết đúng ${ok}/${ids.length} từ.${ok?` ${ok} từ đã thuộc, ngày mai ôn lại ở mục Ôn tập.`:""}`;
   $("#lsuml").innerHTML=ids.map(id=>{const x=BYID[id];return `<li><span class="lv ${lvCls(id)}"></span><b>${esc(x.w)}</b><span class="m">${esc(x.m)}</span><span class="tag">${lvTxt(id)}</span></li>`}).join("");
+  $("#lnextr").hidden=!left;$("#lnextr").textContent=`Kiểm tra lại ${left} từ chưa đúng`;
 };
 $("#lbody").addEventListener("click",e=>{
-  const o=e.target.closest(".opt");if(o){lpick(o.dataset.i);return}
   const b=e.target.closest("[data-l]");if(!b)return;
   const a=b.dataset.l,x=BYID[L.cur];
-  if(a==="say")sayW(x.id);
-  else if(a==="hint"){const h=$("#lhtxt");h.hidden=false;h.textContent="Gợi ý: "+hintOf(x)}
+  if(a==="hint"){const h=$("#lhtxt");h.hidden=false;h.textContent="Gợi ý: "+hintOf(x)}
   else if(a==="skip")lcheck(true);
   else if(a==="cont")lnext(true);
-  else if(a==="over"){M[L.cur]=2;L.res[L.cur]=true;const i=L.q.lastIndexOf(L.cur);if(i>=0)L.q.splice(i,1);L.retry.delete(L.cur);touch(true);learnBar();lnext(true)}
+  else if(a==="over"){M[L.cur]=2;L.res[L.cur]=true;const i=L.q.lastIndexOf(L.cur);if(i>=0)L.q.splice(i,1);L.retry.delete(L.cur);touch(true);learnBar();sayW(x.id);lnext(true)}
 });
 $("#lbody").addEventListener("submit",e=>{e.preventDefault();lcheck(false)});
 $("#lnextr").addEventListener("click",()=>lstart(true));
-$("#ltest").addEventListener("click",()=>tab_("test"));
-$("#lreset").addEventListener("click",()=>{for(const x of sel())M[x.id]=0;touch(false);lstart(true)});
+$("#lflash").addEventListener("click",()=>tab_("flash"));
+$("#lflash2").addEventListener("click",()=>tab_("flash"));
 
 /* ================= KIỂM TRA (ôn thi) ================= */
 const T={qs:null,key:"",done:false,arm:false};
@@ -1670,6 +1658,7 @@ const revShow=()=>{
   $("#rmean").textContent=x.m;
   if(RV.mode==="ask"){
     $("#rhintt").hidden=!RV.hint;$("#rfb").hidden=true;$("#rtools").hidden=false;
+    const cue=twinCue(x);$("#rcue").textContent=cue;$("#rcue").hidden=!cue;
     const inp=$("#rin");inp.value="";inp.placeholder="Gõ từ tiếng Anh…";$("#rsub").textContent="Kiểm tra";
     if(window.matchMedia&&matchMedia("(pointer:fine)").matches)inp.focus();
   }
@@ -1708,6 +1697,8 @@ const revSubmit=()=>{
     $("#rfbn").textContent="Chưa khớp. Nhìn từ ở trên và gõ lại nhé.";$("#rin").select();return;
   }
   if(!norm(val)){$("#rin").focus();return}
+  const tw=twinHit(x,val);
+  if(tw){$("#rcue").hidden=false;$("#rcue").textContent=`“${tw.ans[0]}” cũng có nghĩa này, nhưng app đang hỏi một từ khác, bắt đầu bằng chữ “${x.ans[0][0]}”. Bé thử lại nhé.`;$("#rin").select();return}
   revGrade(okAns(x,val),val);
 };
 const revDone=()=>{
@@ -1740,7 +1731,7 @@ $("#revgo").addEventListener("click",()=>tab_("rev"));
 const renderTab=t=>{
   if(t==="list")listRender();
   else if(t==="flash")fensure();
-  else if(t==="learn"){if(L.key!==selKey())lstart(false);else learnBar()}
+  else if(t==="learn"){if(L.key!=="all"||L.done)lstart(false);else learnBar()}
   else if(t==="test"){if(!T.qs||T.key!==selKey())testCfg()}
   else if(t==="match"){if(!G.on)mIntro()}
   else if(t==="speak")sshow();
@@ -1752,7 +1743,7 @@ const tab_=t=>{
   tab=t;
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
   TABS.forEach(x=>{$("#t-"+x).hidden=x!==t});
-  $("main > .scope").hidden=t==="rev";
+  $("main > .scope").hidden=t==="rev"||t==="learn";
   if(syn)try{syn.cancel()}catch(e){}
   if(dict&&listening)dict.stop().catch(()=>{});
   renderTab(t);
@@ -1771,7 +1762,6 @@ document.addEventListener("keydown",e=>{
   }else if(tab==="learn"){
     if($("#lq").hidden)return;
     if(L.ans&&e.key==="Enter"&&!e.target.closest("button")){e.preventDefault();lnext(true);return}
-    if(!inField&&!L.ans&&L.type!=="write"&&/^[1-4]$/.test(e.key)){const id=L.opts[+e.key-1];if(id)lpick(id)}
   }else if(tab==="speak"&&!inField){
     if(e.key==="ArrowRight")kgo(1);else if(e.key==="ArrowLeft")kgo(-1);
   }

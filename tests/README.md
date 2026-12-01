@@ -4,6 +4,7 @@
 python3 -m http.server 8765 &                        # phục vụ trang trong repo (prog.py chạy được cả khi WORKER_URL đã điền)
 python3 tests/prog.py && python3 tests/prog2.py      # lưu trên máy, sao lưu/khôi phục
 python3 tests/flash_test.py                          # thẻ ghi nhớ: từ đã nhớ không quay lại khi đổi unit
+python3 tests/learn_test.py                          # Thẻ ghi nhớ → Học (viết lại) → Ôn tập; từ trùng nghĩa
 node tests/merge_test.mjs                            # hàm gộp tiến độ
 node tests/schedule_test.mjs                         # lịch ôn 1, 3, 7, 14, 30 ngày theo ví dụ của bé
 python3 tests/check_merge_copies.py                  # bản gộp trong trang và Worker giống shared/merge.js

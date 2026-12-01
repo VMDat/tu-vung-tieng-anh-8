@@ -11,6 +11,14 @@ for u,_t,ws in U:
     for w in ws:
         ans=re.split(r"\s*\(|/",w[0])[0].strip()
         WORD[(u,w[3])]=ans; MEAN[(u,w[0])]=w[3]
+CAND={}
+for u,_t,ws in U:
+    for w in ws: CAND.setdefault(w[3],[]).append(re.split(r"\s*\(|/",w[0])[0].strip())
+def pick(m,page_text):
+    c=CAND[m]
+    mm=re.search(r"bắt đầu bằng chữ “(.)”",page_text)
+    if len(c)>1 and mm: c=[w for w in c if w[0]==mm.group(1)] or c
+    return c[0]
 URL="http://localhost:8766/index.html"; KP="ta8-tien-do-v3"; res=[]
 def ok(n,c,i=""): res.append(bool(c)); print(("PASS " if c else "FAIL ")+n+(" | "+str(i) if (i and not c) else ""))
 def get(u): return urllib.request.urlopen(u).read().decode()
@@ -18,28 +26,22 @@ def ls(pg): return json.loads(pg.evaluate(f"localStorage.getItem('{KP}')") or "n
 def dayi(ms): d=datetime.fromtimestamp(ms/1000); return (datetime(d.year,d.month,d.day)-datetime(1970,1,1)).days
 T0=datetime(2026,12,1,18,0)
 def learn_until(pg,unit,need):
-    pg.click('.tab[data-t="learn"]'); pg.wait_for_timeout(200); pg.click(f'.uchip[data-u="{unit}"]'); pg.wait_for_timeout(300)
-    for step in range(120):
+    # Thẻ ghi nhớ: bấm "Đã nhớ" N thẻ → Học: nhìn nghĩa, gõ từ
+    pg.click('.tab[data-t="flash"]'); pg.wait_for_timeout(200); pg.click(f'.uchip[data-u="{unit}"]'); pg.wait_for_timeout(300)
+    for i in range(need): pg.click("#fflip"); pg.wait_for_timeout(80); pg.click("#fyes"); pg.wait_for_timeout(150)
+    pg.click('.tab[data-t="learn"]'); pg.wait_for_timeout(300)
+    for step in range(60):
         d=ls(pg) or {"M":{}}
         if sum(1 for v in d["M"].values() if v==2)>=need: return True
-        if pg.locator("#lsum").is_visible(): pg.click("#lnextr"); pg.wait_for_timeout(200); continue
-        if pg.locator('#lbody [data-l="cont"]').count(): pg.click('#lbody [data-l="cont"]'); pg.wait_for_timeout(150); continue
+        if pg.locator('#lbody [data-l="cont"]').count() and pg.locator('#lbody [data-l="cont"]').is_visible(): pg.click('#lbody [data-l="cont"]'); pg.wait_for_timeout(150); continue
         if pg.locator("#lin").count() and pg.locator("#lin").is_enabled():
-            m=pg.inner_text("#lbody .qmean"); pg.fill("#lin",WORD[(unit,m)]); pg.click("#lform button[type=submit]"); pg.wait_for_timeout(250); continue
-        if pg.locator("#lopts .opt:not([disabled])").count():
-            if pg.locator("#lbody .qbig").count(): target=MEAN[(unit,pg.inner_text("#lbody .qbig"))]
-            elif pg.locator("#lbody .qmean").count(): target=WORD[(unit,pg.inner_text("#lbody .qmean"))]
-            else: target=pg.evaluate("window.__said||''")   # câu nghe: lấy từ máy vừa đọc
-            btns=pg.locator("#lopts .opt"); hit=False
-            for i in range(btns.count()):
-                t=btns.nth(i).inner_text().split("\n")[-1].strip()
-                if t==target or t.startswith(target): btns.nth(i).click(); hit=True; break
-            if not hit: btns.nth(0).click()
-            pg.wait_for_timeout(250); continue
+            u=int(re.search(r"Unit (\d+)",pg.inner_text("#lpos")).group(1))
+            pg.fill("#lin",pick(pg.inner_text("#lbody .qmean"),pg.inner_text("#lbody"))); pg.click("#lform button[type=submit]"); pg.wait_for_timeout(250); continue
+        if pg.locator("#lnextr").is_visible(): pg.click("#lnextr"); pg.wait_for_timeout(250); continue
         pg.wait_for_timeout(300)
     return False
 def answer_word(pg):
-    unit=int(re.search(r"Unit (\d+)",pg.inner_text("#rmeta")).group(1)); return WORD[(unit,pg.inner_text("#rmean"))]
+    return pick(pg.inner_text("#rmean"),pg.inner_text("#rq"))
 get("http://localhost:8790/__clear"); get("http://localhost:8791/__as?sub=1001&email=be@gmail.com&cancel=0")
 with sync_playwright() as p:
     b=p.chromium.launch(); errs=[]
@@ -81,7 +83,7 @@ with sync_playwright() as p:
     ok("R9 gõ lại vẫn sai: chưa cho qua","Chưa khớp" in pa.inner_text("#rfbn"))
     pa.fill("#rin",w2); pa.click("#rsub"); pa.wait_for_timeout(200)
     d=ls(pa); k2=[k for k in d["C"] if k.split(":",1)[1]==w2 or MEAN.get((int(k.split(":")[0]),k.split(":",1)[1]))==MEAN.get((1,w2))]
-    k2=[k for k in d["C"] if WORD.get((int(k.split(":")[0]),MEAN.get((int(k.split(":")[0]),k.split(":",1)[1]),"")))==w2]
+    k2=[k for k in d["C"] if re.split(r"\s*\(|/",k.split(":",1)[1])[0].strip()==w2]
     ok("R10 từ gõ sai: về 'đã nhớ', ngày mai ôn thêm, mốc giữ nguyên",k2 and d["M"][k2[0]]==1 and d["C"][k2[0]][3]-dayi(d["C"][k2[0]][4])==1 and d["C"][k2[0]][1]==1,(k2,d["M"].get(k2[0] if k2 else ""),d["C"].get(k2[0] if k2 else "")))
     # câu 3: dùng gợi ý rồi đúng
     w3=answer_word(pa)
